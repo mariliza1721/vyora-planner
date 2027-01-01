@@ -8,62 +8,65 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Default: Earthy Linen + Balanced Soft Pastels (Restful & Grounded) */
+    /* 1. Default: Warm Linen (Cream, Taupe & Soft Pastels) */
     :root {
-      --bg: #faf8f4;
+      --bg: #f8f5ef;
       --paper: #ffffff;
-      --paper-soft: #f5f2ec;
-      --line: #e9e3d9;
-      --ink: #342f2a;
-      --muted: #847b71;
-      --accent: #8b7765;        /* Earthy warm taupe */
-      --accent-soft: #f2ece4;
-      --p-sage: #e6efe8;        /* Soft sage */
-      --p-blush: #f7e8ea;       /* Soft dusty blush */
-      --p-peach: #faeae0;       /* Soft peach */
-      --p-sky: #e6eff5;         /* Soft sky */
-      --p-butter: #fbf3d5;      /* Soft butter yellow */
-      --dot: #e6dfd5;
-      --grad: linear-gradient(135deg, #f7f1e8 0%, #f4edea 50%, #edf3ee 100%);
+      --paper-soft: #f2ede4;
+      --line: #e6dfd3;
+      --ink: #332e29;
+      --muted: #82786e;
+      --accent: #8c7560;
+      --accent-soft: #ede5da;
+      --p-sage: #e4efe6;
+      --p-blush: #f6e6e8;
+      --p-peach: #fae8dc;
+      --p-sky: #e4eef5;
+      --p-butter: #faf1d2;
+      --dot: #e2dacd;
+      --grad: linear-gradient(135deg, #f5eee4 0%, #f3e8e6 50%, #eaf2ec 100%);
     }
 
-    body.theme-sand {
-      --bg: #fbf8f3;
-      --paper: #ffffff;
-      --paper-soft: #f7f1e8;
-      --line: #ece2d4;
-      --ink: #382f28;
-      --muted: #8c7e70;
-      --accent: #b58367;        /* Soft terracotta clay */
-      --accent-soft: #f6ebe3;
-      --dot: #e9ded0;
-      --grad: linear-gradient(135deg, #f9efe5 0%, #f6eceb 100%);
+    /* 2. Botanical Sage (Distinct Calm Olive/Eucalyptus) */
+    body.theme-sage {
+      --bg: #eef4ef;
+      --paper: #fbfdfb;
+      --paper-soft: #e3ede5;
+      --line: #d0dfd3;
+      --ink: #223027;
+      --muted: #617568;
+      --accent: #4c735b;
+      --accent-soft: #d9e8dd;
+      --dot: #c9dacc;
+      --grad: linear-gradient(135deg, #e1efe4 0%, #edf4ee 100%);
     }
 
-    body.theme-mist {
-      --bg: #f8f9f7;
-      --paper: #ffffff;
-      --paper-soft: #f1f3ef;
-      --line: #e2e6df;
-      --ink: #2d332e;
-      --muted: #788279;
-      --accent: #748a78;        /* Muted olive sage */
-      --accent-soft: #e9f0ea;
-      --dot: #dde3db;
-      --grad: linear-gradient(135deg, #eef3ee 0%, #f4f1ea 100%);
+    /* 3. Terracotta Clay (Distinct Warm Earthy Blush/Clay) */
+    body.theme-clay {
+      --bg: #faf1ec;
+      --paper: #fffdfc;
+      --paper-soft: #f4e4dc;
+      --line: #e8d2c7;
+      --ink: #382722;
+      --muted: #8a6c63;
+      --accent: #b86d57;
+      --accent-soft: #f2dcd2;
+      --dot: #e5cbc0;
+      --grad: linear-gradient(135deg, #f7e4db 0%, #f8ece6 100%);
     }
 
-    body.theme-ivory {
-      --bg: #fcfbf9;
-      --paper: #ffffff;
-      --paper-soft: #f5f4f0;
-      --line: #e7e5df;
-      --ink: #2f2e2c;
-      --muted: #7e7c77;
-      --accent: #7d8794;        /* Soft stone slate */
-      --accent-soft: #eceff2;
-      --dot: #e5e2dc;
-      --grad: linear-gradient(135deg, #f5f3ef 0%, #eef2f5 100%);
+    /* 4. Nordic Sky (Distinct Cool Mist Blue-Slate) */
+    body.theme-sky {
+      --bg: #eef3f7;
+      --paper: #fbfdff;
+      --paper-soft: #e3ecf3;
+      --line: #cfdde8;
+      --ink: #1f2d3a;
+      --muted: #607588;
+      --accent: #4c708a;
+      --accent-soft: #d8e6f0;
+      --dot: #c7d7e4;
+      --grad: linear-gradient(135deg, #e2edf5 0%, #edf3f8 100%);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,6 +77,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
       color: var(--ink);
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .app-shell {
@@ -86,12 +90,12 @@
       position: relative;
     }
 
-    /* Clean Minimal Header */
+    /* Clean Minimal Header with Thin SVG Icons */
     .top-bar {
       height: 52px;
       padding: 0 18px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -112,18 +116,18 @@
     .theme-dots {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
+      gap: 7px;
+      padding: 5px 10px;
       background: var(--paper-soft);
       border: 1px solid var(--line);
       border-radius: 999px;
     }
     .theme-dot {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: 2px solid #fff;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.14);
       cursor: pointer;
       transition: transform 0.15s;
     }
@@ -140,13 +144,21 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 15px;
       transition: 0.18s;
     }
-    .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
-    .icon-btn.notif-on { background: var(--p-sage); border-color: #9ab8a1; }
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .icon-btn.notif-on { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* In-App Notification Toast */
+    /* Toast Notifications */
     .toast-stack {
       position: fixed;
       top: 62px;
@@ -158,14 +170,14 @@
       max-width: 320px;
     }
     .toast {
-      background: #ffffff;
+      background: var(--paper);
       border-left: 4px solid var(--accent);
       border-top: 1px solid var(--line);
       border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 14px 34px rgba(52, 47, 42, 0.12);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.1);
       font-size: 13px;
       animation: slideIn 0.25s ease;
     }
@@ -186,19 +198,22 @@
       gap: 10px;
     }
     .fab-main {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: none;
-      background: var(--ink);
+      background: var(--accent);
       color: #fff;
-      font-size: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(52, 47, 42, 0.2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
       transition: transform 0.2s, background 0.2s;
     }
+    .fab-main svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 1.8; fill: none; }
     .fab-main:hover { transform: scale(1.06); }
-    .fab-main.open { background: var(--accent); }
+    .fab-main.open { background: var(--ink); }
 
     .creative-dock {
       display: none;
@@ -209,7 +224,7 @@
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 12px;
-      box-shadow: 0 16px 40px rgba(52, 47, 42, 0.14);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
       min-width: 265px;
     }
     .creative-dock.open { display: flex; }
@@ -226,72 +241,43 @@
       transition: 0.15s;
     }
     .dock-btn:hover { background: var(--accent-soft); }
-    .dock-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dock-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .color-palette { display: flex; align-items: center; gap: 6px; padding: 4px 2px; }
     .color-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid rgba(0,0,0,0.08);
-      cursor: pointer;
-      transition: transform 0.15s;
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.15s;
     }
     .color-dot.active { border-color: var(--ink); transform: scale(1.18); }
 
-    /* Sticker Picker Popover */
+    /* Sticker Drawer */
     .sticker-drawer {
-      position: fixed;
-      bottom: 88px;
-      right: 62px;
-      width: 330px;
-      max-width: calc(100vw - 30px);
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: 0 18px 45px rgba(52, 47, 42, 0.16);
-      padding: 12px;
-      z-index: 95;
-      display: none;
+      position: fixed; bottom: 86px; right: 62px; width: 330px; max-width: calc(100vw - 30px);
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.14); padding: 12px; z-index: 95; display: none;
     }
     .sticker-drawer.open { display: block; }
-    .sticker-tabs {
-      display: flex; gap: 6px; margin-bottom: 10px;
-      border-bottom: 1px solid var(--line); padding-bottom: 8px; flex-wrap: wrap;
-    }
-    .sticker-tab-btn {
-      border: none; background: var(--paper-soft); color: var(--ink);
-      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
-    }
+    .sticker-tabs { display: flex; gap: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; flex-wrap: wrap; }
+    .sticker-tab-btn { border: none; background: var(--paper-soft); color: var(--ink); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
     .sticker-tab-btn.active { background: var(--accent); color: #fff; }
     .sticker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 230px; overflow-y: auto; }
     .sticker-grid.wide { grid-template-columns: repeat(2, 1fr); }
-    .sticker-pick {
-      border: 1px solid transparent; background: var(--paper-soft); border-radius: 12px;
-      padding: 8px 6px; cursor: pointer; font-size: 22px;
-      display: flex; align-items: center; justify-content: center; transition: 0.15s;
-    }
+    .sticker-pick { border: 1px solid transparent; background: var(--paper-soft); border-radius: 12px; padding: 8px 6px; cursor: pointer; font-size: 22px; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
     .sticker-pick:hover { transform: scale(1.06); background: var(--accent-soft); }
     .sticker-pick.quote-pick { font-family: 'Caveat', cursive; font-size: 17px; padding: 7px 10px; border-radius: 999px; }
     .sticker-pick.tape-pick { height: 30px; border-radius: 6px; font-size: 11px; font-weight: 600; color: rgba(52, 47, 42, 0.8); }
 
-    /* Main Workspace + Soft Pastel Right Tabs */
+    /* Workspace + Tabs */
     .workspace { flex: 1; display: flex; overflow: hidden; position: relative; }
     .page-viewport {
-      flex: 1;
-      position: relative;
-      overflow-y: auto;
-      overflow-x: hidden;
+      flex: 1; position: relative; overflow-y: auto; overflow-x: hidden;
       padding: 22px 26px 90px;
       background-color: var(--bg);
       background-image: radial-gradient(var(--dot) 1.15px, transparent 1.15px);
       background-size: 24px 24px;
     }
 
-    #drawCanvas {
-      position: absolute; top: 0; left: 0; z-index: 15;
-      pointer-events: none; touch-action: none; mix-blend-mode: multiply;
-    }
+    #drawCanvas { position: absolute; top: 0; left: 0; z-index: 15; pointer-events: none; touch-action: none; mix-blend-mode: multiply; }
     #drawCanvas.drawing-active { pointer-events: auto; cursor: crosshair; }
 
     #decorLayer { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
@@ -304,74 +290,34 @@
     }
     .decor-item:hover .decor-delete, .decor-item:focus-within .decor-delete { display: flex; }
 
-    .sticky-note {
-      width: 175px; min-height: 120px; background: var(--p-butter);
-      padding: 12px; border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(52, 47, 42, 0.1); transform: rotate(-1.5deg);
-    }
-    .sticky-note textarea {
-      width: 100%; height: 95px; border: none; background: transparent; resize: none;
-      font-family: 'Caveat', cursive; font-size: 19px; color: #3d3528; outline: none;
-    }
-    .sticker-badge {
-      padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(52, 47, 42, 0.08);
-      font-family: 'Caveat', cursive; font-size: 21px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.05); white-space: nowrap;
-    }
+    .sticky-note { width: 175px; min-height: 120px; background: var(--p-butter); padding: 12px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.09); transform: rotate(-1.5deg); }
+    .sticky-note textarea { width: 100%; height: 95px; border: none; background: transparent; resize: none; font-family: 'Caveat', cursive; font-size: 19px; color: #3d3528; outline: none; }
+    .sticker-badge { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.07); font-family: 'Caveat', cursive; font-size: 21px; box-shadow: 0 6px 14px rgba(0,0,0,0.05); white-space: nowrap; }
     .emoji-sticker { font-size: 38px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.08)); }
-    .washi-tape {
-      width: 135px; height: 28px; opacity: 0.72;
-      mix-blend-mode: multiply; border-radius: 3px; transform: rotate(-3deg);
-    }
-    .polaroid {
-      width: 155px; background: #fff; padding: 8px 8px 24px; border-radius: 4px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12); transform: rotate(1.8deg);
-    }
+    .washi-tape { width: 135px; height: 28px; opacity: 0.72; mix-blend-mode: multiply; border-radius: 3px; transform: rotate(-3deg); }
+    .polaroid { width: 155px; background: #fff; padding: 8px 8px 24px; border-radius: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.12); transform: rotate(1.8deg); }
     .polaroid img { width: 100%; height: 125px; object-fit: cover; display: block; border-radius: 2px; }
-    .polaroid input {
-      width: 100%; border: none; margin-top: 6px; text-align: center;
-      font-family: 'Caveat', cursive; font-size: 16px; outline: none;
-    }
+    .polaroid input { width: 100%; border: none; margin-top: 6px; text-align: center; font-family: 'Caveat', cursive; font-size: 16px; outline: none; }
 
-    /* Balanced Pastel Right Index Tabs */
+    /* Right Index Tabs */
     .side-tabs {
-      width: 44px;
-      background: var(--paper-soft);
-      border-left: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      padding: 8px 0;
-      gap: 5px;
-      z-index: 25;
-      overflow-y: auto;
-      flex-shrink: 0;
+      width: 44px; background: var(--paper-soft); border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; padding: 8px 0; gap: 5px; z-index: 25; overflow-y: auto; flex-shrink: 0;
     }
     .side-tab {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      color: var(--ink);
-      border: 1px solid rgba(52, 47, 42, 0.05);
-      border-radius: 0 10px 10px 0;
-      padding: 9px 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      transition: 0.2s;
-      margin-right: 4px;
+      writing-mode: vertical-rl; transform: rotate(180deg); color: var(--ink);
+      border: 1px solid rgba(0,0,0,0.05); border-radius: 0 10px 10px 0;
+      padding: 9px 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px;
+      cursor: pointer; transition: 0.2s; margin-right: 4px;
     }
     .side-tab:nth-child(5n+1) { background: var(--p-peach); }
     .side-tab:nth-child(5n+2) { background: var(--p-sage); }
     .side-tab:nth-child(5n+3) { background: var(--p-blush); }
     .side-tab:nth-child(5n+4) { background: var(--p-sky); }
     .side-tab:nth-child(5n+5) { background: var(--p-butter); }
-    .side-tab:hover { filter: brightness(0.97); }
     .side-tab.active {
-      background: var(--paper) !important;
-      color: var(--ink);
-      border-color: var(--accent);
-      border-right: none;
-      margin-right: 0;
+      background: var(--paper) !important; color: var(--ink);
+      border-color: var(--accent); border-right: none; margin-right: 0;
       box-shadow: -3px 0 10px rgba(0,0,0,0.04);
     }
 
@@ -381,18 +327,45 @@
 
     .spread-header {
       display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 14px; padding-bottom: 10px;
-      border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap;
     }
     .spread-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; }
     .spread-sub { font-size: 13px; color: var(--muted); }
+
+    /* Wellness Module Selector Pills */
+    .module-toggles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      align-items: center;
+    }
+    .mod-pill {
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mod-pill.on {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
     .month-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px; scrollbar-width: none; }
     .month-strip::-webkit-scrollbar { display: none; }
     .month-pill {
       border: 1px solid var(--line); background: var(--paper); color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; transition: 0.15s;
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .month-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
@@ -401,17 +374,10 @@
     #calendarStage.slide-right { transform: translateX(28px); opacity: 0.2; }
 
     .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(52, 47, 42, 0.03);
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.03);
     }
-    .card h3 {
-      font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
-      color: var(--muted); margin-bottom: 10px;
-    }
+    .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 10px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -419,32 +385,20 @@
     /* Calendar */
     .cal-wrapper {
       display: grid; grid-template-columns: 28px repeat(7, 1fr);
-      border: 1px solid var(--line); background: var(--paper);
-      border-radius: 16px; overflow: hidden;
-      box-shadow: 0 8px 24px rgba(52, 47, 42, 0.035);
+      border: 1px solid var(--line); background: var(--paper); border-radius: 16px; overflow: hidden;
     }
     .cal-day-head {
-      background: var(--paper-soft); color: var(--ink);
-      font-size: 11px; font-weight: 700; text-align: center;
-      padding: 9px 4px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line);
+      background: var(--accent-soft); color: var(--ink); font-size: 11px; font-weight: 700;
+      text-align: center; padding: 9px 4px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line);
     }
     .cal-week-label {
-      writing-mode: vertical-rl; transform: rotate(180deg);
-      font-size: 10px; font-weight: 700; color: var(--muted);
-      background: var(--paper-soft); display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid var(--line);
+      writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700;
+      color: var(--muted); background: var(--paper-soft); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line);
     }
-    .cal-cell {
-      min-height: 88px; padding: 6px;
-      border-left: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      cursor: pointer; transition: background 0.15s;
-    }
+    .cal-cell { min-height: 88px; padding: 6px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; }
     .cal-cell:hover { background: var(--paper-soft); }
     .cal-num { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .cal-tag {
-      font-family: 'Caveat', cursive; font-size: 16px; line-height: 1.15;
-      padding: 2px 6px; border-radius: 6px; margin-bottom: 3px; display: block;
-    }
+    .cal-tag { font-family: 'Caveat', cursive; font-size: 16px; line-height: 1.15; padding: 2px 6px; border-radius: 6px; margin-bottom: 3px; display: block; }
     .tag-sage { background: var(--p-sage); }
     .tag-blush { background: var(--p-blush); }
     .tag-peach { background: var(--p-peach); }
@@ -459,57 +413,23 @@
     .progress-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
     .water-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .water-cup {
-      width: 38px; height: 44px; border-radius: 10px;
-      border: 1.5px solid #9cbcd4; background: var(--paper-soft);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; cursor: pointer; transition: 0.18s; opacity: 0.45;
+      width: 38px; height: 44px; border-radius: 10px; border: 1.5px solid #9cbcd4; background: var(--paper-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; opacity: 0.45; transition: 0.18s;
     }
     .water-cup.filled { background: var(--p-sky); opacity: 1; transform: translateY(-2px); }
 
-    /* Vision Board Overview + Interactive Detail View */
-    .vision-card {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
-      overflow: hidden; box-shadow: 0 6px 18px rgba(52, 47, 42, 0.04);
-      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .vision-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(52, 47, 42, 0.08); }
-    .vision-img {
-      height: 165px; background-size: cover; background-position: center;
-      display: flex; align-items: flex-end; justify-content: space-between; padding: 12px;
-    }
-    .vision-img span {
-      background: rgba(255, 255, 255, 0.92); padding: 4px 12px;
-      border-radius: 999px; font-size: 12px; font-weight: 700;
-    }
+    /* Vision Board */
+    .vision-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .vision-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+    .vision-img { height: 165px; background-size: cover; background-position: center; display: flex; align-items: flex-end; justify-content: space-between; padding: 12px; }
+    .vision-img span { background: rgba(255,255,255,0.92); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .vision-body { padding: 14px; }
     .vision-stats { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-
-    .moodboard-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-    .mood-photo {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 6px 14px rgba(52, 47, 42, 0.05);
-    }
+    .moodboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 10px; }
+    .mood-photo { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; position: relative; }
     .mood-photo img { width: 100%; height: 150px; object-fit: cover; display: block; }
-    .mood-photo .cap {
-      padding: 8px 10px;
-      font-family: 'Caveat', cursive;
-      font-size: 18px;
-      color: var(--ink);
-    }
-    .mood-del {
-      position: absolute; top: 8px; right: 8px;
-      width: 24px; height: 24px; border-radius: 50%; border: none;
-      background: rgba(52, 47, 42, 0.78); color: #fff; font-size: 11px; cursor: pointer;
-    }
+    .mood-photo .cap { padding: 8px 10px; font-family: 'Caveat', cursive; font-size: 18px; }
+    .mood-del { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(0,0,0,0.68); color: #fff; font-size: 11px; cursor: pointer; }
 
     input[type="text"], input[type="date"], input[type="time"], input[type="number"], textarea, select {
       width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px;
@@ -517,10 +437,7 @@
     }
     input:focus, textarea:focus { border-color: var(--accent); background: #fff; }
 
-    .btn {
-      background: var(--ink); color: #fff; border: none; border-radius: 12px;
-      padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.18s;
-    }
+    .btn { background: var(--ink); color: #fff; border: none; border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.18s; }
     .btn:hover { opacity: 0.9; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-soft { background: var(--accent-soft); color: var(--ink); }
@@ -528,32 +445,15 @@
     .btn-blush { background: var(--p-blush); color: var(--ink); }
     .btn-sky { background: var(--p-sky); color: var(--ink); }
 
-    .check-row {
-      display: flex; align-items: center; gap: 10px;
-      padding: 7px 4px; border-bottom: 1px dashed var(--line); font-size: 14px;
-    }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px dashed var(--line); font-size: 14px; }
     .check-row.done span { text-decoration: line-through; color: var(--muted); }
     .hand { font-family: 'Caveat', cursive; font-size: 20px; }
 
-    .greeting-box {
-      background: var(--grad); border: 1px solid var(--line); border-radius: 18px;
-      padding: 18px 20px; margin-bottom: 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
+    .greeting-box { background: var(--grad); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--ink); }
 
-    .pill {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--ink);
-    }
-
-    .sparkle {
-      position: fixed; pointer-events: none; font-size: 20px; z-index: 999;
-      animation: floatUp 0.9s ease-out forwards;
-    }
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-48px) scale(1.3); }
-    }
+    .sparkle { position: fixed; pointer-events: none; font-size: 20px; z-index: 999; animation: floatUp 0.9s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-48px) scale(1.3); } }
 
     @media (max-width: 820px) {
       .page-viewport { padding: 14px 12px 90px; }
@@ -568,7 +468,7 @@
   <div class="app-shell">
     <div class="toast-stack" id="toastStack"></div>
 
-    <!-- Clean Minimal Header -->
+    <!-- Ultra-clean Header with Minimal SVG Icons -->
     <header class="top-bar">
       <div class="brand">
         <h1>Vyora</h1>
@@ -576,16 +476,29 @@
       </div>
 
       <div class="top-actions">
-        <div class="theme-dots" title="Αλλαγή γήινης παλέτας">
-          <button class="theme-dot" style="background:#d8cbb8" onclick="setTheme('')" title="Warm Linen & Pastels"></button>
-          <button class="theme-dot" style="background:#d9b39c" onclick="setTheme('theme-sand')" title="Soft Sand & Clay"></button>
-          <button class="theme-dot" style="background:#b7c9ba" onclick="setTheme('theme-mist')" title="Morning Mist"></button>
-          <button class="theme-dot" style="background:#c9cfd6" onclick="setTheme('theme-ivory')" title="Pure Ivory & Stone"></button>
+        <div class="theme-dots" title="Αλλαγή θέματος">
+          <button class="theme-dot" style="background:#d8cab8" onclick="setTheme('')" title="Warm Linen"></button>
+          <button class="theme-dot" style="background:#6f967c" onclick="setTheme('theme-sage')" title="Botanical Sage"></button>
+          <button class="theme-dot" style="background:#c9806b" onclick="setTheme('theme-clay')" title="Terracotta Clay"></button>
+          <button class="theme-dot" style="background:#698da8" onclick="setTheme('theme-sky')" title="Nordic Sky"></button>
         </div>
-        <button class="icon-btn" id="notifBtn" onclick="enableNotifications()" title="Ενεργοποίηση Ειδοποιήσεων">🔔</button>
-        <button class="icon-btn" onclick="startVoiceQuick()" title="Φωνητική εντολή">🎙️</button>
-        <button class="icon-btn" onclick="exportData()" title="Εξαγωγή Backup">⬇️</button>
-        <button class="icon-btn" onclick="document.getElementById('importFile').click()" title="Εισαγωγή Backup">⬆️</button>
+
+        <button class="icon-btn" id="notifBtn" onclick="enableNotifications()" title="Ειδοποιήσεις">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+
+        <button class="icon-btn" onclick="startVoiceQuick()" title="Φωνητική εντολή">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </button>
+
+        <button class="icon-btn" onclick="exportData()" title="Εξαγωγή Backup">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+
+        <button class="icon-btn" onclick="document.getElementById('importFile').click()" title="Εισαγωγή Backup">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
         <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="addPolaroid(event)" />
         <input type="file" id="visionPhotoUpload" accept="image/*" style="display:none" onchange="handleVisionPhotoUpload(event)" />
@@ -596,20 +509,22 @@
     <div class="fab-wrap">
       <div class="creative-dock" id="creativeDock">
         <div class="dock-row">
-          <button class="dock-btn active" id="tool-select" onclick="setTool('select')">👆 Επιλογή</button>
-          <button class="dock-btn" id="tool-pen" onclick="setTool('pen')">✏️ Στυλό</button>
-          <button class="dock-btn" id="tool-highlighter" onclick="setTool('highlighter')">🖍️ Marker</button>
-          <button class="dock-btn" id="tool-eraser" onclick="setTool('eraser')">🧽 Γόμα</button>
+          <button class="dock-btn active" id="tool-select" onclick="setTool('select')">Επιλογή</button>
+          <button class="dock-btn" id="tool-pen" onclick="setTool('pen')">Στυλό</button>
+          <button class="dock-btn" id="tool-highlighter" onclick="setTool('highlighter')">Marker</button>
+          <button class="dock-btn" id="tool-eraser" onclick="setTool('eraser')">Γόμα</button>
         </div>
         <div class="color-palette" id="colorPalette"></div>
         <div class="dock-row" style="border-top:1px solid var(--line);padding-top:8px;">
-          <button class="dock-btn" onclick="addStickyNote()">📝 Σημείωση</button>
-          <button class="dock-btn" onclick="toggleStickerDrawer()">✨ Stickers</button>
-          <button class="dock-btn" onclick="document.getElementById('photoUpload').click()">📷 Φωτό</button>
-          <button class="dock-btn" onclick="clearCurrentCanvas()" title="Καθαρισμός σχεδίου">🗑️</button>
+          <button class="dock-btn" onclick="addStickyNote()">Σημείωση</button>
+          <button class="dock-btn" onclick="toggleStickerDrawer()">Stickers</button>
+          <button class="dock-btn" onclick="document.getElementById('photoUpload').click()">Φωτό</button>
+          <button class="dock-btn" onclick="clearCurrentCanvas()">Καθαρισμός</button>
         </div>
       </div>
-      <button class="fab-main" id="fabMain" onclick="toggleCreativeDock()" title="Δημιουργικά εργαλεία">🎨</button>
+      <button class="fab-main" id="fabMain" onclick="toggleCreativeDock()" title="Δημιουργικά εργαλεία">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
     </div>
 
     <!-- Rich Sticker Drawer -->
@@ -644,13 +559,8 @@
               <button class="btn btn-soft" onclick="changeMonth(1)">Επόμ. →</button>
             </div>
           </div>
-
           <div class="month-strip" id="monthStrip"></div>
-
-          <div id="calendarStage">
-            <div class="cal-wrapper" id="calendarGrid"></div>
-          </div>
-
+          <div id="calendarStage"><div class="cal-wrapper" id="calendarGrid"></div></div>
           <div class="cal-bottom">
             <div class="card">
               <h3>Remember (Μην ξεχάσω αυτόν τον μήνα)</h3>
@@ -676,7 +586,6 @@
             </div>
             <button class="btn btn-sage" onclick="autoPlanDay()">✨ Αυτόματο Ημερήσιο Πλάνο</button>
           </div>
-
           <div class="grid-2">
             <div class="card">
               <h3>Ημερήσιο Πρόγραμμα (Timeline)</h3>
@@ -687,13 +596,11 @@
               </div>
               <div id="scheduleList"></div>
             </div>
-
             <div>
               <div class="card">
                 <h3>Ευγνωμοσύνη (Gratitude)</h3>
                 <input type="text" id="gratitudeInput" class="hand" placeholder="Για τι νιώθεις ευγνωμοσύνη σήμερα;" oninput="saveDayMeta()" />
               </div>
-
               <div class="card">
                 <h3>To-Do Today</h3>
                 <div style="display:flex;gap:6px;margin-bottom:10px;">
@@ -702,7 +609,6 @@
                 </div>
                 <div id="todayTasksList"></div>
               </div>
-
               <div class="card">
                 <h3>Daily Check-in (Ενέργεια & Κίνηση)</h3>
                 <label style="font-size:12px;color:var(--muted);">Επίπεδο Ενέργειας: <b id="energyVal">7</b>/10</label>
@@ -713,20 +619,24 @@
           </div>
         </section>
 
-        <!-- 3. WELLNESS: NUTRITION, FASTING & CYCLE -->
+        <!-- 3. WELLNESS (Customizable Modules + Custom Notes/Trackers!) -->
         <section class="page-section" id="tab-wellness">
           <div class="spread-header">
             <div>
-              <div class="spread-title">Υγεία, Διατροφή & Κύκλος</div>
-              <div class="spread-sub">Fasting timer με ειδοποίηση, παρακολούθηση κύκλου & στόχοι διατροφής</div>
+              <div class="spread-title">Υγεία & Προσωπική Φροντίδα</div>
+              <div class="spread-sub">Επίλεξε ποιες ενότητες θέλεις ενεργές ή πρόσθεσε δικές σου σημειώσεις</div>
             </div>
-            <button class="btn btn-soft" onclick="testNotification()">🔔 Δοκιμή Ειδοποίησης</button>
+            <button class="btn btn-soft" onclick="addCustomWellnessNote()">+ Νέα Σημείωση / Tracker</button>
           </div>
 
-          <div class="grid-2">
-            <div class="card">
-              <h3>⏱️ Intermittent Fasting (Διαλειμματική Νηστεία)</h3>
-              <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;">
+          <!-- Toggle which widgets are shown -->
+          <div class="module-toggles" id="wellnessToggles"></div>
+
+          <div class="grid-2" id="wellnessGrid">
+            <!-- Fasting Card -->
+            <div class="card" id="mod-fasting">
+              <h3>⏱️ Intermittent Fasting</h3>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
                 <select id="fastPlan" onchange="updateFastPlan()">
                   <option value="14">14:10 (14 ώρες fasting)</option>
                   <option value="16" selected>16:8 (16 ώρες fasting)</option>
@@ -746,7 +656,8 @@
               </div>
             </div>
 
-            <div class="card">
+            <!-- Period / Cycle Card -->
+            <div class="card" id="mod-period">
               <h3>🌸 Κύκλος (Πότε αδιαθέτησες)</h3>
               <div id="cycleSummary" style="background:var(--p-blush);padding:12px;border-radius:12px;margin-bottom:12px;font-size:13px;"></div>
               <div class="grid-2" style="gap:8px;margin-bottom:10px;">
@@ -761,29 +672,32 @@
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <button class="btn btn-blush" onclick="logPeriodToday()">+ Αδιαθέτησα σήμερα</button>
-                <button class="btn btn-soft" onclick="logPeriodDate()">Αποθήκευση ημερομηνίας</button>
+                <button class="btn btn-soft" onclick="logPeriodDate()">Αποθήκευση</button>
               </div>
               <div id="periodHistory"></div>
             </div>
-          </div>
 
-          <div class="grid-2">
-            <div class="card">
+            <!-- Nutrition Goals Card -->
+            <div class="card" id="mod-nutrition">
               <h3>🥗 Goals Διατροφής</h3>
               <div style="display:flex;gap:6px;margin-bottom:10px;">
-                <input type="text" id="nutGoalInput" placeholder="π.χ. Χωρίς ζάχαρη, 100g πρωτεΐνη, πράσινη σαλάτα..." />
+                <input type="text" id="nutGoalInput" placeholder="π.χ. Χωρίς ζάχαρη, 100g πρωτεΐνη, σαλάτα..." />
                 <button class="btn btn-accent" onclick="addNutritionGoal()">+</button>
               </div>
               <div id="nutritionGoalsList"></div>
             </div>
 
-            <div class="card">
+            <!-- Hydration Card -->
+            <div class="card" id="mod-water">
               <h3>💧 Στόχος Νερού (<span id="waterCount">0</span>/8 ποτήρια)</h3>
               <p style="font-size:12px;color:var(--muted);">Πάτα πάνω στα ποτήρια καθώς πίνεις νερό μέσα στη μέρα</p>
               <div class="water-row" id="waterRow"></div>
               <button class="btn btn-sky" style="margin-top:12px;" onclick="resetWater()">Μηδενισμός ημέρας</button>
             </div>
           </div>
+
+          <!-- User's Custom Notes / Trackers for anything else -->
+          <div class="grid-2" id="customWellnessList"></div>
         </section>
 
         <!-- 4. JUST TELL ME -->
@@ -797,7 +711,7 @@
           <div class="card">
             <textarea id="tellInput" rows="4" placeholder="π.χ. Την Παρασκευή πρέπει να πάω τράπεζα, να πάρω τηλέφωνο τον Γιώργο και να αγοράσω δώρο"></textarea>
             <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-              <button class="btn btn-accent" onclick="startVoiceIntoTell()">🎙️ Φωνητική Εντολή (Ελληνικά)</button>
+              <button class="btn btn-accent" onclick="startVoiceIntoTell()">Φωνητική Εντολή (Ελληνικά)</button>
               <button class="btn" onclick="parseNaturalInput()">✨ Οργάνωσέ τα αυτόματα</button>
             </div>
             <div id="tellFeedback" style="margin-top:12px;font-size:13px;color:var(--accent);"></div>
@@ -910,9 +824,8 @@
           <div class="grid-2" id="weeklyReportContent"></div>
         </section>
 
-        <!-- 11. VISION BOARD (Interactive Sections!) -->
+        <!-- 11. VISION BOARD -->
         <section class="page-section" id="tab-vision">
-          <!-- Overview Grid -->
           <div id="visionOverview">
             <div class="spread-header">
               <div>
@@ -923,8 +836,6 @@
             </div>
             <div class="grid-4" id="visionGrid"></div>
           </div>
-
-          <!-- Inside a Single Vision Category -->
           <div id="visionDetail" style="display:none;"></div>
         </section>
       </main>
@@ -947,7 +858,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vyora_planner_v3';
+    const STORAGE_KEY = 'vyora_planner_v4';
     let currentTab = 'month';
     let activeVisionId = null;
     let viewYear = new Date().getFullYear();
@@ -976,6 +887,10 @@
       ],
       dayMeta: { gratitude: '', energy: 7, activity: '' },
       wellness: {
+        enabled: { fasting: true, period: true, nutrition: true, water: true },
+        customNotes: [
+          { id: 1, title: 'Συμπληρώματα / Βιταμίνες', text: 'Βιταμίνη D το πρωί, Μαγνήσιο το βράδυ' }
+        ],
         fasting: { active: false, startTime: null, hours: 16, notified: false },
         cycleLength: 28,
         periods: [],
@@ -1004,32 +919,24 @@
         {
           id: 'travel', title: 'Dreams & Travel', sub: 'Τα ταξίδια που θέλω να κάνω',
           img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-          photos: [
-            { id: 1, img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80', caption: 'Ελληνικά νησιά 🌊' }
-          ],
+          photos: [{ id: 1, img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80', caption: 'Ελληνικά νησιά' }],
           notes: [{ id: 1, text: 'Φθινοπωρινό ταξίδι στην Ιταλία ή σε ένα ήσυχο νησί' }],
           steps: [{ id: 1, text: 'Αποταμίευση για αεροπορικά εισιτήρια', done: false }]
         },
         {
           id: 'home', title: 'My Dream Home', sub: 'Το σπίτι που ονειρεύομαι',
           img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
-          photos: [],
-          notes: [{ id: 1, text: 'Φωτεινό σαλόνι με λινές κουρτίνες, ξύλο και φυτά εσωτερικού χώρου' }],
-          steps: [{ id: 1, text: 'Δημιουργία φακέλου με ιδέες διακόσμησης', done: false }]
+          photos: [], notes: [{ id: 1, text: 'Φωτεινό σαλόνι με λινές κουρτίνες και ξύλο' }], steps: []
         },
         {
           id: 'career', title: 'Career & Business', sub: 'Οι επαγγελματικές φιλοδοξίες μου',
           img: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80',
-          photos: [],
-          notes: [{ id: 1, text: 'Ανάπτυξη του δικού μου δημιουργικού project με ελευθερία χρόνου' }],
-          steps: [{ id: 1, text: 'Σχεδιασμός πρώτου πλάνου δράσης', done: false }]
+          photos: [], notes: [{ id: 1, text: 'Ανάπτυξη του δικού μου δημιουργικού project' }], steps: []
         },
         {
           id: 'self', title: 'My Best Self', sub: 'Η καλύτερη εκδοχή του εαυτού μου',
           img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
-          photos: [],
-          notes: [{ id: 1, text: 'Ηρεμία, συνέπεια στη διατροφή, κίνηση και περισσότερος ποιοτικός ύπνος' }],
-          steps: [{ id: 1, text: '3 φορές την εβδομάδα Pilates / περπάτημα', done: false }]
+          photos: [], notes: [{ id: 1, text: 'Ηρεμία, συνέπεια και περισσότερος ποιοτικός ύπνος' }], steps: []
         }
       ],
       drawings: {},
@@ -1037,20 +944,11 @@
     };
 
     let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
-    if (!data.wellness) data.wellness = structuredClone(defaultData.wellness);
-    data.vision.forEach(v => {
-      if (!v.photos) v.photos = [];
-      if (!v.notes) v.notes = [];
-      if (!v.steps) v.steps = [];
-    });
+    if (!data.wellness.enabled) data.wellness.enabled = { fasting: true, period: true, nutrition: true, water: true };
+    if (!data.wellness.customNotes) data.wellness.customNotes = [];
 
     function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-
-    function setTheme(themeClass) {
-      document.body.className = themeClass;
-      data.theme = themeClass;
-      saveData();
-    }
+    function setTheme(themeClass) { document.body.className = themeClass; data.theme = themeClass; saveData(); }
     if (data.theme) document.body.className = data.theme;
 
     /* Notifications */
@@ -1067,59 +965,40 @@
       if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body });
     }
     function enableNotifications() {
-      if (!('Notification' in window)) {
-        showToast('Ειδοποιήσεις', 'Θα βλέπεις τις ειδοποιήσεις μέσα στην εφαρμογή Vyora.');
-        return;
-      }
+      if (!('Notification' in window)) { showToast('Ειδοποιήσεις', 'Θα βλέπεις τις ειδοποιήσεις μέσα στο Vyora.'); return; }
       Notification.requestPermission().then(perm => {
         if (perm === 'granted') {
           document.getElementById('notifBtn').classList.add('notif-on');
-          sendNotification('🔔 Vyora Ειδοποιήσεις', 'Ενεργοποιήθηκαν! Θα σε ενημερώνω για fasting, ραντεβού & κύκλο.');
-        } else {
-          showToast('Ειδοποιήσεις', 'Ενεργοποιήθηκαν οι ειδοποιήσεις εντός εφαρμογής.');
-        }
+          sendNotification('Vyora Ειδοποιήσεις', 'Ενεργοποιήθηκαν για fasting, ραντεβού & κύκλο.');
+        } else { showToast('Ειδοποιήσεις', 'Ενεργοποιήθηκαν οι ειδοποιήσεις εντός εφαρμογής.'); }
       });
     }
-    function testNotification() { sendNotification('✨ Vyora Υπενθύμιση', 'Οι ειδοποιήσεις σου λειτουργούν κανονικά!'); }
 
     function toggleCreativeDock() {
       const dock = document.getElementById('creativeDock');
       const fab = document.getElementById('fabMain');
       const isOpen = dock.classList.toggle('open');
       fab.classList.toggle('open', isOpen);
-      fab.textContent = isOpen ? '✕' : '🎨';
-      if (!isOpen) {
-        document.getElementById('stickerDrawer').classList.remove('open');
-        setTool('select');
-      }
+      if (!isOpen) { document.getElementById('stickerDrawer').classList.remove('open'); setTool('select'); }
     }
 
     function celebrate(x = window.innerWidth / 2, y = window.innerHeight / 2) {
       const icons = ['✨', '🌿', '🤍', '⭐'];
       for (let i = 0; i < 6; i++) {
-        const el = document.createElement('div');
-        el.className = 'sparkle';
-        el.textContent = icons[i % icons.length];
-        el.style.left = (x + (Math.random() * 80 - 40)) + 'px';
-        el.style.top = (y + (Math.random() * 40 - 20)) + 'px';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 950);
+        const el = document.createElement('div'); el.className = 'sparkle'; el.textContent = icons[i % icons.length];
+        el.style.left = (x + (Math.random() * 80 - 40)) + 'px'; el.style.top = (y + (Math.random() * 40 - 20)) + 'px';
+        document.body.appendChild(el); setTimeout(() => el.remove(), 950);
       }
     }
 
     function switchTab(tab, btn) {
-      saveCanvasForTab(currentTab);
-      currentTab = tab;
+      saveCanvasForTab(currentTab); currentTab = tab;
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
       document.querySelectorAll('.side-tab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderAll();
-      setTimeout(() => {
-        resizeCanvas();
-        loadCanvasForTab(currentTab);
-        renderDecors();
-      }, 30);
+      setTimeout(() => { resizeCanvas(); loadCanvasForTab(currentTab); renderDecors(); }, 30);
     }
 
     /* 1. Monthly Calendar */
@@ -1129,16 +1008,14 @@
 
     let monthLock = false;
     function changeMonth(delta) {
-      if (monthLock) return;
-      monthLock = true;
+      if (monthLock) return; monthLock = true;
       const stage = document.getElementById('calendarStage');
       stage.classList.add(delta > 0 ? 'slide-left' : 'slide-right');
       setTimeout(() => {
         viewMonth += delta;
         if (viewMonth < 0) { viewMonth = 11; viewYear--; }
         if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-        renderCalendar();
-        stage.classList.remove('slide-left', 'slide-right');
+        renderCalendar(); stage.classList.remove('slide-left', 'slide-right');
         setTimeout(() => { monthLock = false; }, 180);
       }, 150);
     }
@@ -1147,46 +1024,31 @@
     const calStage = document.getElementById('calendarStage');
     calStage.addEventListener('wheel', (e) => {
       if (tool !== 'select') return;
-      if (Math.abs(e.deltaX) > 22 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        e.preventDefault();
-        changeMonth(e.deltaX > 0 ? 1 : -1);
-      }
+      if (Math.abs(e.deltaX) > 22 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); changeMonth(e.deltaX > 0 ? 1 : -1); }
     }, { passive: false });
-
     let touchStartX = 0, touchStartY = 0;
-    calStage.addEventListener('touchstart', (e) => {
-      if (tool !== 'select') return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
+    calStage.addEventListener('touchstart', (e) => { if (tool !== 'select') return; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
     calStage.addEventListener('touchend', (e) => {
       if (tool !== 'select') return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dx = e.changedTouches[0].clientX - touchStartX; const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) changeMonth(dx < 0 ? 1 : -1);
     }, { passive: true });
 
     function renderCalendar() {
       document.getElementById('monthTitle').textContent = `${viewYear} ${monthNames[viewMonth]}`;
-      document.getElementById('monthStrip').innerHTML = monthShort.map((m, idx) =>
-        `<button class="month-pill ${idx === viewMonth ? 'active' : ''}" onclick="jumpToMonth(${idx})">${m}</button>`
-      ).join('');
-
+      document.getElementById('monthStrip').innerHTML = monthShort.map((m, idx) => `<button class="month-pill ${idx === viewMonth ? 'active' : ''}" onclick="jumpToMonth(${idx})">${m}</button>`).join('');
       const grid = document.getElementById('calendarGrid');
       grid.innerHTML = '<div></div>' + dayHeads.map(d => `<div class="cal-day-head">${d}</div>`).join('');
-
       const firstDay = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
       const totalWeeks = Math.ceil((firstDay + daysInMonth) / 7);
       let dayCounter = 1;
-
       for (let week = 1; week <= totalWeeks; week++) {
         grid.innerHTML += `<div class="cal-week-label">WEEK ${week}</div>`;
         for (let d = 0; d < 7; d++) {
           const cellIndex = (week - 1) * 7 + d;
-          if (cellIndex < firstDay || dayCounter > daysInMonth) {
-            grid.innerHTML += `<div class="cal-cell" style="background:var(--paper-soft);cursor:default;"></div>`;
-          } else {
+          if (cellIndex < firstDay || dayCounter > daysInMonth) { grid.innerHTML += `<div class="cal-cell" style="background:var(--paper-soft);cursor:default;"></div>`; }
+          else {
             const key = `${viewYear}-${viewMonth}-${dayCounter}`;
             const events = data.calEvents[key] || [];
             const tagsHtml = events.map(ev => `<span class="cal-tag tag-${ev.color}">${ev.text}</span>`).join('');
@@ -1195,35 +1057,26 @@
           }
         }
       }
-
       document.getElementById('monthNotes').value = data.monthNotes || '';
       document.getElementById('monthRemList').innerHTML = data.monthRemembers.map(r => `
         <div class="check-row ${r.done ? 'done' : ''}">
           <input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleMonthRem(${r.id}, event)" />
           <span class="hand" style="flex:1">${r.text}</span>
           <button class="dock-btn" onclick="deleteMonthRem(${r.id})">✕</button>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
     function addCalEvent(key, dayNum) {
-      const text = prompt(`Σημείωση για ${dayNum} ${monthNames[viewMonth]}:`);
-      if (!text) return;
+      const text = prompt(`Σημείωση για ${dayNum} ${monthNames[viewMonth]}:`); if (!text) return;
       const colors = ['sage', 'blush', 'peach', 'sky', 'butter'];
-      const color = colors[Math.floor(Math.random() * colors.length)];
       if (!data.calEvents[key]) data.calEvents[key] = [];
-      data.calEvents[key].push({ text, color });
+      data.calEvents[key].push({ text, color: colors[Math.floor(Math.random() * colors.length)] });
       saveData(); renderCalendar();
     }
     function addMonthRemember() {
-      const inp = document.getElementById('monthRemInput');
-      if (!inp.value.trim()) return;
-      data.monthRemembers.push({ id: Date.now(), text: inp.value.trim(), done: false });
-      inp.value = ''; saveData(); renderCalendar();
+      const inp = document.getElementById('monthRemInput'); if (!inp.value.trim()) return;
+      data.monthRemembers.push({ id: Date.now(), text: inp.value.trim(), done: false }); inp.value = ''; saveData(); renderCalendar();
     }
-    function toggleMonthRem(id, e) {
-      const item = data.monthRemembers.find(r => r.id === id);
-      if (item) { item.done = !item.done; if (item.done) celebrate(e.clientX, e.clientY); saveData(); renderCalendar(); }
-    }
+    function toggleMonthRem(id, e) { const item = data.monthRemembers.find(r => r.id === id); if (item) { item.done = !item.done; if (item.done) celebrate(e.clientX, e.clientY); saveData(); renderCalendar(); } }
     function deleteMonthRem(id) { data.monthRemembers = data.monthRemembers.filter(r => r.id !== id); saveData(); renderCalendar(); }
     function saveMonthNotes() { data.monthNotes = document.getElementById('monthNotes').value; saveData(); }
 
@@ -1231,27 +1084,11 @@
     function renderDay() {
       const pending = data.tasks.filter(t => !t.done).length;
       const firstAppt = data.schedule[0] ? `${data.schedule[0].text} στις ${data.schedule[0].time}` : 'ελεύθερο πρωινό';
-      document.getElementById('morningGreeting').textContent =
-        `«Καλημέρα! Σήμερα έχεις ${firstAppt}, ${pending} εκκρεμότητες και λίγο ελεύθερο χρόνο το απόγευμα. Ας οργανώσουμε την ημέρα σου.»`;
-
-      document.getElementById('scheduleList').innerHTML = data.schedule
-        .sort((a,b) => a.time.localeCompare(b.time))
-        .map(s => `
-          <div class="check-row">
-            <span class="pill" style="background:var(--p-peach)">${s.time}</span>
-            <span class="hand" style="flex:1">${s.text}</span>
-            <button class="dock-btn" onclick="deleteSchedule(${s.id})">✕</button>
-          </div>
-        `).join('');
-
+      document.getElementById('morningGreeting').textContent = `«Καλημέρα! Σήμερα έχεις ${firstAppt}, ${pending} εκκρεμότητες και λίγο ελεύθερο χρόνο το απόγευμα. Ας οργανώσουμε την ημέρα σου.»`;
+      document.getElementById('scheduleList').innerHTML = data.schedule.sort((a,b) => a.time.localeCompare(b.time)).map(s => `
+        <div class="check-row"><span class="pill" style="background:var(--p-peach)">${s.time}</span><span class="hand" style="flex:1">${s.text}</span><button class="dock-btn" onclick="deleteSchedule(${s.id})">✕</button></div>`).join('');
       document.getElementById('todayTasksList').innerHTML = data.tasks.map(t => `
-        <div class="check-row ${t.done ? 'done' : ''}">
-          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id}, event)" />
-          <span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when || 'Σήμερα'})</small></span>
-          <button class="dock-btn" onclick="deleteTask(${t.id})">✕</button>
-        </div>
-      `).join('');
-
+        <div class="check-row ${t.done ? 'done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id}, event)" /><span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when || 'Σήμερα'})</small></span><button class="dock-btn" onclick="deleteTask(${t.id})">✕</button></div>`).join('');
       document.getElementById('gratitudeInput').value = data.dayMeta.gratitude || '';
       document.getElementById('energyRange').value = data.dayMeta.energy || 7;
       document.getElementById('energyVal').textContent = data.dayMeta.energy || 7;
@@ -1264,155 +1101,115 @@
         { id: 3, time: '14:00', text: 'Μεσημεριανό & μικρό διάλειμμα' },
         { id: 4, time: '17:30', text: 'Κίνηση / Pilates / Περπάτημα' },
         { id: 5, time: '21:00', text: 'Βραδινό Daily Reflection & χαλάρωση' }
-      ];
-      saveData(); renderDay(); celebrate();
+      ]; saveData(); renderDay(); celebrate();
     }
-    function addScheduleItem() {
-      const time = document.getElementById('schedTime').value;
-      const text = document.getElementById('schedText').value.trim();
-      if (!text) return;
-      data.schedule.push({ id: Date.now(), time, text });
-      document.getElementById('schedText').value = '';
-      saveData(); renderDay();
-    }
+    function addScheduleItem() { const time = document.getElementById('schedTime').value; const text = document.getElementById('schedText').value.trim(); if (!text) return; data.schedule.push({ id: Date.now(), time, text }); document.getElementById('schedText').value = ''; saveData(); renderDay(); }
     function deleteSchedule(id) { data.schedule = data.schedule.filter(s => s.id !== id); saveData(); renderDay(); }
-    function addTask() {
-      const inp = document.getElementById('taskInput');
-      if (!inp.value.trim()) return;
-      data.tasks.push({ id: Date.now(), text: inp.value.trim(), done: false, when: 'Σήμερα' });
-      inp.value = ''; saveData(); renderAll();
-    }
-    function toggleTask(id, e) {
-      const t = data.tasks.find(x => x.id === id);
-      if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); }
-    }
+    function addTask() { const inp = document.getElementById('taskInput'); if (!inp.value.trim()) return; data.tasks.push({ id: Date.now(), text: inp.value.trim(), done: false, when: 'Σήμερα' }); inp.value = ''; saveData(); renderAll(); }
+    function toggleTask(id, e) { const t = data.tasks.find(x => x.id === id); if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); } }
     function deleteTask(id) { data.tasks = data.tasks.filter(t => t.id !== id); saveData(); renderAll(); }
-    function saveDayMeta() {
-      data.dayMeta.gratitude = document.getElementById('gratitudeInput').value;
-      data.dayMeta.energy = document.getElementById('energyRange').value;
-      document.getElementById('energyVal').textContent = data.dayMeta.energy;
-      data.dayMeta.activity = document.getElementById('activityInput').value;
-      saveData();
+    function saveDayMeta() { data.dayMeta.gratitude = document.getElementById('gratitudeInput').value; data.dayMeta.energy = document.getElementById('energyRange').value; document.getElementById('energyVal').textContent = data.dayMeta.energy; data.dayMeta.activity = document.getElementById('activityInput').value; saveData(); }
+
+    /* 3. Customizable Wellness (Toggle Fasting, Period, Nutrition, Water + Custom Notes!) */
+    function toggleWellnessMod(key) {
+      data.wellness.enabled[key] = !data.wellness.enabled[key];
+      saveData(); renderWellness();
+    }
+    function addCustomWellnessNote() {
+      const title = prompt('Τίτλος νέας σημείωσης / tracker (π.χ. Ύπνος, Βιταμίνες, Skincare, Προπόνηση):');
+      if (!title || !title.trim()) return;
+      data.wellness.customNotes.unshift({ id: Date.now(), title: title.trim(), text: '' });
+      saveData(); renderWellness();
+    }
+    function updateCustomWellnessNote(id, val) {
+      const n = data.wellness.customNotes.find(x => x.id === id);
+      if (n) { n.text = val; saveData(); }
+    }
+    function deleteCustomWellnessNote(id) {
+      data.wellness.customNotes = data.wellness.customNotes.filter(x => x.id !== id);
+      saveData(); renderWellness();
     }
 
-    /* 3. Wellness */
     function updateFastPlan() { data.wellness.fasting.hours = Number(document.getElementById('fastPlan').value); saveData(); updateFastingUI(); }
-    function startFasting() {
-      data.wellness.fasting = { active: true, startTime: Date.now(), hours: Number(document.getElementById('fastPlan').value), notified: false };
-      saveData(); updateFastingUI();
-      showToast('⏱️ Fasting ξεκίνησε!', `Θα σε ειδοποιήσω μόλις ολοκληρωθούν οι ${data.wellness.fasting.hours} ώρες.`);
-    }
+    function startFasting() { data.wellness.fasting = { active: true, startTime: Date.now(), hours: Number(document.getElementById('fastPlan').value), notified: false }; saveData(); updateFastingUI(); showToast('Fasting ξεκίνησε', `Θα σε ειδοποιήσω μόλις ολοκληρωθούν οι ${data.wellness.fasting.hours} ώρες.`); }
     function stopFasting() { data.wellness.fasting.active = false; data.wellness.fasting.startTime = null; saveData(); updateFastingUI(); }
     function updateFastingUI() {
       const f = data.wellness.fasting;
       document.getElementById('fastPlan').value = f.hours || 16;
-      const clock = document.getElementById('fastClock');
-      const status = document.getElementById('fastStatusLabel');
-      const endInfo = document.getElementById('fastEndInfo');
-      const bar = document.getElementById('fastProgress');
-
-      if (!f.active || !f.startTime) {
-        status.textContent = 'Έτοιμο για έναρξη';
-        clock.textContent = '00:00:00';
-        endInfo.textContent = 'Πάτα «Έναρξη Fasting» όταν τελειώσεις το τελευταίο σου γεύμα.';
-        bar.style.width = '0%';
-        return;
-      }
-      const totalMs = f.hours * 3600 * 1000;
-      const endMs = f.startTime + totalMs;
-      const remaining = Math.max(0, endMs - Date.now());
+      const clock = document.getElementById('fastClock'); const status = document.getElementById('fastStatusLabel'); const endInfo = document.getElementById('fastEndInfo'); const bar = document.getElementById('fastProgress');
+      if (!f.active || !f.startTime) { status.textContent = 'Έτοιμο για έναρξη'; clock.textContent = '00:00:00'; endInfo.textContent = 'Πάτα «Έναρξη Fasting» όταν τελειώσεις το τελευταίο σου γεύμα.'; bar.style.width = '0%'; return; }
+      const totalMs = f.hours * 3600 * 1000; const endMs = f.startTime + totalMs; const remaining = Math.max(0, endMs - Date.now());
       bar.style.width = Math.min(100, ((Date.now() - f.startTime) / totalMs) * 100).toFixed(1) + '%';
-      const endDate = new Date(endMs);
-      const endStr = endDate.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' });
-
+      const endDate = new Date(endMs); const endStr = endDate.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' });
       if (remaining === 0) {
-        status.textContent = '✅ Ολοκληρώθηκε!';
-        clock.textContent = '00:00:00';
-        endInfo.textContent = `Το fasting σου ολοκληρώθηκε στις ${endStr}!`;
-        if (!f.notified) {
-          f.notified = true; saveData();
-          sendNotification('✅ Τέλος Fasting!', `Μπράβο! Ολοκλήρωσες ${f.hours} ώρες fasting.`);
-          celebrate();
-        }
+        status.textContent = 'Ολοκληρώθηκε!'; clock.textContent = '00:00:00'; endInfo.textContent = `Το fasting σου ολοκληρώθηκε στις ${endStr}!`;
+        if (!f.notified) { f.notified = true; saveData(); sendNotification('Τέλος Fasting!', `Μπράβο! Ολοκλήρωσες ${f.hours} ώρες fasting.`); celebrate(); }
       } else {
-        const hrs = Math.floor(remaining / 3600000);
-        const mins = Math.floor((remaining % 3600000) / 60000);
-        const secs = Math.floor((remaining % 60000) / 1000);
-        status.textContent = 'Σε εξέλιξη • Απομένουν';
-        clock.textContent = `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        const hrs = Math.floor(remaining / 3600000); const mins = Math.floor((remaining % 3600000) / 60000); const secs = Math.floor((remaining % 60000) / 1000);
+        status.textContent = 'Σε εξέλιξη • Απομένουν'; clock.textContent = `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
         endInfo.textContent = `Τελειώνει στις ${endStr} (${endDate.toLocaleDateString('el-GR')})`;
       }
     }
 
     function saveCycleLen() { data.wellness.cycleLength = Number(document.getElementById('cycleLenInput').value) || 28; saveData(); renderWellness(); }
-    function logPeriodToday() {
-      const today = new Date().toISOString().split('T')[0];
-      if (!data.wellness.periods.includes(today)) { data.wellness.periods.unshift(today); data.wellness.periods.sort().reverse(); }
-      saveData(); renderWellness(); showToast('🌸 Κύκλος', 'Καταχωρήθηκε η σημερινή ημερομηνία.');
-    }
-    function logPeriodDate() {
-      const d = document.getElementById('periodDateInput').value; if (!d) return;
-      if (!data.wellness.periods.includes(d)) { data.wellness.periods.unshift(d); data.wellness.periods.sort().reverse(); }
-      saveData(); renderWellness();
-    }
+    function logPeriodToday() { const today = new Date().toISOString().split('T')[0]; if (!data.wellness.periods.includes(today)) { data.wellness.periods.unshift(today); data.wellness.periods.sort().reverse(); } saveData(); renderWellness(); showToast('Κύκλος', 'Καταχωρήθηκε η σημερινή ημερομηνία.'); }
+    function logPeriodDate() { const d = document.getElementById('periodDateInput').value; if (!d) return; if (!data.wellness.periods.includes(d)) { data.wellness.periods.unshift(d); data.wellness.periods.sort().reverse(); } saveData(); renderWellness(); }
     function deletePeriod(d) { data.wellness.periods = data.wellness.periods.filter(x => x !== d); saveData(); renderWellness(); }
-    function addNutritionGoal() {
-      const inp = document.getElementById('nutGoalInput'); if (!inp.value.trim()) return;
-      data.wellness.nutritionGoals.push({ id: Date.now(), text: inp.value.trim(), done: false });
-      inp.value = ''; saveData(); renderWellness();
-    }
-    function toggleNutGoal(id, e) {
-      const g = data.wellness.nutritionGoals.find(x => x.id === id);
-      if (g) { g.done = !g.done; if (g.done) celebrate(e.clientX, e.clientY); saveData(); renderWellness(); }
-    }
+    function addNutritionGoal() { const inp = document.getElementById('nutGoalInput'); if (!inp.value.trim()) return; data.wellness.nutritionGoals.push({ id: Date.now(), text: inp.value.trim(), done: false }); inp.value = ''; saveData(); renderWellness(); }
+    function toggleNutGoal(id, e) { const g = data.wellness.nutritionGoals.find(x => x.id === id); if (g) { g.done = !g.done; if (g.done) celebrate(e.clientX, e.clientY); saveData(); renderWellness(); } }
     function deleteNutGoal(id) { data.wellness.nutritionGoals = data.wellness.nutritionGoals.filter(x => x.id !== id); saveData(); renderWellness(); }
     function setWater(count) { data.wellness.water = count; saveData(); renderWellness(); if (count === 8) celebrate(); }
     function resetWater() { data.wellness.water = 0; saveData(); renderWellness(); }
 
     function renderWellness() {
+      const en = data.wellness.enabled;
+      const labels = [
+        { k: 'fasting', name: '⏱️ Fasting' },
+        { k: 'period', name: '🌸 Κύκλος' },
+        { k: 'nutrition', name: '🥗 Διατροφή' },
+        { k: 'water', name: '💧 Νερό' }
+      ];
+      document.getElementById('wellnessToggles').innerHTML =
+        '<span style="font-size:12px;color:var(--muted);font-weight:600;margin-right:4px;">Εμφάνιση:</span>' +
+        labels.map(l => `<button class="mod-pill ${en[l.k] ? 'on' : ''}" onclick="toggleWellnessMod('${l.k}')">${en[l.k] ? '✓ ' : '+ '}${l.name}</button>`).join('');
+
+      document.getElementById('mod-fasting').style.display = en.fasting ? 'block' : 'none';
+      document.getElementById('mod-period').style.display = en.period ? 'block' : 'none';
+      document.getElementById('mod-nutrition').style.display = en.nutrition ? 'block' : 'none';
+      document.getElementById('mod-water').style.display = en.water ? 'block' : 'none';
+
       updateFastingUI();
       document.getElementById('cycleLenInput').value = data.wellness.cycleLength || 28;
       const summary = document.getElementById('cycleSummary');
-      if (data.wellness.periods.length === 0) {
-        summary.innerHTML = 'Καταχώρησε την τελευταία ημερομηνία που αδιαθέτησες για να υπολογίσει το Vyora τον κύκλο σου.';
-      } else {
-        const last = new Date(data.wellness.periods[0] + 'T00:00:00');
-        const today = new Date(); today.setHours(0,0,0,0);
+      if (data.wellness.periods.length === 0) { summary.innerHTML = 'Καταχώρησε την τελευταία ημερομηνία που αδιαθέτησες για να υπολογίσει το Vyora τον κύκλο σου.'; }
+      else {
+        const last = new Date(data.wellness.periods[0] + 'T00:00:00'); const today = new Date(); today.setHours(0,0,0,0);
         const dayOfCycle = Math.floor((today - last) / 86400000) + 1;
         const nextDate = new Date(last.getTime() + (data.wellness.cycleLength || 28) * 86400000);
         const daysLeft = Math.ceil((nextDate - today) / 86400000);
-        summary.innerHTML = `
-          <div><b>Ημέρα κύκλου:</b> ${dayOfCycle > 0 ? dayOfCycle + 'η μέρα' : 'Προγραμματισμένη'}</div>
-          <div style="margin-top:4px;"><b>Επόμενη αναμενόμενη:</b> ${nextDate.toLocaleDateString('el-GR')}
-          (${daysLeft > 0 ? `σε ${daysLeft} μέρες` : daysLeft === 0 ? 'Σήμερα' : `πριν ${Math.abs(daysLeft)} μέρες`})</div>`;
+        summary.innerHTML = `<div><b>Ημέρα κύκλου:</b> ${dayOfCycle > 0 ? dayOfCycle + 'η μέρα' : 'Προγραμματισμένη'}</div><div style="margin-top:4px;"><b>Επόμενη αναμενόμενη:</b> ${nextDate.toLocaleDateString('el-GR')} (${daysLeft > 0 ? `σε ${daysLeft} μέρες` : daysLeft === 0 ? 'Σήμερα' : `πριν ${Math.abs(daysLeft)} μέρες`})</div>`;
       }
-      document.getElementById('periodHistory').innerHTML = data.wellness.periods.slice(0, 5).map(d => `
-        <div class="check-row" style="justify-content:space-between;">
-          <span>📅 ${new Date(d + 'T00:00:00').toLocaleDateString('el-GR')}</span>
-          <button class="dock-btn" onclick="deletePeriod('${d}')">✕</button>
-        </div>
-      `).join('');
-      document.getElementById('nutritionGoalsList').innerHTML = data.wellness.nutritionGoals.map(g => `
-        <div class="check-row ${g.done ? 'done' : ''}">
-          <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleNutGoal(${g.id}, event)" />
-          <span style="flex:1">${g.text}</span>
-          <button class="dock-btn" onclick="deleteNutGoal(${g.id})">✕</button>
-        </div>
-      `).join('');
-      const w = data.wellness.water || 0;
-      document.getElementById('waterCount').textContent = w;
-      let cups = '';
-      for (let i = 1; i <= 8; i++) cups += `<button class="water-cup ${i <= w ? 'filled' : ''}" onclick="setWater(${i})">💧</button>`;
+      document.getElementById('periodHistory').innerHTML = data.wellness.periods.slice(0, 5).map(d => `<div class="check-row" style="justify-content:space-between;"><span>📅 ${new Date(d + 'T00:00:00').toLocaleDateString('el-GR')}</span><button class="dock-btn" onclick="deletePeriod('${d}')">✕</button></div>`).join('');
+      document.getElementById('nutritionGoalsList').innerHTML = data.wellness.nutritionGoals.map(g => `<div class="check-row ${g.done ? 'done' : ''}"><input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleNutGoal(${g.id}, event)" /><span style="flex:1">${g.text}</span><button class="dock-btn" onclick="deleteNutGoal(${g.id})">✕</button></div>`).join('');
+      const w = data.wellness.water || 0; document.getElementById('waterCount').textContent = w;
+      let cups = ''; for (let i = 1; i <= 8; i++) cups += `<button class="water-cup ${i <= w ? 'filled' : ''}" onclick="setWater(${i})">💧</button>`;
       document.getElementById('waterRow').innerHTML = cups;
+
+      document.getElementById('customWellnessList').innerHTML = data.wellness.customNotes.map(n => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="margin:0;">📝 ${n.title}</h3>
+            <button class="dock-btn" onclick="deleteCustomWellnessNote(${n.id})">✕</button>
+          </div>
+          <textarea rows="3" placeholder="Γράψε εδώ τις σημειώσεις σου..." oninput="updateCustomWellnessNote(${n.id}, this.value)">${n.text}</textarea>
+        </div>
+      `).join('');
     }
 
     setInterval(() => {
-      updateFastingUI();
-      const now = new Date();
-      const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-      if (now.getSeconds() === 0) {
-        data.schedule.forEach(s => { if (s.time === hhmm) sendNotification('⏰ Ώρα για το πρόγραμμά σου', s.text); });
-      }
+      if (data.wellness.enabled.fasting) updateFastingUI();
+      const now = new Date(); const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      if (now.getSeconds() === 0) { data.schedule.forEach(s => { if (s.time === hhmm) sendNotification('Ώρα για το πρόγραμμά σου', s.text); }); }
     }, 1000);
 
     /* 4. Just Tell Me */
@@ -1422,154 +1219,71 @@
       const foundDay = days.find(d => raw.toLowerCase().includes(d.toLowerCase())) || 'Σήμερα';
       const parts = raw.replace(/την |το |τον /gi, '').split(/,| και |\.|;/i).map(s => s.replace(/πρέπει να|να /gi, '').trim()).filter(s => s.length > 2);
       parts.forEach(p => data.tasks.push({ id: Date.now() + Math.random(), text: p, done: false, when: foundDay }));
-      saveData(); renderAll();
-      document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
+      saveData(); renderAll(); document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
       document.getElementById('tellInput').value = ''; celebrate();
     }
     function runVoice(callback) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { alert('Ο browser σου δεν υποστηρίζει Web Speech API. Δοκίμασε Chrome/Edge ή γράψε το κείμενο.'); return; }
-      const rec = new SR(); rec.lang = 'el-GR'; rec.start();
-      rec.onresult = (e) => callback(e.results[0][0].transcript);
+      const rec = new SR(); rec.lang = 'el-GR'; rec.start(); rec.onresult = (e) => callback(e.results[0][0].transcript);
     }
     function startVoiceIntoTell() { runVoice((text) => { document.getElementById('tellInput').value = text; parseNaturalInput(); }); }
     function startVoiceQuick() { switchTab('tell', document.querySelectorAll('.side-tab')[3]); startVoiceIntoTell(); }
 
     /* 5. Memories */
-    function addMemory() {
-      const cat = document.getElementById('memCat').value;
-      const text = document.getElementById('memText').value.trim(); if (!text) return;
-      data.memories.unshift({ id: Date.now(), cat, text, date: new Date().toLocaleDateString('el-GR') });
-      document.getElementById('memText').value = ''; saveData(); renderMemories();
-    }
+    function addMemory() { const cat = document.getElementById('memCat').value; const text = document.getElementById('memText').value.trim(); if (!text) return; data.memories.unshift({ id: Date.now(), cat, text, date: new Date().toLocaleDateString('el-GR') }); document.getElementById('memText').value = ''; saveData(); renderMemories(); }
     function renderMemories() {
       const q = (document.getElementById('memorySearch')?.value || '').toLowerCase();
       const filtered = data.memories.filter(m => !q || m.text.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q));
-      document.getElementById('memoryList').innerHTML = filtered.map(m => `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <div>
-            <span class="pill" style="background:var(--p-butter)">${m.cat}</span>
-            <small style="color:var(--muted);margin-left:6px;">${m.date}</small>
-            <p style="margin-top:6px;">${m.text}</p>
-          </div>
-          <button class="dock-btn" onclick="deleteMemory(${m.id})">✕</button>
-        </div>
-      `).join('') || '<p style="color:var(--muted);font-size:13px;">Δεν βρέθηκαν σχετικές μνήμες.</p>';
+      document.getElementById('memoryList').innerHTML = filtered.map(m => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="pill" style="background:var(--p-butter)">${m.cat}</span><small style="color:var(--muted);margin-left:6px;">${m.date}</small><p style="margin-top:6px;">${m.text}</p></div><button class="dock-btn" onclick="deleteMemory(${m.id})">✕</button></div>`).join('') || '<p style="color:var(--muted);font-size:13px;">Δεν βρέθηκαν σχετικές μνήμες.</p>';
     }
     function deleteMemory(id) { data.memories = data.memories.filter(m => m.id !== id); saveData(); renderMemories(); }
 
     /* 6. Life Balance */
     function renderBalance() {
       const fills = ['#b6cdb9', '#e5b8bf', '#e6bfa8', '#b2cde0', '#e8d89e'];
-      document.getElementById('balanceContainer').innerHTML = data.balance.map((b, i) => `
-        <div style="margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px;">
-            <span>${b.name}</span><span>${b.score}%</span>
-          </div>
-          <input type="range" min="0" max="100" value="${b.score}" oninput="updateBalance(${i}, this.value)" style="width:100%;" />
-          <div style="height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:4px;">
-            <div style="width:${b.score}%;height:100%;background:${fills[i % fills.length]};"></div>
-          </div>
-        </div>
-      `).join('');
+      document.getElementById('balanceContainer').innerHTML = data.balance.map((b, i) => `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px;"><span>${b.name}</span><span>${b.score}%</span></div><input type="range" min="0" max="100" value="${b.score}" oninput="updateBalance(${i}, this.value)" style="width:100%;" /><div style="height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:4px;"><div style="width:${b.score}%;height:100%;background:${fills[i % fills.length]};"></div></div></div>`).join('');
     }
     function updateBalance(idx, val) { data.balance[idx].score = Number(val); saveData(); renderBalance(); renderWeekly(); }
 
     /* 7. Daily Reflection */
     function saveReflection() {
-      const good = document.getElementById('refGood').value.trim();
-      const hard = document.getElementById('refHard').value.trim();
-      const tom = document.getElementById('refTomorrow').value.trim();
+      const good = document.getElementById('refGood').value.trim(); const hard = document.getElementById('refHard').value.trim(); const tom = document.getElementById('refTomorrow').value.trim();
       if (!good && !hard && !tom) return;
       data.reflections.unshift({ id: Date.now(), date: new Date().toLocaleDateString('el-GR'), good, hard, tom });
       document.getElementById('refGood').value = ''; document.getElementById('refHard').value = ''; document.getElementById('refTomorrow').value = '';
       saveData(); renderReflections(); celebrate();
     }
-    function renderReflections() {
-      document.getElementById('reflectionHistory').innerHTML = data.reflections.map(r => `
-        <div class="card">
-          <div class="pill" style="margin-bottom:8px;background:var(--p-blush)">${r.date}</div>
-          <p><b>Πήγε καλά:</b> ${r.good || '-'}</p>
-          <p><b>Με δυσκόλεψε:</b> ${r.hard || '-'}</p>
-          <p><b>Αλλαγή για αύριο:</b> ${r.tom || '-'}</p>
-        </div>
-      `).join('');
-    }
+    function renderReflections() { document.getElementById('reflectionHistory').innerHTML = data.reflections.map(r => `<div class="card"><div class="pill" style="margin-bottom:8px;background:var(--p-blush)">${r.date}</div><p><b>Πήγε καλά:</b> ${r.good || '-'}</p><p><b>Με δυσκόλεψε:</b> ${r.hard || '-'}</p><p><b>Αλλαγή για αύριο:</b> ${r.tom || '-'}</p></div>`).join(''); }
 
     /* 8. Smart Rescheduler */
     function renderReschedule() {
       const pending = data.tasks.filter(t => !t.done);
-      document.getElementById('rescheduleList').innerHTML = pending.length ? pending.map(t => `
-        <div class="check-row" style="justify-content:space-between;flex-wrap:wrap;">
-          <span>${t.text} <small style="color:var(--muted)">(${t.when})</small></span>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-sage" onclick="moveTask(${t.id}, 'Αύριο Πρωί')">Αύριο Πρωί</button>
-            <button class="btn btn-blush" onclick="moveTask(${t.id}, 'Αύριο Απόγευμα')">Αύριο Απόγευμα</button>
-            <button class="btn btn-sky" onclick="moveTask(${t.id}, 'Σαββατοκύριακο')">ΣΚ</button>
-          </div>
-        </div>
-      `).join('') : '<p style="color:var(--muted);">Όλες οι εργασίες σου είναι ολοκληρωμένες! ✨</p>';
+      document.getElementById('rescheduleList').innerHTML = pending.length ? pending.map(t => `<div class="check-row" style="justify-content:space-between;flex-wrap:wrap;"><span>${t.text} <small style="color:var(--muted)">(${t.when})</small></span><div style="display:flex;gap:6px;"><button class="btn btn-sage" onclick="moveTask(${t.id}, 'Αύριο Πρωί')">Αύριο Πρωί</button><button class="btn btn-blush" onclick="moveTask(${t.id}, 'Αύριο Απόγευμα')">Αύριο Απόγευμα</button><button class="btn btn-sky" onclick="moveTask(${t.id}, 'Σαββατοκύριακο')">ΣΚ</button></div></div>`).join('') : '<p style="color:var(--muted);">Όλες οι εργασίες σου είναι ολοκληρωμένες! ✨</p>';
     }
     function moveTask(id, slot) { const t = data.tasks.find(x => x.id === id); if (t) { t.when = slot; saveData(); renderAll(); } }
 
     /* 9. Never Forget */
-    function addNeverForget() {
-      const title = document.getElementById('nfTitle').value.trim();
-      const date = document.getElementById('nfDate').value;
-      const type = document.getElementById('nfType').value;
-      if (!title || !date) return;
-      data.neverForget.push({ id: Date.now(), title, date, type });
-      document.getElementById('nfTitle').value = ''; saveData(); renderNeverForget();
-    }
-    function renderNeverForget() {
-      document.getElementById('neverForgetList').innerHTML = data.neverForget.map(n => `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <span class="pill" style="background:var(--p-peach)">${n.type}</span>
-            <strong style="margin-left:8px;">${n.title}</strong>
-            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Ημερομηνία: ${n.date}</div>
-          </div>
-          <button class="dock-btn" onclick="deleteNF(${n.id})">✕</button>
-        </div>
-      `).join('');
-    }
+    function addNeverForget() { const title = document.getElementById('nfTitle').value.trim(); const date = document.getElementById('nfDate').value; const type = document.getElementById('nfType').value; if (!title || !date) return; data.neverForget.push({ id: Date.now(), title, date, type }); document.getElementById('nfTitle').value = ''; saveData(); renderNeverForget(); }
+    function renderNeverForget() { document.getElementById('neverForgetList').innerHTML = data.neverForget.map(n => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><span class="pill" style="background:var(--p-peach)">${n.type}</span><strong style="margin-left:8px;">${n.title}</strong><div style="font-size:12px;color:var(--muted);margin-top:4px;">Ημερομηνία: ${n.date}</div></div><button class="dock-btn" onclick="deleteNF(${n.id})">✕</button></div>`).join(''); }
     function deleteNF(id) { data.neverForget = data.neverForget.filter(n => n.id !== id); saveData(); renderNeverForget(); }
 
     /* 10. Weekly Report */
     function renderWeekly() {
-      const done = data.tasks.filter(t => t.done).length;
-      const left = data.tasks.filter(t => !t.done).length;
+      const done = data.tasks.filter(t => t.done).length; const left = data.tasks.filter(t => !t.done).length;
       const avgBal = Math.round(data.balance.reduce((s, b) => s + b.score, 0) / data.balance.length);
       const lowest = [...data.balance].sort((a,b) => a.score - b.score)[0];
-
-      document.getElementById('weeklyReportContent').innerHTML = `
-        <div class="card">
-          <h3>Ολοκληρώθηκαν</h3>
-          <div class="spread-title">${done} εργασίες</div>
-          <p class="spread-sub">Έμειναν πίσω: ${left}</p>
-        </div>
-        <div class="card">
-          <h3>Μέσος όρος Life Balance</h3>
-          <div class="spread-title">${avgBal}%</div>
-          <p class="spread-sub">Πρόταση επόμενης εβδομάδας: Δώσε λίγη παραπάνω φροντίδα στον τομέα «${lowest.name}».</p>
-        </div>
-      `;
+      document.getElementById('weeklyReportContent').innerHTML = `<div class="card"><h3>Ολοκληρώθηκαν</h3><div class="spread-title">${done} εργασίες</div><p class="spread-sub">Έμειναν πίσω: ${left}</p></div><div class="card"><h3>Μέσος όρος Life Balance</h3><div class="spread-title">${avgBal}%</div><p class="spread-sub">Πρόταση επόμενης εβδομάδας: Δώσε λίγη παραπάνω φροντίδα στον τομέα «${lowest.name}».</p></div>`;
     }
 
-    /* 11. Interactive Vision Board (Enter any section & add photos, notes, steps!) */
+    /* 11. Interactive Vision Board */
     function renderVision() {
-      const overview = document.getElementById('visionOverview');
-      const detail = document.getElementById('visionDetail');
-
+      const overview = document.getElementById('visionOverview'); const detail = document.getElementById('visionDetail');
       if (!activeVisionId) {
-        overview.style.display = 'block';
-        detail.style.display = 'none';
+        overview.style.display = 'block'; detail.style.display = 'none';
         document.getElementById('visionGrid').innerHTML = data.vision.map(v => `
           <div class="vision-card" onclick="openVisionSection('${v.id}')">
-            <div class="vision-img" style="background-image:url('${v.img}')">
-              <span>${v.title}</span>
-              <span style="font-size:11px;">Άνοιγμα →</span>
-            </div>
+            <div class="vision-img" style="background-image:url('${v.img}')"><span>${v.title}</span><span style="font-size:11px;">Άνοιγμα →</span></div>
             <div class="vision-body">
               <div style="font-size:13px;color:var(--muted);">${v.sub}</div>
               <div class="vision-stats">
@@ -1578,203 +1292,86 @@
                 <span class="pill" style="background:var(--p-blush)">📝 ${v.notes.length} σημειώσεις</span>
               </div>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('');
       } else {
-        const v = data.vision.find(x => x.id === activeVisionId);
-        if (!v) { activeVisionId = null; renderVision(); return; }
-        overview.style.display = 'none';
-        detail.style.display = 'block';
+        const v = data.vision.find(x => x.id === activeVisionId); if (!v) { activeVisionId = null; renderVision(); return; }
+        overview.style.display = 'none'; detail.style.display = 'block';
         detail.innerHTML = `
           <div class="spread-header">
-            <div>
-              <button class="btn btn-soft" onclick="closeVisionSection()" style="margin-bottom:8px;">← Πίσω στα Όνειρα</button>
-              <div class="spread-title">${v.title}</div>
-              <div class="spread-sub">${v.sub}</div>
-            </div>
+            <div><button class="btn btn-soft" onclick="closeVisionSection()" style="margin-bottom:8px;">← Πίσω στα Όνειρα</button><div class="spread-title">${v.title}</div><div class="spread-sub">${v.sub}</div></div>
             <button class="btn btn-accent" onclick="document.getElementById('visionPhotoUpload').click()">📷 Προσθήκη Φωτογραφίας</button>
           </div>
-
-          <div class="card">
-            <h3>🖼️ Moodboard Φωτογραφιών</h3>
-            ${v.photos.length ? `
-              <div class="moodboard-grid">
-                ${v.photos.map(p => `
-                  <div class="mood-photo">
-                    <button class="mood-del" onclick="deleteVisionPhoto(${p.id})">✕</button>
-                    <img src="${p.img}" />
-                    <div class="cap">${p.caption || 'My Dream'}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : '<p style="font-size:13px;color:var(--muted);">Πάτα «Προσθήκη Φωτογραφίας» για να φτιάξεις το προσωπικό σου κολάζ σε αυτή την ενότητα.</p>'}
+          <div class="card"><h3>🖼️ Moodboard Φωτογραφιών</h3>
+            ${v.photos.length ? `<div class="moodboard-grid">${v.photos.map(p => `<div class="mood-photo"><button class="mood-del" onclick="deleteVisionPhoto(${p.id})">✕</button><img src="${p.img}" /><div class="cap">${p.caption || 'My Dream'}</div></div>`).join('')}</div>` : '<p style="font-size:13px;color:var(--muted);">Πάτα «Προσθήκη Φωτογραφίας» για να φτιάξεις το προσωπικό σου κολάζ.</p>'}
           </div>
-
           <div class="grid-2">
-            <div class="card">
-              <h3>📝 Ιδέες, Όνειρα & Σημειώσεις</h3>
-              <div style="display:flex;gap:6px;margin-bottom:10px;">
-                <input type="text" id="vNoteInput" placeholder="Γράψε ένα όνειρο, ιδέα ή μέρος..." />
-                <button class="btn btn-blush" onclick="addVisionNote()">+</button>
-              </div>
-              ${v.notes.map(n => `
-                <div class="check-row" style="justify-content:space-between;">
-                  <span class="hand" style="flex:1">✨ ${n.text}</span>
-                  <button class="dock-btn" onclick="deleteVisionNote(${n.id})">✕</button>
-                </div>
-              `).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις ακόμα.</p>'}
+            <div class="card"><h3>📝 Ιδέες, Όνειρα & Σημειώσεις</h3>
+              <div style="display:flex;gap:6px;margin-bottom:10px;"><input type="text" id="vNoteInput" placeholder="Γράψε ένα όνειρο, ιδέα ή μέρος..." /><button class="btn btn-blush" onclick="addVisionNote()">+</button></div>
+              ${v.notes.map(n => `<div class="check-row" style="justify-content:space-between;"><span class="hand" style="flex:1">✨ ${n.text}</span><button class="dock-btn" onclick="deleteVisionNote(${n.id})">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις ακόμα.</p>'}
             </div>
-
-            <div class="card">
-              <h3>✅ Βήματα Υλοποίησης (Plan it. Live it.)</h3>
-              <div style="display:flex;gap:6px;margin-bottom:10px;">
-                <input type="text" id="vStepInput" placeholder="Τι μικρό βήμα θα σε φέρει πιο κοντά;" />
-                <button class="btn btn-sage" onclick="addVisionStep()">+</button>
-              </div>
-              ${v.steps.map(s => `
-                <div class="check-row ${s.done ? 'done' : ''}">
-                  <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleVisionStep(${s.id}, event)" />
-                  <span style="flex:1">${s.text}</span>
-                  <button class="dock-btn" onclick="deleteVisionStep(${s.id})">✕</button>
-                </div>
-              `).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε το πρώτο σου βήμα!</p>'}
+            <div class="card"><h3>✅ Βήματα Υλοποίησης</h3>
+              <div style="display:flex;gap:6px;margin-bottom:10px;"><input type="text" id="vStepInput" placeholder="Τι μικρό βήμα θα σε φέρει πιο κοντά;" /><button class="btn btn-sage" onclick="addVisionStep()">+</button></div>
+              ${v.steps.map(s => `<div class="check-row ${s.done ? 'done' : ''}"><input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleVisionStep(${s.id}, event)" /><span style="flex:1">${s.text}</span><button class="dock-btn" onclick="deleteVisionStep(${s.id})">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε το πρώτο σου βήμα!</p>'}
             </div>
-          </div>
-        `;
+          </div>`;
       }
     }
-
     function openVisionSection(id) { activeVisionId = id; renderVision(); viewport.scrollTop = 0; }
     function closeVisionSection() { activeVisionId = null; renderVision(); }
-
     function addCustomVisionCategory() {
-      const title = prompt('Όνομα νέας ενότητας ονείρων (π.χ. Σπουδές, Χόμπι, Σχέσεις):');
-      if (!title || !title.trim()) return;
+      const title = prompt('Όνομα νέας ενότητας ονείρων:'); if (!title || !title.trim()) return;
       const sub = prompt('Μικρή περιγραφή:') || 'Η προσωπική μου ενότητα';
-      data.vision.push({
-        id: 'v_' + Date.now(),
-        title: title.trim(),
-        sub,
-        img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
-        photos: [], notes: [], steps: []
-      });
+      data.vision.push({ id: 'v_' + Date.now(), title: title.trim(), sub, img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80', photos: [], notes: [], steps: [] });
       saveData(); renderVision();
     }
-
     function handleVisionPhotoUpload(e) {
       const file = e.target.files[0]; if (!file || !activeVisionId) return;
       const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        const caption = prompt('Μικρή λεζάντα για τη φωτογραφία (προαιρετικό):') || '';
-        v.photos.unshift({ id: Date.now(), img: reader.result, caption });
-        saveData(); renderVision();
-        e.target.value = '';
-      };
+      reader.onload = () => { const caption = prompt('Μικρή λεζάντα (προαιρετικό):') || ''; v.photos.unshift({ id: Date.now(), img: reader.result, caption }); saveData(); renderVision(); e.target.value = ''; };
       reader.readAsDataURL(file);
     }
-    function deleteVisionPhoto(pid) {
-      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
-      v.photos = v.photos.filter(p => p.id !== pid); saveData(); renderVision();
-    }
-    function addVisionNote() {
-      const inp = document.getElementById('vNoteInput'); if (!inp.value.trim()) return;
-      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
-      v.notes.unshift({ id: Date.now(), text: inp.value.trim() });
-      saveData(); renderVision();
-    }
-    function deleteVisionNote(nid) {
-      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
-      v.notes = v.notes.filter(n => n.id !== nid); saveData(); renderVision();
-    }
-    function addVisionStep() {
-      const inp = document.getElementById('vStepInput'); if (!inp.value.trim()) return;
-      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
-      v.steps.push({ id: Date.now(), text: inp.value.trim(), done: false });
-      saveData(); renderVision();
-    }
-    function toggleVisionStep(sid, e) {
-      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
-      const s = v.steps.find(x => x.id === sid);
-      if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); }
-    }
-    function deleteVisionStep(sid) {
-      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
-      v.steps = v.steps.filter(s => s.id !== sid); saveData(); renderVision();
-    }
+    function deleteVisionPhoto(pid) { const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.photos = v.photos.filter(p => p.id !== pid); saveData(); renderVision(); } }
+    function addVisionNote() { const inp = document.getElementById('vNoteInput'); if (!inp.value.trim()) return; const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.notes.unshift({ id: Date.now(), text: inp.value.trim() }); saveData(); renderVision(); } }
+    function deleteVisionNote(nid) { const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.notes = v.notes.filter(n => n.id !== nid); saveData(); renderVision(); } }
+    function addVisionStep() { const inp = document.getElementById('vStepInput'); if (!inp.value.trim()) return; const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.steps.push({ id: Date.now(), text: inp.value.trim(), done: false }); saveData(); renderVision(); } }
+    function toggleVisionStep(sid, e) { const v = data.vision.find(x => x.id === activeVisionId); if (!v) return; const s = v.steps.find(x => x.id === sid); if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); } }
+    function deleteVisionStep(sid) { const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.steps = v.steps.filter(s => s.id !== sid); saveData(); renderVision(); } }
 
-    /* Drawing Canvas (Earthy Pens + Light Pastel Markers) */
-    const canvas = document.getElementById('drawCanvas');
-    const ctx = canvas.getContext('2d');
-    const viewport = document.getElementById('pageViewport');
-
-    const penColors = ['#342f2a', '#7c6f64', '#6d8a74', '#b87a82', '#c48668', '#6887a1'];
+    /* Drawing Canvas */
+    const canvas = document.getElementById('drawCanvas'); const ctx = canvas.getContext('2d'); const viewport = document.getElementById('pageViewport');
+    const penColors = ['#342f2a', '#7c6f64', '#5c7c65', '#b87a82', '#c48668', '#5c7d99'];
     const markerColors = [
-      { hex: '#fbf0b8', rgba: 'rgba(251, 240, 184, 0.55)' }, // Butter
-      { hex: '#f7d8dc', rgba: 'rgba(247, 216, 220, 0.55)' }, // Soft Blush
-      { hex: '#d4e8d9', rgba: 'rgba(212, 232, 217, 0.55)' }, // Soft Sage
-      { hex: '#f8dccb', rgba: 'rgba(248, 220, 203, 0.55)' }, // Soft Peach
-      { hex: '#d4e6f4', rgba: 'rgba(212, 230, 244, 0.55)' }, // Soft Sky
-      { hex: '#e4dcf2', rgba: 'rgba(228, 220, 242, 0.55)' }  // Soft Lilac
+      { hex: '#fbf0b8', rgba: 'rgba(251, 240, 184, 0.55)' }, { hex: '#f7d8dc', rgba: 'rgba(247, 216, 220, 0.55)' },
+      { hex: '#d4e8d9', rgba: 'rgba(212, 232, 217, 0.55)' }, { hex: '#f8dccb', rgba: 'rgba(248, 220, 203, 0.55)' },
+      { hex: '#d4e6f4', rgba: 'rgba(212, 230, 244, 0.55)' }, { hex: '#e4dcf2', rgba: 'rgba(228, 220, 242, 0.55)' }
     ];
-
-    let tool = 'select';
-    let strokeColor = penColors[0];
-    let markerColor = markerColors[0].rgba;
-    let isDrawing = false;
+    let tool = 'select'; let strokeColor = penColors[0]; let markerColor = markerColors[0].rgba; let isDrawing = false;
 
     function renderPalette() {
       const container = document.getElementById('colorPalette');
-      if (tool === 'highlighter') {
-        container.innerHTML = markerColors.map(m => `
-          <button class="color-dot ${m.rgba === markerColor ? 'active' : ''}" style="background:${m.hex}" onclick="setMarkerColor('${m.rgba}')"></button>
-        `).join('');
-      } else {
-        container.innerHTML = penColors.map(c => `
-          <button class="color-dot ${c === strokeColor ? 'active' : ''}" style="background:${c}" onclick="setPenColor('${c}')"></button>
-        `).join('');
-      }
+      container.innerHTML = tool === 'highlighter'
+        ? markerColors.map(m => `<button class="color-dot ${m.rgba === markerColor ? 'active' : ''}" style="background:${m.hex}" onclick="setMarkerColor('${m.rgba}')"></button>`).join('')
+        : penColors.map(c => `<button class="color-dot ${c === strokeColor ? 'active' : ''}" style="background:${c}" onclick="setPenColor('${c}')"></button>`).join('');
     }
     function setPenColor(c) { strokeColor = c; renderPalette(); }
     function setMarkerColor(rgba) { markerColor = rgba; renderPalette(); }
     function resizeCanvas() { canvas.width = viewport.scrollWidth; canvas.height = Math.max(viewport.scrollHeight, viewport.clientHeight); }
-    function setTool(t) {
-      tool = t;
-      document.querySelectorAll('#tool-select,#tool-pen,#tool-highlighter,#tool-eraser').forEach(b => b.classList.remove('active'));
-      document.getElementById('tool-' + t).classList.add('active');
-      canvas.classList.toggle('drawing-active', t !== 'select');
-      renderPalette();
-    }
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: cx - rect.left, y: cy - rect.top };
-    }
+    function setTool(t) { tool = t; document.querySelectorAll('#tool-select,#tool-pen,#tool-highlighter,#tool-eraser').forEach(b => b.classList.remove('active')); document.getElementById('tool-' + t).classList.add('active'); canvas.classList.toggle('drawing-active', t !== 'select'); renderPalette(); }
+    function getPos(e) { const rect = canvas.getBoundingClientRect(); const cx = e.touches ? e.touches[0].clientX : e.clientX; const cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: cx - rect.left, y: cy - rect.top }; }
     function startDraw(e) {
-      if (tool === 'select') return;
-      isDrawing = true;
-      const p = getPos(e);
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (tool === 'select') return; isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       if (tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 24; }
       else if (tool === 'highlighter') { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = markerColor; ctx.lineWidth = 22; }
       else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = strokeColor; ctx.lineWidth = 2.4; }
     }
     function moveDraw(e) { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
     function endDraw() { if (!isDrawing) return; isDrawing = false; ctx.closePath(); saveCanvasForTab(currentTab); }
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', moveDraw);
-    window.addEventListener('mouseup', endDraw);
-    canvas.addEventListener('touchstart', startDraw, { passive: false });
-    canvas.addEventListener('touchmove', moveDraw, { passive: false });
-    window.addEventListener('touchend', endDraw);
+    canvas.addEventListener('mousedown', startDraw); canvas.addEventListener('mousemove', moveDraw); window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false }); canvas.addEventListener('touchmove', moveDraw, { passive: false }); window.addEventListener('touchend', endDraw);
 
     function saveCanvasForTab(tab) { if (!canvas.width || !canvas.height) return; data.drawings[tab] = canvas.toDataURL(); saveData(); }
-    function loadCanvasForTab(tab) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (data.drawings[tab]) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = data.drawings[tab]; }
-    }
+    function loadCanvasForTab(tab) { ctx.clearRect(0, 0, canvas.width, canvas.height); if (data.drawings[tab]) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = data.drawings[tab]; } }
     function clearCurrentCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); delete data.drawings[currentTab]; saveData(); }
 
     /* Stickers */
@@ -1782,14 +1379,10 @@
       emojis: ['✨','🤍','🌿','🌸','☀️','🌙','⭐','☁️','🦋','🌷','🍵','☕','🥐','🥑','🥗','💧','📌','💡','🎯','✅','🔥','💫','🌊','✈️','🕊️','🍀','🌻','🍋','🎀','🧸'],
       lifestyle: ['🧘‍♀️','🏃‍♀️','💪','📚','💻','🎨','🎧','🛍️','🏡','🚗','🏖️','🎬','🎵','🧴','🥂','📅','⏰','📝','💼','💰','🎓','🎉','⏱️','🥗','💧'],
       quotes: [
-        { text: '✨ You got this', bg: '#faeae0' },
-        { text: '🌿 Slow & steady', bg: '#e6efe8' },
-        { text: '🤍 Self-care day', bg: '#f7e8ea' },
-        { text: '☀️ Good energy', bg: '#fbf3d5' },
-        { text: '☕ Coffee first', bg: '#f2ece4' },
-        { text: '🎯 Focus mode', bg: '#e6eff5' },
-        { text: '💧 Stay hydrated', bg: '#e6eff5' },
-        { text: '✅ Done & proud', bg: '#e6efe8' }
+        { text: '✨ You got this', bg: '#fae8dc' }, { text: '🌿 Slow & steady', bg: '#e4efe6' },
+        { text: '🤍 Self-care day', bg: '#f6e6e8' }, { text: '☀️ Good energy', bg: '#faf1d2' },
+        { text: '☕ Coffee first', bg: '#f2ede4' }, { text: '🎯 Focus mode', bg: '#e4eef5' },
+        { text: '💧 Stay hydrated', bg: '#e4eef5' }, { text: '✅ Done & proud', bg: '#e4efe6' }
       ],
       washi: [
         { label: 'Sage Tape', bg: 'repeating-linear-gradient(45deg, #c9decb, #c9decb 8px, #e4f0e6 8px, #e4f0e6 16px)' },
@@ -1800,24 +1393,13 @@
         { label: 'Linen Tape', bg: 'linear-gradient(90deg, #e5dcd0, #f2ece3)' }
       ]
     };
-
-    function toggleStickerDrawer() {
-      const drawer = document.getElementById('stickerDrawer');
-      drawer.classList.toggle('open');
-      if (drawer.classList.contains('open')) renderStickerCategory('emojis', document.querySelector('.sticker-tab-btn'));
-    }
+    function toggleStickerDrawer() { const d = document.getElementById('stickerDrawer'); d.classList.toggle('open'); if (d.classList.contains('open')) renderStickerCategory('emojis', document.querySelector('.sticker-tab-btn')); }
     function renderStickerCategory(cat, btn) {
-      document.querySelectorAll('.sticker-tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const grid = document.getElementById('stickerGrid');
-      grid.className = 'sticker-grid' + ((cat === 'quotes' || cat === 'washi') ? ' wide' : '');
-      if (cat === 'emojis' || cat === 'lifestyle') {
-        grid.innerHTML = stickerLibrary[cat].map(em => `<button class="sticker-pick" onclick="placeSticker('emoji', '${em}')">${em}</button>`).join('');
-      } else if (cat === 'quotes') {
-        grid.innerHTML = stickerLibrary.quotes.map((q, i) => `<button class="sticker-pick quote-pick" style="background:${q.bg}" onclick="placeQuoteSticker(${i})">${q.text}</button>`).join('');
-      } else if (cat === 'washi') {
-        grid.innerHTML = stickerLibrary.washi.map((w, i) => `<button class="sticker-pick tape-pick" style="background:${w.bg}" onclick="placeWashi(${i})">${w.label}</button>`).join('');
-      }
+      document.querySelectorAll('.sticker-tab-btn').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active');
+      const grid = document.getElementById('stickerGrid'); grid.className = 'sticker-grid' + ((cat === 'quotes' || cat === 'washi') ? ' wide' : '');
+      if (cat === 'emojis' || cat === 'lifestyle') grid.innerHTML = stickerLibrary[cat].map(em => `<button class="sticker-pick" onclick="placeSticker('emoji', '${em}')">${em}</button>`).join('');
+      else if (cat === 'quotes') grid.innerHTML = stickerLibrary.quotes.map((q, i) => `<button class="sticker-pick quote-pick" style="background:${q.bg}" onclick="placeQuoteSticker(${i})">${q.text}</button>`).join('');
+      else if (cat === 'washi') grid.innerHTML = stickerLibrary.washi.map((w, i) => `<button class="sticker-pick tape-pick" style="background:${w.bg}" onclick="placeWashi(${i})">${w.label}</button>`).join('');
     }
     function getTabDecors() { if (!data.decors[currentTab]) data.decors[currentTab] = []; return data.decors[currentTab]; }
     function spawnCoords() { return { x: 90 + Math.floor(Math.random() * 140), y: (viewport.scrollTop || 0) + 90 + Math.floor(Math.random() * 100) }; }
@@ -1825,33 +1407,16 @@
     function placeQuoteSticker(idx) { const q = stickerLibrary.quotes[idx]; const p = spawnCoords(); getTabDecors().push({ id: Date.now(), type: 'sticker', x: p.x, y: p.y, text: q.text, bg: q.bg }); saveData(); renderDecors(); }
     function placeWashi(idx) { const w = stickerLibrary.washi[idx]; const p = spawnCoords(); getTabDecors().push({ id: Date.now(), type: 'washi', x: p.x, y: p.y, bg: w.bg }); saveData(); renderDecors(); }
     function addStickyNote() { const p = spawnCoords(); getTabDecors().push({ id: Date.now(), type: 'sticky', x: p.x, y: p.y, text: 'Μικρή σημείωση...' }); saveData(); renderDecors(); }
-    function addPolaroid(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { const p = spawnCoords(); getTabDecors().push({ id: Date.now(), type: 'polaroid', x: p.x, y: p.y, img: reader.result, caption: 'My moment' }); saveData(); renderDecors(); };
-      reader.readAsDataURL(file);
-    }
+    function addPolaroid(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { const p = spawnCoords(); getTabDecors().push({ id: Date.now(), type: 'polaroid', x: p.x, y: p.y, img: reader.result, caption: 'My moment' }); saveData(); renderDecors(); }; reader.readAsDataURL(file); }
     function renderDecors() {
       const layer = document.getElementById('decorLayer'); layer.innerHTML = '';
       getTabDecors().forEach(item => {
-        const el = document.createElement('div'); el.className = 'decor-item';
-        el.style.left = item.x + 'px'; el.style.top = item.y + 'px';
-        if (item.type === 'sticky') {
-          el.classList.add('sticky-note');
-          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button><textarea oninput="updateDecorText(${item.id}, this.value)">${item.text}</textarea>`;
-        } else if (item.type === 'sticker') {
-          el.classList.add('sticker-badge'); el.style.background = item.bg || '#faeae0';
-          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>${item.text}`;
-        } else if (item.type === 'emoji') {
-          el.classList.add('emoji-sticker');
-          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>${item.text}`;
-        } else if (item.type === 'washi') {
-          el.classList.add('washi-tape'); el.style.background = item.bg;
-          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>`;
-        } else if (item.type === 'polaroid') {
-          el.classList.add('polaroid');
-          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button><img src="${item.img}" /><input value="${item.caption}" oninput="updateDecorCaption(${item.id}, this.value)" />`;
-        }
+        const el = document.createElement('div'); el.className = 'decor-item'; el.style.left = item.x + 'px'; el.style.top = item.y + 'px';
+        if (item.type === 'sticky') { el.classList.add('sticky-note'); el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button><textarea oninput="updateDecorText(${item.id}, this.value)">${item.text}</textarea>`; }
+        else if (item.type === 'sticker') { el.classList.add('sticker-badge'); el.style.background = item.bg || '#fae8dc'; el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>${item.text}`; }
+        else if (item.type === 'emoji') { el.classList.add('emoji-sticker'); el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>${item.text}`; }
+        else if (item.type === 'washi') { el.classList.add('washi-tape'); el.style.background = item.bg; el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>`; }
+        else if (item.type === 'polaroid') { el.classList.add('polaroid'); el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button><img src="${item.img}" /><input value="${item.caption}" oninput="updateDecorCaption(${item.id}, this.value)" />`; }
         makeDraggable(el, item); layer.appendChild(el);
       });
     }
@@ -1859,20 +1424,10 @@
       let startX, startY, origX, origY;
       const onStart = (e) => {
         if (['TEXTAREA','INPUT','BUTTON'].includes(e.target.tagName)) return;
-        const pt = e.touches ? e.touches[0] : e;
-        startX = pt.clientX; startY = pt.clientY; origX = item.x; origY = item.y;
-        const onMove = (ev) => {
-          const p = ev.touches ? ev.touches[0] : ev;
-          item.x = origX + (p.clientX - startX); item.y = origY + (p.clientY - startY);
-          el.style.left = item.x + 'px'; el.style.top = item.y + 'px';
-        };
-        const onEnd = () => {
-          window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onEnd);
-          window.removeEventListener('touchmove', onMove); window.removeEventListener('touchend', onEnd);
-          saveData();
-        };
-        window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onEnd);
-        window.addEventListener('touchmove', onMove, { passive: true }); window.addEventListener('touchend', onEnd);
+        const pt = e.touches ? e.touches[0] : e; startX = pt.clientX; startY = pt.clientY; origX = item.x; origY = item.y;
+        const onMove = (ev) => { const p = ev.touches ? ev.touches[0] : ev; item.x = origX + (p.clientX - startX); item.y = origY + (p.clientY - startY); el.style.left = item.x + 'px'; el.style.top = item.y + 'px'; };
+        const onEnd = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onEnd); window.removeEventListener('touchmove', onMove); window.removeEventListener('touchend', onEnd); saveData(); };
+        window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onEnd); window.addEventListener('touchmove', onMove, { passive: true }); window.addEventListener('touchend', onEnd);
       };
       el.addEventListener('mousedown', onStart); el.addEventListener('touchstart', onStart, { passive: true });
     }
@@ -1881,27 +1436,10 @@
     function deleteDecor(id) { data.decors[currentTab] = getTabDecors().filter(x => x.id !== id); saveData(); renderDecors(); }
 
     /* Backup */
-    function exportData() {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vyora-backup.json'; a.click();
-    }
-    function importData(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        data = JSON.parse(reader.result); saveData();
-        if (data.theme !== undefined) document.body.className = data.theme;
-        renderAll(); loadCanvasForTab(currentTab); renderDecors();
-      };
-      reader.readAsText(file);
-    }
+    function exportData() { const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vyora-backup.json'; a.click(); }
+    function importData(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { data = JSON.parse(reader.result); saveData(); if (data.theme !== undefined) document.body.className = data.theme; renderAll(); loadCanvasForTab(currentTab); renderDecors(); }; reader.readAsText(file); }
 
-    function renderAll() {
-      renderCalendar(); renderDay(); renderWellness(); renderMemories();
-      renderBalance(); renderReflections(); renderReschedule();
-      renderNeverForget(); renderWeekly(); renderVision();
-    }
-
+    function renderAll() { renderCalendar(); renderDay(); renderWellness(); renderMemories(); renderBalance(); renderReflections(); renderReschedule(); renderNeverForget(); renderWeekly(); renderVision(); }
     window.addEventListener('resize', () => { resizeCanvas(); loadCanvasForTab(currentTab); });
     renderPalette(); renderAll();
     setTimeout(() => { resizeCanvas(); loadCanvasForTab(currentTab); renderDecors(); }, 60);
