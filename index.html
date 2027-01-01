@@ -36,44 +36,51 @@
 
     /* 2. Botanical Sage */
     body.theme-sage {
-      --bg: #eef4ef;
-      --paper: #fbfdfb;
-      --paper-soft: #e3ede5;
-      --line: #d0dfd3;
-      --ink: #223027;
-      --muted: #617568;
-      --accent: #4c735b;
-      --accent-soft: #d9e8dd;
-      --dot: #c9dacc;
-      --grad: linear-gradient(135deg, #e1efe4 0%, #edf4ee 100%);
+      --bg: #eef4ef; --paper: #fbfdfb; --paper-soft: #e3ede5; --line: #d0dfd3;
+      --ink: #223027; --muted: #617568; --accent: #4c735b; --accent-soft: #d9e8dd;
+      --dot: #c9dacc; --grad: linear-gradient(135deg, #e1efe4 0%, #edf4ee 100%);
     }
 
     /* 3. Terracotta Clay */
     body.theme-clay {
-      --bg: #faf1ec;
-      --paper: #fffdfc;
-      --paper-soft: #f4e4dc;
-      --line: #e8d2c7;
-      --ink: #382722;
-      --muted: #8a6c63;
-      --accent: #b86d57;
-      --accent-soft: #f2dcd2;
-      --dot: #e5cbc0;
-      --grad: linear-gradient(135deg, #f7e4db 0%, #f8ece6 100%);
+      --bg: #faf1ec; --paper: #fffdfc; --paper-soft: #f4e4dc; --line: #e8d2c7;
+      --ink: #382722; --muted: #8a6c63; --accent: #b86d57; --accent-soft: #f2dcd2;
+      --dot: #e5cbc0; --grad: linear-gradient(135deg, #f7e4db 0%, #f8ece6 100%);
     }
 
     /* 4. Nordic Sky */
     body.theme-sky {
-      --bg: #eef3f7;
-      --paper: #fbfdff;
-      --paper-soft: #e3ecf3;
-      --line: #cfdde8;
-      --ink: #1f2d3a;
-      --muted: #607588;
-      --accent: #4c708a;
-      --accent-soft: #d8e6f0;
-      --dot: #c7d7e4;
-      --grad: linear-gradient(135deg, #e2edf5 0%, #edf3f8 100%);
+      --bg: #eef3f7; --paper: #fbfdff; --paper-soft: #e3ecf3; --line: #cfdde8;
+      --ink: #1f2d3a; --muted: #607588; --accent: #4c708a; --accent-soft: #d8e6f0;
+      --dot: #c7d7e4; --grad: linear-gradient(135deg, #e2edf5 0%, #edf3f8 100%);
+    }
+
+    /* 5. Soft Lavender */
+    body.theme-lavender {
+      --bg: #f5f2f9; --paper: #fdfcff; --paper-soft: #ece6f5; --line: #dfd6ec;
+      --ink: #2e2638; --muted: #766a87; --accent: #7e689c; --accent-soft: #e5ddf2;
+      --dot: #d6cbe6; --grad: linear-gradient(135deg, #eee7f7 0%, #f7eff5 100%);
+    }
+
+    /* 6. Honey Oat */
+    body.theme-honey {
+      --bg: #fbf7eb; --paper: #fffefb; --paper-soft: #f5ecd6; --line: #eadcc0;
+      --ink: #382f1e; --muted: #87785c; --accent: #b88b3b; --accent-soft: #f3e4c3;
+      --dot: #e5d4b0; --grad: linear-gradient(135deg, #f9eed2 0%, #faf5e8 100%);
+    }
+
+    /* 7. Dusty Rose */
+    body.theme-rose {
+      --bg: #f9f2f3; --paper: #fffdfd; --paper-soft: #f3e4e7; --line: #e7d2d6;
+      --ink: #38262a; --muted: #876c72; --accent: #a86472; --accent-soft: #f0dce0;
+      --dot: #e3c8ce; --grad: linear-gradient(135deg, #f5e2e6 0%, #f8eef0 100%);
+    }
+
+    /* 8. Olive Stone */
+    body.theme-olive {
+      --bg: #f2f2ec; --paper: #fcfcf9; --paper-soft: #e7e7dd; --line: #d6d6c8;
+      --ink: #2b2d24; --muted: #6e7262; --accent: #6c7352; --accent-soft: #e0e3d3;
+      --dot: #cecfc0; --grad: linear-gradient(135deg, #e9ebe0 0%, #f3f2ea 100%);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,7 +96,7 @@
       background: var(--bg); overflow: hidden; position: relative;
     }
 
-    /* Minimal Top Bar with Thin SVG Icons */
+    /* Minimal Top Bar */
     .top-bar {
       height: 52px; padding: 0 18px;
       background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px);
@@ -101,16 +108,7 @@
     .brand h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; letter-spacing: 0.4px; }
     .brand span { font-size: 11px; color: var(--muted); font-style: italic; }
 
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .theme-dots {
-      display: flex; align-items: center; gap: 7px; padding: 5px 10px;
-      background: var(--paper-soft); border: 1px solid var(--line); border-radius: 999px;
-    }
-    .theme-dot {
-      width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.14); cursor: pointer; transition: transform 0.15s;
-    }
-    .theme-dot:hover { transform: scale(1.2); }
+    .top-actions { display: flex; align-items: center; gap: 8px; position: relative; }
 
     .icon-btn {
       width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
@@ -120,7 +118,34 @@
     }
     .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .icon-btn.notif-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .icon-btn.notif-on, .icon-btn.listening { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .icon-btn.listening { animation: pulseMic 1.2s infinite; }
+    @keyframes pulseMic { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+    /* Theme Palette Popover */
+    .palette-popover {
+      position: fixed; top: 58px; right: 18px; width: 270px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      padding: 14px; box-shadow: 0 18px 45px rgba(0,0,0,0.14);
+      z-index: 140; display: none;
+    }
+    .palette-popover.open { display: block; }
+    .palette-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px;
+    }
+    .palette-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 9px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--paper-soft);
+      cursor: pointer; font-size: 12px; font-weight: 600; color: var(--ink);
+      transition: 0.15s; text-align: left;
+    }
+    .palette-item:hover { border-color: var(--accent); }
+    .palette-item.active { border-color: var(--ink); background: var(--paper); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .palette-swatch {
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    }
 
     /* Toast Notifications */
     .toast-stack { position: fixed; top: 62px; right: 58px; z-index: 160; display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
@@ -151,9 +176,7 @@
     }
     .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; }
     .tag-color-row { display: flex; gap: 8px; margin: 8px 0 12px; align-items: center; }
-    .tag-swatch {
-      width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
-    }
+    .tag-swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .tag-swatch.active { border-color: var(--ink); transform: scale(1.12); }
     .quick-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 
@@ -218,35 +241,17 @@
     #drawCanvas { position: absolute; top: 0; left: 0; z-index: 15; pointer-events: none; touch-action: none; mix-blend-mode: multiply; }
     #drawCanvas.drawing-active { pointer-events: auto; cursor: crosshair; }
 
-    /* Decor Layer with Resize, Rotate & Sticky Options */
+    /* Decor Layer */
     #decorLayer { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
-    .decor-item {
-      position: absolute; pointer-events: auto; cursor: grab; user-select: none; touch-action: none;
-      transform-origin: center center;
-    }
+    .decor-item { position: absolute; pointer-events: auto; cursor: grab; user-select: none; touch-action: none; transform-origin: center center; }
     .decor-item:active { cursor: grabbing; }
-    .decor-item.selected {
-      outline: 1.5px dashed var(--accent);
-      outline-offset: 6px;
-      z-index: 35;
-    }
+    .decor-item.selected { outline: 1.5px dashed var(--accent); outline-offset: 6px; z-index: 35; }
 
-    /* Floating Mini Controls above Selected Sticker/Sticky */
     .decor-controls {
-      position: absolute;
-      top: -42px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 7px;
-      display: none;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-      white-space: nowrap;
-      z-index: 40;
+      position: absolute; top: -42px; left: 50%; transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line);
+      border-radius: 999px; padding: 4px 7px; display: none; align-items: center; gap: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12); white-space: nowrap; z-index: 40;
     }
     .decor-item.selected .decor-controls { display: flex; }
     .ctrl-btn {
@@ -256,26 +261,12 @@
     }
     .ctrl-btn:hover { background: var(--accent-soft); }
     .ctrl-btn.del { background: #332e29; color: #fff; border-color: #332e29; }
-    .mini-swatch {
-      width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); cursor: pointer;
-    }
+    .mini-swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); cursor: pointer; }
 
-    .sticky-note {
-      width: 185px; min-height: 128px; background: var(--p-butter);
-      padding: 14px 12px 12px; border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.09); position: relative;
-    }
-    .sticky-note.style-pin::before {
-      content: '📌'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 18px;
-    }
-    .sticky-note.style-tape::before {
-      content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
-      width: 68px; height: 18px; background: rgba(255,255,255,0.65); border: 1px solid rgba(0,0,0,0.06);
-    }
-    .sticky-note textarea {
-      width: 100%; height: 98px; border: none; background: transparent; resize: none;
-      font-family: 'Caveat', cursive; font-size: 20px; color: #3d3528; outline: none; line-height: 1.25;
-    }
+    .sticky-note { width: 185px; min-height: 128px; background: var(--p-butter); padding: 14px 12px 12px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.09); position: relative; }
+    .sticky-note.style-pin::before { content: '📌'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 18px; }
+    .sticky-note.style-tape::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 68px; height: 18px; background: rgba(255,255,255,0.65); border: 1px solid rgba(0,0,0,0.06); }
+    .sticky-note textarea { width: 100%; height: 98px; border: none; background: transparent; resize: none; font-family: 'Caveat', cursive; font-size: 20px; color: #3d3528; outline: none; line-height: 1.25; }
 
     .sticker-badge { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.07); font-family: 'Caveat', cursive; font-size: 21px; box-shadow: 0 6px 14px rgba(0,0,0,0.05); white-space: nowrap; }
     .emoji-sticker { font-size: 40px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.08)); }
@@ -300,78 +291,44 @@
     .side-tab:nth-child(5n+3) { background: var(--p-blush); }
     .side-tab:nth-child(5n+4) { background: var(--p-sky); }
     .side-tab:nth-child(5n+5) { background: var(--p-butter); }
-    .side-tab.active {
-      background: var(--paper) !important; color: var(--ink);
-      border-color: var(--accent); border-right: none; margin-right: 0;
-      box-shadow: -3px 0 10px rgba(0,0,0,0.04);
-    }
+    .side-tab.active { background: var(--paper) !important; color: var(--ink); border-color: var(--accent); border-right: none; margin-right: 0; box-shadow: -3px 0 10px rgba(0,0,0,0.04); }
 
     /* Page Content */
     .page-section { display: none; position: relative; z-index: 10; max-width: 1160px; margin: 0 auto; }
     .page-section.active { display: block; }
 
-    .spread-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap;
-    }
+    .spread-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
     .spread-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; }
     .spread-sub { font-size: 13px; color: var(--muted); }
 
-    .date-nav {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--paper); border: 1px solid var(--line); padding: 4px 8px; border-radius: 999px;
-    }
-    .date-nav button {
-      border: none; background: var(--paper-soft); color: var(--ink);
-      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
+    .date-nav { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); border: 1px solid var(--line); padding: 4px 8px; border-radius: 999px; }
+    .date-nav button { border: none; background: var(--paper-soft); color: var(--ink); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .date-nav button:hover { background: var(--accent-soft); }
     .date-nav .date-label { font-size: 12px; font-weight: 700; padding: 0 6px; min-width: 118px; text-align: center; }
 
-    .module-toggles {
-      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
-      padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; align-items: center;
-    }
-    .mod-pill {
-      border: 1px solid var(--line); background: var(--paper-soft); color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
-    }
+    .module-toggles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; align-items: center; }
+    .mod-pill { border: 1px solid var(--line); background: var(--paper-soft); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
     .mod-pill.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .month-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px; scrollbar-width: none; }
     .month-strip::-webkit-scrollbar { display: none; }
-    .month-pill {
-      border: 1px solid var(--line); background: var(--paper); color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
+    .month-pill { border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .month-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     #calendarStage { transition: transform 0.22s ease, opacity 0.22s ease; }
     #calendarStage.slide-left { transform: translateX(-28px); opacity: 0.2; }
     #calendarStage.slide-right { transform: translateX(28px); opacity: 0.2; }
 
-    .card {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.03);
-    }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.03); }
     .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 10px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
     /* Calendar */
-    .cal-wrapper {
-      display: grid; grid-template-columns: 28px repeat(7, 1fr);
-      border: 1px solid var(--line); background: var(--paper); border-radius: 16px; overflow: hidden;
-    }
-    .cal-day-head {
-      background: var(--accent-soft); color: var(--ink); font-size: 11px; font-weight: 700;
-      text-align: center; padding: 9px 4px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line);
-    }
-    .cal-week-label {
-      writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700;
-      color: var(--muted); background: var(--paper-soft); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line);
-    }
+    .cal-wrapper { display: grid; grid-template-columns: 28px repeat(7, 1fr); border: 1px solid var(--line); background: var(--paper); border-radius: 16px; overflow: hidden; }
+    .cal-day-head { background: var(--accent-soft); color: var(--ink); font-size: 11px; font-weight: 700; text-align: center; padding: 9px 4px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .cal-week-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; color: var(--muted); background: var(--paper-soft); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); }
     .cal-cell { min-height: 88px; padding: 6px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; }
     .cal-cell:hover { background: var(--paper-soft); }
     .cal-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -397,19 +354,13 @@
     .progress-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
 
     .water-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .water-cup {
-      width: 38px; height: 44px; border-radius: 10px; border: 1.5px solid #9cbcd4; background: var(--paper-soft);
-      display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; opacity: 0.45; transition: 0.18s;
-    }
+    .water-cup { width: 38px; height: 44px; border-radius: 10px; border: 1.5px solid #9cbcd4; background: var(--paper-soft); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; opacity: 0.45; transition: 0.18s; }
     .water-cup.filled { background: var(--p-sky); opacity: 1; transform: translateY(-2px); }
 
     .habit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .habit-table th, .habit-table td { padding: 8px 6px; text-align: center; border-bottom: 1px dashed var(--line); }
     .habit-table th:first-child, .habit-table td:first-child { text-align: left; font-weight: 600; }
-    .habit-box {
-      width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid var(--line);
-      background: var(--paper-soft); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
-    }
+    .habit-box { width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--paper-soft); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
     .habit-box.checked { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .vision-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
@@ -461,6 +412,22 @@
   <div class="app-shell">
     <div class="toast-stack" id="toastStack"></div>
 
+    <!-- Theme Palette Popover -->
+    <div class="palette-popover" id="palettePopover">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:13px;">Παλέτα Εφαρμογής</strong>
+        <button class="dock-btn" onclick="togglePalettePopover()">✕</button>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;gap:8px;">
+        <span style="font-size:12px;color:var(--muted);font-weight:600;">Δικό σου χρώμα:</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input type="color" id="customAccentPicker" value="#8c7560" oninput="setCustomAccent(this.value)" style="width:32px;height:26px;border:none;background:none;cursor:pointer;" />
+          <button class="dock-btn" onclick="resetCustomAccent()">Reset</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Date Options Modal -->
     <div class="modal-backdrop" id="dayModal" onclick="if(event.target===this) closeDayModal()">
       <div class="modal-card">
@@ -471,7 +438,7 @@
 
         <label style="font-size:12px;font-weight:700;color:var(--muted);">Προσθήκη σημείωσης / ραντεβού στον μήνα</label>
         <div style="display:flex;gap:6px;margin-top:6px;">
-          <input type="text" id="dayModalEventInput" placeholder="π.χ. Ραντεβού 18:00, Γενέθλια..." />
+          <input type="text" id="dayModalEventInput" placeholder="π.χ. Ραντεβού 18:00, Γενέθλια..." onkeydown="if(event.key==='Enter') saveDayModalEvent()" />
           <button class="btn btn-accent" onclick="saveDayModalEvent()">+</button>
         </div>
         <div class="tag-color-row">
@@ -503,17 +470,14 @@
       </div>
 
       <div class="top-actions">
-        <div class="theme-dots" title="Αλλαγή θέματος">
-          <button class="theme-dot" style="background:#d8cab8" onclick="setTheme('')" title="Warm Linen"></button>
-          <button class="theme-dot" style="background:#6f967c" onclick="setTheme('theme-sage')" title="Botanical Sage"></button>
-          <button class="theme-dot" style="background:#c9806b" onclick="setTheme('theme-clay')" title="Terracotta Clay"></button>
-          <button class="theme-dot" style="background:#698da8" onclick="setTheme('theme-sky')" title="Nordic Sky"></button>
-        </div>
+        <button class="icon-btn" id="paletteBtn" onclick="togglePalettePopover()" title="Παλέτα Χρωμάτων">
+          <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
 
         <button class="icon-btn" id="notifBtn" onclick="enableNotifications()" title="Ειδοποιήσεις">
           <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
-        <button class="icon-btn" onclick="startVoiceQuick()" title="Φωνητική εντολή">
+        <button class="icon-btn" id="micTopBtn" onclick="startVoiceQuick()" title="Φωνητική εντολή">
           <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
         </button>
         <button class="icon-btn" onclick="exportData()" title="Εξαγωγή Backup">
@@ -594,7 +558,7 @@
             <div class="card">
               <h3>Remember (Μην ξεχάσω αυτόν τον μήνα)</h3>
               <div style="display:flex;gap:8px;margin-bottom:10px;">
-                <input type="text" id="monthRemInput" placeholder="π.χ. Κλείσε ραντεβού, δώρο γενεθλίων..." />
+                <input type="text" id="monthRemInput" placeholder="π.χ. Κλείσε ραντεβού, δώρο γενεθλίων..." onkeydown="if(event.key==='Enter') addMonthRemember()" />
                 <button class="btn btn-accent" onclick="addMonthRemember()">+</button>
               </div>
               <div id="monthRemList"></div>
@@ -632,7 +596,7 @@
                 <h3>Ημερήσιο Πρόγραμμα (Timeline)</h3>
                 <div style="display:flex;gap:6px;margin-bottom:10px;">
                   <input type="time" id="schedTime" style="max-width:110px;" value="11:00" />
-                  <input type="text" id="schedText" placeholder="π.χ. Ραντεβού / Πρωινή ρουτίνα" />
+                  <input type="text" id="schedText" placeholder="π.χ. Ραντεβού / Πρωινή ρουτίνα" onkeydown="if(event.key==='Enter') addScheduleItem()" />
                   <button class="btn" onclick="addScheduleItem()">+</button>
                 </div>
                 <div id="scheduleList"></div>
@@ -671,7 +635,7 @@
               <div class="card">
                 <h3>To-Do List</h3>
                 <div style="display:flex;gap:6px;margin-bottom:10px;">
-                  <input type="text" id="taskInput" placeholder="Νέα εκκρεμότητα..." />
+                  <input type="text" id="taskInput" placeholder="Νέα εκκρεμότητα..." onkeydown="if(event.key==='Enter') addTask()" />
                   <button class="btn" onclick="addTask()">+</button>
                 </div>
                 <div id="todayTasksList"></div>
@@ -756,7 +720,7 @@
             <div class="card" id="mod-nutrition">
               <h3>🥗 Goals Διατροφής (<span id="nutDateBadge">Σήμερα</span>)</h3>
               <div style="display:flex;gap:6px;margin-bottom:10px;">
-                <input type="text" id="nutGoalInput" placeholder="π.χ. Χωρίς ζάχαρη, 100g πρωτεΐνη, σαλάτα..." />
+                <input type="text" id="nutGoalInput" placeholder="π.χ. Χωρίς ζάχαρη, 100g πρωτεΐνη, σαλάτα..." onkeydown="if(event.key==='Enter') addNutritionGoal()" />
                 <button class="btn btn-accent" onclick="addNutritionGoal()">+</button>
               </div>
               <div id="nutritionGoalsList"></div>
@@ -785,7 +749,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
               <h3 style="margin:0;">🌿 Weekly Habit Tracker</h3>
               <div style="display:flex;gap:6px;">
-                <input type="text" id="newHabitInput" placeholder="Νέα συνήθεια (π.χ. Ύπνος 8ω)" style="max-width:210px;" />
+                <input type="text" id="newHabitInput" placeholder="Νέα συνήθεια (π.χ. Ύπνος 8ω)" style="max-width:210px;" onkeydown="if(event.key==='Enter') addHabit()" />
                 <button class="btn btn-accent" onclick="addHabit()">+</button>
               </div>
             </div>
@@ -812,7 +776,7 @@
               </div>
               <div style="display:grid;grid-template-columns:1.3fr 0.8fr auto;gap:6px;margin-bottom:10px;">
                 <input type="text" id="expTitle" placeholder="π.χ. Σούπερ μάρκετ, Καφές" />
-                <input type="number" id="expAmount" placeholder="€" min="0" step="0.5" />
+                <input type="number" id="expAmount" placeholder="€" min="0" step="0.5" onkeydown="if(event.key==='Enter') addExpense()" />
                 <button class="btn btn-accent" onclick="addExpense()">+</button>
               </div>
               <div id="expensesList"></div>
@@ -830,9 +794,10 @@
           </div>
           <div class="card">
             <textarea id="tellInput" rows="4" placeholder="π.χ. Την Παρασκευή πρέπει να πάω τράπεζα, να πάρω τηλέφωνο τον Γιώργο και να αγοράσω δώρο"></textarea>
-            <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-              <button class="btn btn-accent" onclick="startVoiceIntoTell()">Φωνητική Εντολή (Ελληνικά)</button>
+            <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-accent" id="voiceTellBtn" onclick="startVoiceIntoTell()">🎙️ Φωνητική Εντολή (Ελληνικά)</button>
               <button class="btn" onclick="parseNaturalInput()">✨ Οργάνωσέ τα αυτόματα</button>
+              <span id="voiceStatus" style="font-size:12px;color:var(--muted);"></span>
             </div>
             <div id="tellFeedback" style="margin-top:12px;font-size:13px;color:var(--accent);"></div>
           </div>
@@ -851,7 +816,7 @@
             <h3>Αποθήκευση νέας μνήμης</h3>
             <div class="grid-2" style="margin-bottom:8px;">
               <select id="memCat"><option value="Ιδέα">💡 Ιδέα</option><option value="Μου είπαν">💬 Πράγμα που μου είπαν</option><option value="Απόφαση">🧭 Απόφαση</option><option value="Ημερομηνία">📌 Σημαντική ημερομηνία</option></select>
-              <input type="text" id="memText" placeholder="Γράψε τι θέλεις να θυμάσαι..." />
+              <input type="text" id="memText" placeholder="Γράψε τι θέλεις να θυμάσαι..." onkeydown="if(event.key==='Enter') addMemory()" />
             </div>
             <button class="btn" onclick="addMemory()">Αποθήκευση στη μνήμη</button>
           </div>
@@ -940,6 +905,7 @@
 
     const defaultData = {
       theme: '',
+      customAccent: '',
       calEvents: {
         '2027-0-5': [{ text: 'Shopping day', color: 'peach' }],
         '2027-0-14': [{ text: 'Ραντεβού 11:00', color: 'sage' }],
@@ -1001,6 +967,13 @@
     };
 
     let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
+    // Ensure vision items always have arrays
+    if (!Array.isArray(data.vision)) data.vision = structuredClone(defaultData.vision);
+    data.vision.forEach(v => {
+      if (!Array.isArray(v.photos)) v.photos = [];
+      if (!Array.isArray(v.notes)) v.notes = [];
+      if (!Array.isArray(v.steps)) v.steps = [];
+    });
 
     function getDayLog(dateStr = selectedDate) {
       if (!data.dailyLogs[dateStr]) {
@@ -1027,8 +1000,65 @@
     }
 
     function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-    function setTheme(themeClass) { document.body.className = themeClass; data.theme = themeClass; saveData(); }
+
+    /* Theme Palette Popover */
+    const appThemes = [
+      { id: '', name: 'Warm Linen', color: '#d8cab8' },
+      { id: 'theme-sage', name: 'Botanical Sage', color: '#6f967c' },
+      { id: 'theme-clay', name: 'Terracotta Clay', color: '#c9806b' },
+      { id: 'theme-sky', name: 'Nordic Sky', color: '#698da8' },
+      { id: 'theme-lavender', name: 'Soft Lavender', color: '#9c86bd' },
+      { id: 'theme-honey', name: 'Honey Oat', color: '#d4aa5b' },
+      { id: 'theme-rose', name: 'Dusty Rose', color: '#c2808e' },
+      { id: 'theme-olive', name: 'Olive Stone', color: '#858c68' }
+    ];
+
+    function renderThemePalette() {
+      document.getElementById('paletteGrid').innerHTML = appThemes.map(t => `
+        <button class="palette-item ${(data.theme || '') === t.id ? 'active' : ''}" onclick="setTheme('${t.id}')">
+          <span class="palette-swatch" style="background:${t.color}"></span>
+          <span>${t.name}</span>
+        </button>
+      `).join('');
+    }
+    function togglePalettePopover() {
+      const pop = document.getElementById('palettePopover');
+      pop.classList.toggle('open');
+      if (pop.classList.contains('open')) renderThemePalette();
+    }
+    function setTheme(themeClass) {
+      document.body.className = themeClass;
+      data.theme = themeClass;
+      if (data.customAccent) {
+        data.customAccent = '';
+        document.documentElement.style.removeProperty('--accent');
+      }
+      saveData();
+      renderThemePalette();
+    }
+    function setCustomAccent(hex) {
+      data.customAccent = hex;
+      document.documentElement.style.setProperty('--accent', hex);
+      saveData();
+    }
+    function resetCustomAccent() {
+      data.customAccent = '';
+      document.documentElement.style.removeProperty('--accent');
+      saveData();
+    }
     if (data.theme) document.body.className = data.theme;
+    if (data.customAccent) {
+      document.documentElement.style.setProperty('--accent', data.customAccent);
+      document.getElementById('customAccentPicker').value = data.customAccent;
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('palettePopover');
+      const btn = document.getElementById('paletteBtn');
+      if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) {
+        pop.classList.remove('open');
+      }
+    });
 
     function formatDateBadge(iso) {
       const todayIso = toISO(new Date()), yestIso = toISO(new Date(Date.now() - 86400000)), tomIso = toISO(new Date(Date.now() + 86400000));
@@ -1116,19 +1146,14 @@
     }, { passive: true });
 
     function openDayModal(calKey, isoDate, dayNum) {
-      modalCalKey = calKey;
-      modalIsoDate = isoDate;
+      modalCalKey = calKey; modalIsoDate = isoDate;
       document.getElementById('dayModalTitle').textContent = `${dayNum} ${monthNames[viewMonth]} ${viewYear}`;
       document.getElementById('dayModalEventInput').value = '';
       renderDayModalExisting();
       document.getElementById('dayModal').classList.add('open');
     }
     function closeDayModal() { document.getElementById('dayModal').classList.remove('open'); }
-    function selectModalColor(c, btn) {
-      modalSelectedColor = c;
-      document.querySelectorAll('.tag-swatch').forEach(s => s.classList.remove('active'));
-      btn.classList.add('active');
-    }
+    function selectModalColor(c, btn) { modalSelectedColor = c; document.querySelectorAll('.tag-swatch').forEach(s => s.classList.remove('active')); btn.classList.add('active'); }
     function renderDayModalExisting() {
       const evs = data.calEvents[modalCalKey] || [];
       document.getElementById('dayModalExisting').innerHTML = evs.length
@@ -1136,49 +1161,27 @@
         : '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις σε αυτή την ημερομηνία.</p>';
     }
     function saveDayModalEvent() {
-      const inp = document.getElementById('dayModalEventInput');
-      if (!inp.value.trim()) return;
+      const inp = document.getElementById('dayModalEventInput'); if (!inp.value.trim()) return;
       if (!data.calEvents[modalCalKey]) data.calEvents[modalCalKey] = [];
       data.calEvents[modalCalKey].push({ text: inp.value.trim(), color: modalSelectedColor });
       inp.value = ''; saveData(); renderDayModalExisting(); renderCalendar();
     }
-    function deleteModalCalEvent(idx) {
-      if (!data.calEvents[modalCalKey]) return;
-      data.calEvents[modalCalKey].splice(idx, 1);
-      saveData(); renderDayModalExisting(); renderCalendar();
-    }
-    function modalOpenInDayTab() {
-      selectedDate = modalIsoDate;
-      closeDayModal();
-      switchTab('day', document.querySelectorAll('.side-tab')[1]);
-    }
+    function deleteModalCalEvent(idx) { if (!data.calEvents[modalCalKey]) return; data.calEvents[modalCalKey].splice(idx, 1); saveData(); renderDayModalExisting(); renderCalendar(); }
+    function modalOpenInDayTab() { selectedDate = modalIsoDate; closeDayModal(); switchTab('day', document.querySelectorAll('.side-tab')[1]); }
     function modalLogPeriod() {
-      if (!data.wellness.periods.includes(modalIsoDate)) {
-        data.wellness.periods.unshift(modalIsoDate);
-        data.wellness.periods.sort().reverse();
-        saveData(); renderAll();
-        showToast('🌸 Κύκλος', `Καταχωρήθηκε για ${modalIsoDate}.`);
-      } else {
-        showToast('🌸 Κύκλος', 'Υπάρχει ήδη καταχώρηση για αυτή τη μέρα.');
-      }
+      if (!data.wellness.periods.includes(modalIsoDate)) { data.wellness.periods.unshift(modalIsoDate); data.wellness.periods.sort().reverse(); saveData(); renderAll(); showToast('🌸 Κύκλος', `Καταχωρήθηκε για ${modalIsoDate}.`); }
+      else { showToast('🌸 Κύκλος', 'Υπάρχει ήδη καταχώρηση για αυτή τη μέρα.'); }
       closeDayModal();
     }
     function modalLogFast() {
-      const hrs = prompt(`Πόσες ώρες fasting έκανες στις ${modalIsoDate};`, '16');
-      if (!hrs || isNaN(Number(hrs))) return;
-      data.wellness.fastHistory.unshift({
-        id: Date.now(), date: modalIsoDate, startStr: 'Καταγραφή', endStr: 'ημέρας',
-        durationLabel: `${hrs}ω 0λ`, target: 16, met: Number(hrs) >= 16
-      });
-      saveData(); renderAll(); closeDayModal();
-      showToast('⏱️ Fasting', `Καταγράφηκαν ${hrs} ώρες για ${modalIsoDate}.`);
+      const hrs = prompt(`Πόσες ώρες fasting έκανες στις ${modalIsoDate};`, '16'); if (!hrs || isNaN(Number(hrs))) return;
+      data.wellness.fastHistory.unshift({ id: Date.now(), date: modalIsoDate, startStr: 'Καταγραφή', endStr: 'ημέρας', durationLabel: `${hrs}ω 0λ`, target: 16, met: Number(hrs) >= 16 });
+      saveData(); renderAll(); closeDayModal(); showToast('⏱️ Fasting', `Καταγράφηκαν ${hrs} ώρες για ${modalIsoDate}.`);
     }
     function modalAddNeverForget() {
-      const title = prompt(`Υπενθύμιση (Never Forget) για ${modalIsoDate}:`);
-      if (!title || !title.trim()) return;
+      const title = prompt(`Υπενθύμιση (Never Forget) για ${modalIsoDate}:`); if (!title || !title.trim()) return;
       data.neverForget.push({ id: Date.now(), title: title.trim(), date: modalIsoDate, type: '⏰ Προθεσμία' });
-      saveData(); renderAll(); closeDayModal();
-      showToast('🔔 Never Forget', `Αποθηκεύτηκε: ${title.trim()}`);
+      saveData(); renderAll(); closeDayModal(); showToast('🔔 Never Forget', `Αποθηκεύτηκε: ${title.trim()}`);
     }
 
     function renderCalendar() {
@@ -1210,22 +1213,13 @@
             if (fastDates.has(iso)) dots += '<i class="cal-dot dot-fast" title="Fasting"></i>';
             if (periodDates.has(iso)) dots += '<i class="cal-dot dot-period" title="Κύκλος"></i>';
             if (nfDates.has(iso)) dots += '<i class="cal-dot dot-nf" title="Σημαντική ημερομηνία"></i>';
-
-            grid.innerHTML += `<div class="cal-cell" onclick="openDayModal('${key}', '${iso}', ${dayCounter})">
-              <div class="cal-top-row"><span class="cal-num">${dayCounter}</span><span class="cal-dots">${dots}</span></div>
-              ${tagsHtml}
-            </div>`;
+            grid.innerHTML += `<div class="cal-cell" onclick="openDayModal('${key}', '${iso}', ${dayCounter})"><div class="cal-top-row"><span class="cal-num">${dayCounter}</span><span class="cal-dots">${dots}</span></div>${tagsHtml}</div>`;
             dayCounter++;
           }
         }
       }
       document.getElementById('monthNotes').value = data.monthNotes || '';
-      document.getElementById('monthRemList').innerHTML = data.monthRemembers.map(r => `
-        <div class="check-row ${r.done ? 'done' : ''}">
-          <input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleMonthRem(${r.id}, event)" />
-          <span class="hand" style="flex:1">${r.text}</span>
-          <button class="dock-btn" onclick="deleteMonthRem(${r.id})">✕</button>
-        </div>`).join('');
+      document.getElementById('monthRemList').innerHTML = data.monthRemembers.map(r => `<div class="check-row ${r.done ? 'done' : ''}"><input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleMonthRem(${r.id}, event)" /><span class="hand" style="flex:1">${r.text}</span><button class="dock-btn" onclick="deleteMonthRem(${r.id})">✕</button></div>`).join('');
     }
     function addMonthRemember() { const inp = document.getElementById('monthRemInput'); if (!inp.value.trim()) return; data.monthRemembers.push({ id: Date.now(), text: inp.value.trim(), done: false }); inp.value = ''; saveData(); renderCalendar(); }
     function toggleMonthRem(id, e) { const item = data.monthRemembers.find(r => r.id === id); if (item) { item.done = !item.done; if (item.done) celebrate(e.clientX, e.clientY); saveData(); renderCalendar(); } }
@@ -1264,58 +1258,20 @@
     function saveDayMeta() { const log = getDayLog(); log.gratitude = document.getElementById('gratitudeInput').value; log.energy = document.getElementById('energyRange').value; document.getElementById('energyVal').textContent = log.energy; log.activity = document.getElementById('activityInput').value; saveData(); }
 
     let focusSec = 25 * 60, focusInitial = 25 * 60, focusRunning = false, focusInterval = null, focusStopwatch = false;
-    function renderFocusClock() {
-      const m = String(Math.floor(focusSec / 60)).padStart(2, '0');
-      const s = String(focusSec % 60).padStart(2, '0');
-      document.getElementById('focusClock').textContent = `${m}:${s}`;
-    }
-    function setFocusMode(mins) {
-      focusRunning = false; focusStopwatch = false; clearInterval(focusInterval);
-      focusSec = mins * 60; focusInitial = focusSec;
-      document.getElementById('focusModePill').textContent = `Αντίστροφη • ${mins}'`;
-      document.getElementById('focusStartBtn').textContent = '▶ Έναρξη';
-      renderFocusClock();
-    }
-    function applyCustomFocus() {
-      const v = Number(document.getElementById('customFocusMins').value);
-      if (v > 0) setFocusMode(v);
-    }
-    function setStopwatchMode() {
-      focusRunning = false; focusStopwatch = true; clearInterval(focusInterval);
-      focusSec = 0; focusInitial = 0;
-      document.getElementById('focusModePill').textContent = 'Ελεύθερο χρονόμετρο';
-      document.getElementById('focusStartBtn').textContent = '▶ Έναρξη';
-      renderFocusClock();
-    }
-    function adjustFocus(deltaMins) {
-      if (focusStopwatch) return;
-      focusSec = Math.max(60, focusSec + deltaMins * 60);
-      renderFocusClock();
-    }
-    function resetFocusTimer() {
-      focusRunning = false; clearInterval(focusInterval);
-      focusSec = focusStopwatch ? 0 : focusInitial;
-      document.getElementById('focusStartBtn').textContent = '▶ Έναρξη';
-      renderFocusClock();
-    }
+    function renderFocusClock() { document.getElementById('focusClock').textContent = `${String(Math.floor(focusSec / 60)).padStart(2, '0')}:${String(focusSec % 60).padStart(2, '0')}`; }
+    function setFocusMode(mins) { focusRunning = false; focusStopwatch = false; clearInterval(focusInterval); focusSec = mins * 60; focusInitial = focusSec; document.getElementById('focusModePill').textContent = `Αντίστροφη • ${mins}'`; document.getElementById('focusStartBtn').textContent = '▶ Έναρξη'; renderFocusClock(); }
+    function applyCustomFocus() { const v = Number(document.getElementById('customFocusMins').value); if (v > 0) setFocusMode(v); }
+    function setStopwatchMode() { focusRunning = false; focusStopwatch = true; clearInterval(focusInterval); focusSec = 0; focusInitial = 0; document.getElementById('focusModePill').textContent = 'Ελεύθερο χρονόμετρο'; document.getElementById('focusStartBtn').textContent = '▶ Έναρξη'; renderFocusClock(); }
+    function adjustFocus(deltaMins) { if (focusStopwatch) return; focusSec = Math.max(60, focusSec + deltaMins * 60); renderFocusClock(); }
+    function resetFocusTimer() { focusRunning = false; clearInterval(focusInterval); focusSec = focusStopwatch ? 0 : focusInitial; document.getElementById('focusStartBtn').textContent = '▶ Έναρξη'; renderFocusClock(); }
     function toggleFocusTimer() {
-      if (focusRunning) {
-        focusRunning = false; clearInterval(focusInterval);
-        document.getElementById('focusStartBtn').textContent = '▶ Συνέχεια';
-      } else {
-        focusRunning = true;
-        document.getElementById('focusStartBtn').textContent = '⏸ Παύση';
+      if (focusRunning) { focusRunning = false; clearInterval(focusInterval); document.getElementById('focusStartBtn').textContent = '▶ Συνέχεια'; }
+      else {
+        focusRunning = true; document.getElementById('focusStartBtn').textContent = '⏸ Παύση';
         focusInterval = setInterval(() => {
-          if (focusStopwatch) {
-            focusSec++; renderFocusClock();
-          } else if (focusSec > 0) {
-            focusSec--; renderFocusClock();
-          } else {
-            focusRunning = false; clearInterval(focusInterval);
-            document.getElementById('focusStartBtn').textContent = '▶ Έναρξη';
-            sendNotification('⏳ Ολοκληρώθηκε το Focus Timer!', 'Κάνε ένα μικρό διάλειμμα.');
-            celebrate();
-          }
+          if (focusStopwatch) { focusSec++; renderFocusClock(); }
+          else if (focusSec > 0) { focusSec--; renderFocusClock(); }
+          else { focusRunning = false; clearInterval(focusInterval); document.getElementById('focusStartBtn').textContent = '▶ Έναρξη'; sendNotification('⏳ Ολοκληρώθηκε το Focus Timer!', 'Κάνε ένα μικρό διάλειμμα.'); celebrate(); }
         }, 1000);
       }
     }
@@ -1441,7 +1397,7 @@
       document.getElementById('expensesList').innerHTML = data.finance.expenses.map(e => `<div class="check-row" style="justify-content:space-between;"><span>${e.title} <small style="color:var(--muted)">(${e.date})</small></span><div style="display:flex;align-items:center;gap:8px;"><strong>${e.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteExpense(${e.id})">✕</button></div></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν έχουν καταχωρηθεί έξοδα.</p>';
     }
 
-    /* 6-12. Other Modules */
+    /* 6. Just Tell Me & Improved Voice Recognition */
     function parseNaturalInput() {
       const raw = document.getElementById('tellInput').value.trim(); if (!raw) return;
       const days = ['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή','αύριο','σήμερα'];
@@ -1452,10 +1408,70 @@
       saveData(); renderAll(); document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
       document.getElementById('tellInput').value = ''; celebrate();
     }
-    function runVoice(cb) { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { alert('Ο browser σου δεν υποστηρίζει Web Speech API.'); return; } const rec = new SR(); rec.lang = 'el-GR'; rec.start(); rec.onresult = (e) => cb(e.results[0][0].transcript); }
-    function startVoiceIntoTell() { runVoice((t) => { document.getElementById('tellInput').value = t; parseNaturalInput(); }); }
-    function startVoiceQuick() { switchTab('tell', document.querySelectorAll('.side-tab')[5]); startVoiceIntoTell(); }
 
+    let activeRecognition = null;
+    function setVoiceUI(listening, msg = '') {
+      const topBtn = document.getElementById('micTopBtn');
+      const tellBtn = document.getElementById('voiceTellBtn');
+      const status = document.getElementById('voiceStatus');
+      if (topBtn) topBtn.classList.toggle('listening', listening);
+      if (tellBtn) tellBtn.textContent = listening ? '⏹ Ακούω... (Πάτα για τέλος)' : '🎙️ Φωνητική Εντολή (Ελληνικά)';
+      if (status) status.textContent = msg;
+    }
+
+    function runVoice(cb) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('Φωνητική Εντολή', 'Ο browser σου δεν υποστηρίζει αναγνώριση ομιλίας. Δοκίμασε Chrome, Edge ή Safari.');
+        return;
+      }
+      if (activeRecognition) {
+        activeRecognition.stop();
+        activeRecognition = null;
+        setVoiceUI(false, '');
+        return;
+      }
+      try {
+        const rec = new SR();
+        activeRecognition = rec;
+        rec.lang = 'el-GR';
+        rec.continuous = false;
+        rec.interimResults = false;
+        rec.onstart = () => {
+          setVoiceUI(true, 'Μίλα τώρα στα Ελληνικά...');
+          showToast('🎙️ Ακούω...', 'Πες τι θέλεις να οργανώσεις.');
+        };
+        rec.onresult = (e) => {
+          const transcript = e.results[0][0].transcript;
+          setVoiceUI(false, `Άκουσα: «${transcript}»`);
+          cb(transcript);
+        };
+        rec.onerror = (e) => {
+          let reason = 'Δεν μπόρεσα να σε ακούσω.';
+          if (e.error === 'not-allowed') reason = 'Δώσε άδεια μικροφώνου από τις ρυθμίσεις του browser.';
+          else if (e.error === 'no-speech') reason = 'Δεν ακούστηκε φωνή. Δοκίμασε ξανά.';
+          else if (e.error === 'network') reason = 'Χρειάζεται σύνδεση στο internet για φωνητική εντολή.';
+          setVoiceUI(false, reason);
+          showToast('Μικρόφωνο', reason);
+        };
+        rec.onend = () => {
+          activeRecognition = null;
+          setVoiceUI(false, document.getElementById('voiceStatus')?.textContent || '');
+        };
+        rec.start();
+      } catch (err) {
+        activeRecognition = null;
+        setVoiceUI(false, '');
+        showToast('Μικρόφωνο', 'Δεν ήταν δυνατή η εκκίνηση του μικροφώνου.');
+      }
+    }
+    function startVoiceIntoTell() { runVoice((t) => { document.getElementById('tellInput').value = t; parseNaturalInput(); }); }
+    function startVoiceQuick() {
+      switchTab('tell', document.querySelectorAll('.side-tab')[5]);
+      startVoiceIntoTell();
+    }
+
+    /* 7-11. Memories, Balance, Reflection, Rescheduler, Never Forget */
     function addMemory() { const cat = document.getElementById('memCat').value, text = document.getElementById('memText').value.trim(); if (!text) return; data.memories.unshift({ id: Date.now(), cat, text, date: new Date().toLocaleDateString('el-GR') }); document.getElementById('memText').value = ''; saveData(); renderMemories(); }
     function renderMemories() { const q = (document.getElementById('memorySearch')?.value || '').toLowerCase(); const f = data.memories.filter(m => !q || m.text.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q)); document.getElementById('memoryList').innerHTML = f.map(m => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="pill" style="background:var(--p-butter)">${m.cat}</span><small style="color:var(--muted);margin-left:6px;">${m.date}</small><p style="margin-top:6px;">${m.text}</p></div><button class="dock-btn" onclick="deleteMemory(${m.id})">✕</button></div>`).join('') || '<p style="color:var(--muted);font-size:13px;">Δεν βρέθηκαν σχετικές μνήμες.</p>'; }
     function deleteMemory(id) { data.memories = data.memories.filter(m => m.id !== id); saveData(); renderMemories(); }
@@ -1473,30 +1489,124 @@
     function renderNeverForget() { document.getElementById('neverForgetList').innerHTML = data.neverForget.map(n => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><span class="pill" style="background:var(--p-peach)">${n.type}</span><strong style="margin-left:8px;">${n.title}</strong><div style="font-size:12px;color:var(--muted);margin-top:4px;">Ημερομηνία: ${n.date}</div></div><button class="dock-btn" onclick="deleteNF(${n.id})">✕</button></div>`).join(''); }
     function deleteNF(id) { data.neverForget = data.neverForget.filter(n => n.id !== id); saveData(); renderAll(); }
 
+    /* 12. Interactive Vision Board (Fixed + and X buttons) */
+    function getActiveVision() {
+      const v = data.vision.find(x => String(x.id) === String(activeVisionId));
+      if (v) {
+        if (!Array.isArray(v.photos)) v.photos = [];
+        if (!Array.isArray(v.notes)) v.notes = [];
+        if (!Array.isArray(v.steps)) v.steps = [];
+      }
+      return v;
+    }
+
     function renderVision() {
       const overview = document.getElementById('visionOverview'), detail = document.getElementById('visionDetail');
       if (!activeVisionId) {
         overview.style.display = 'block'; detail.style.display = 'none';
-        document.getElementById('visionGrid').innerHTML = data.vision.map(v => `<div class="vision-card" onclick="openVisionSection('${v.id}')"><div class="vision-img" style="background-image:url('${v.img}')"><span>${v.title}</span><span style="font-size:11px;">Άνοιγμα →</span></div><div class="vision-body"><div style="font-size:13px;color:var(--muted);">${v.sub}</div><div class="vision-stats"><span class="pill" style="background:var(--p-peach)">📷 ${v.photos.length} φωτό</span><span class="pill" style="background:var(--p-sage)">✅ ${v.steps.length} βήματα</span><span class="pill" style="background:var(--p-blush)">📝 ${v.notes.length} σημειώσεις</span></div></div></div>`).join('');
+        document.getElementById('visionGrid').innerHTML = data.vision.map(v => `
+          <div class="vision-card" onclick="openVisionSection('${v.id}')">
+            <div class="vision-img" style="background-image:url('${v.img}')">
+              <span>${v.title}</span>
+              <span style="font-size:11px;">Άνοιγμα →</span>
+            </div>
+            <div class="vision-body">
+              <div style="font-size:13px;color:var(--muted);">${v.sub}</div>
+              <div class="vision-stats">
+                <span class="pill" style="background:var(--p-peach)">📷 ${(v.photos||[]).length} φωτό</span>
+                <span class="pill" style="background:var(--p-sage)">✅ ${(v.steps||[]).length} βήματα</span>
+                <span class="pill" style="background:var(--p-blush)">📝 ${(v.notes||[]).length} σημειώσεις</span>
+              </div>
+            </div>
+          </div>`).join('');
       } else {
-        const v = data.vision.find(x => x.id === activeVisionId); if (!v) { activeVisionId = null; renderVision(); return; }
+        const v = getActiveVision();
+        if (!v) { activeVisionId = null; renderVision(); return; }
         overview.style.display = 'none'; detail.style.display = 'block';
-        detail.innerHTML = `<div class="spread-header"><div><button class="btn btn-soft" onclick="closeVisionSection()" style="margin-bottom:8px;">← Πίσω στα Όνειρα</button><div class="spread-title">${v.title}</div><div class="spread-sub">${v.sub}</div></div><button class="btn btn-accent" onclick="document.getElementById('visionPhotoUpload').click()">📷 Προσθήκη Φωτογραφίας</button></div>
-          <div class="card"><h3>🖼️ Moodboard Φωτογραφιών</h3>${v.photos.length ? `<div class="moodboard-grid">${v.photos.map(p => `<div class="mood-photo"><button class="mood-del" onclick="deleteVisionPhoto(${p.id})">✕</button><img src="${p.img}" /><div class="cap">${p.caption || 'My Dream'}</div></div>`).join('')}</div>` : '<p style="font-size:13px;color:var(--muted);">Πάτα «Προσθήκη Φωτογραφίας» για να φτιάξεις το προσωπικό σου κολάζ.</p>'}</div>
-          <div class="grid-2"><div class="card"><h3>📝 Ιδέες, Όνειρα & Σημειώσεις</h3><div style="display:flex;gap:6px;margin-bottom:10px;"><input type="text" id="vNoteInput" placeholder="Γράψε ένα όνειρο, ιδέα ή μέρος..." /><button class="btn btn-blush" onclick="addVisionNote()">+</button></div>${v.notes.map(n => `<div class="check-row" style="justify-content:space-between;"><span class="hand" style="flex:1">✨ ${n.text}</span><button class="dock-btn" onclick="deleteVisionNote(${n.id})">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις ακόμα.</p>'}</div>
-          <div class="card"><h3>✅ Βήματα Υλοποίησης</h3><div style="display:flex;gap:6px;margin-bottom:10px;"><input type="text" id="vStepInput" placeholder="Τι μικρό βήμα θα σε φέρει πιο κοντά;" /><button class="btn btn-sage" onclick="addVisionStep()">+</button></div>${v.steps.map(s => `<div class="check-row ${s.done ? 'done' : ''}"><input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleVisionStep(${s.id}, event)" /><span style="flex:1">${s.text}</span><button class="dock-btn" onclick="deleteVisionStep(${s.id})">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε το πρώτο σου βήμα!</p>'}</div></div>`;
+        detail.innerHTML = `
+          <div class="spread-header">
+            <div>
+              <button type="button" class="btn btn-soft" onclick="closeVisionSection()" style="margin-bottom:8px;">← Πίσω στα Όνειρα</button>
+              <div class="spread-title">${v.title}</div>
+              <div class="spread-sub">${v.sub}</div>
+            </div>
+            <button type="button" class="btn btn-accent" onclick="document.getElementById('visionPhotoUpload').click()">📷 Προσθήκη Φωτογραφίας</button>
+          </div>
+          <div class="card">
+            <h3>🖼️ Moodboard Φωτογραφιών</h3>
+            ${v.photos.length ? `<div class="moodboard-grid">${v.photos.map(p => `
+              <div class="mood-photo">
+                <button type="button" class="mood-del" onclick="deleteVisionPhoto('${p.id}', event)">✕</button>
+                <img src="${p.img}" />
+                <div class="cap">${p.caption || 'My Dream'}</div>
+              </div>`).join('')}</div>` : '<p style="font-size:13px;color:var(--muted);">Πάτα «Προσθήκη Φωτογραφίας» για να φτιάξεις το προσωπικό σου κολάζ.</p>'}
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>📝 Ιδέες, Όνειρα & Σημειώσεις</h3>
+              <div style="display:flex;gap:6px;margin-bottom:10px;">
+                <input type="text" id="vNoteInput" placeholder="Γράψε ένα όνειρο, ιδέα ή μέρος..." onkeydown="if(event.key==='Enter') addVisionNote()" />
+                <button type="button" class="btn btn-blush" onclick="addVisionNote()">+</button>
+              </div>
+              ${v.notes.map(n => `
+                <div class="check-row" style="justify-content:space-between;">
+                  <span class="hand" style="flex:1">✨ ${n.text}</span>
+                  <button type="button" class="dock-btn" onclick="deleteVisionNote('${n.id}', event)">✕</button>
+                </div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις ακόμα.</p>'}
+            </div>
+            <div class="card">
+              <h3>✅ Βήματα Υλοποίησης</h3>
+              <div style="display:flex;gap:6px;margin-bottom:10px;">
+                <input type="text" id="vStepInput" placeholder="Τι μικρό βήμα θα σε φέρει πιο κοντά;" onkeydown="if(event.key==='Enter') addVisionStep()" />
+                <button type="button" class="btn btn-sage" onclick="addVisionStep()">+</button>
+              </div>
+              ${v.steps.map(s => `
+                <div class="check-row ${s.done ? 'done' : ''}">
+                  <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleVisionStep('${s.id}', event)" />
+                  <span style="flex:1">${s.text}</span>
+                  <button type="button" class="dock-btn" onclick="deleteVisionStep('${s.id}', event)">✕</button>
+                </div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε το πρώτο σου βήμα!</p>'}
+            </div>
+          </div>`;
       }
     }
     function openVisionSection(id) { activeVisionId = id; renderVision(); viewport.scrollTop = 0; }
     function closeVisionSection() { activeVisionId = null; renderVision(); }
-    function addCustomVisionCategory() { const title = prompt('Όνομα νέας ενότητας ονείρων:'); if (!title || !title.trim()) return; const sub = prompt('Μικρή περιγραφή:') || 'Η προσωπική μου ενότητα'; data.vision.push({ id: 'v_' + Date.now(), title: title.trim(), sub, img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80', photos: [], notes: [], steps: [] }); saveData(); renderVision(); }
-    function handleVisionPhotoUpload(e) { const file = e.target.files[0]; if (!file || !activeVisionId) return; const v = data.vision.find(x => x.id === activeVisionId); if (!v) return; const reader = new FileReader(); reader.onload = () => { const caption = prompt('Μικρή λεζάντα (προαιρετικό):') || ''; v.photos.unshift({ id: Date.now(), img: reader.result, caption }); saveData(); renderVision(); e.target.value = ''; }; reader.readAsDataURL(file); }
-    function deleteVisionPhoto(pid) { const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.photos = v.photos.filter(p => p.id !== pid); saveData(); renderVision(); } }
-    function addVisionNote() { const inp = document.getElementById('vNoteInput'); if (!inp.value.trim()) return; const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.notes.unshift({ id: Date.now(), text: inp.value.trim() }); saveData(); renderVision(); } }
-    function deleteVisionNote(nid) { const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.notes = v.notes.filter(n => n.id !== nid); saveData(); renderVision(); } }
-    function addVisionStep() { const inp = document.getElementById('vStepInput'); if (!inp.value.trim()) return; const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.steps.push({ id: Date.now(), text: inp.value.trim(), done: false }); saveData(); renderVision(); } }
-    function toggleVisionStep(sid, e) { const v = data.vision.find(x => x.id === activeVisionId); if (!v) return; const s = v.steps.find(x => x.id === sid); if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); } }
-    function deleteVisionStep(sid) { const v = data.vision.find(x => x.id === activeVisionId); if (v) { v.steps = v.steps.filter(s => s.id !== sid); saveData(); renderVision(); } }
+    function addCustomVisionCategory() {
+      const title = prompt('Όνομα νέας ενότητας ονείρων:'); if (!title || !title.trim()) return;
+      const sub = prompt('Μικρή περιγραφή:') || 'Η προσωπική μου ενότητα';
+      data.vision.push({ id: 'v_' + Date.now(), title: title.trim(), sub, img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80', photos: [], notes: [], steps: [] });
+      saveData(); renderVision();
+    }
+    function handleVisionPhotoUpload(e) {
+      const file = e.target.files[0]; if (!file || !activeVisionId) return;
+      const v = getActiveVision(); if (!v) return;
+      const reader = new FileReader();
+      reader.onload = () => { const caption = prompt('Μικρή λεζάντα (προαιρετικό):') || ''; v.photos.unshift({ id: Date.now(), img: reader.result, caption }); saveData(); renderVision(); e.target.value = ''; };
+      reader.readAsDataURL(file);
+    }
+    function deleteVisionPhoto(pid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.photos = v.photos.filter(p => String(p.id) !== String(pid)); saveData(); renderVision(); } }
+    function addVisionNote() {
+      const inp = document.getElementById('vNoteInput');
+      if (!inp || !inp.value.trim()) return;
+      const v = getActiveVision(); if (!v) return;
+      v.notes.unshift({ id: Date.now(), text: inp.value.trim() });
+      saveData(); renderVision();
+    }
+    function deleteVisionNote(nid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.notes = v.notes.filter(n => String(n.id) !== String(nid)); saveData(); renderVision(); } }
+    function addVisionStep() {
+      const inp = document.getElementById('vStepInput');
+      if (!inp || !inp.value.trim()) return;
+      const v = getActiveVision(); if (!v) return;
+      v.steps.push({ id: Date.now(), text: inp.value.trim(), done: false });
+      saveData(); renderVision();
+    }
+    function toggleVisionStep(sid, e) {
+      const v = getActiveVision(); if (!v) return;
+      const s = v.steps.find(x => String(x.id) === String(sid));
+      if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); }
+    }
+    function deleteVisionStep(sid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.steps = v.steps.filter(s => String(s.id) !== String(sid)); saveData(); renderVision(); } }
 
     /* Drawing Canvas */
     const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d'), viewport = document.getElementById('pageViewport');
@@ -1571,44 +1681,19 @@
     function addStickyNote() { const p = spawnCoords(), id = Date.now(); getTabDecors().push({ id, type: 'sticky', x: p.x, y: p.y, text: 'Μικρή σημείωση...', bg: '#faf1d2', style: 'plain', scale: 1, rot: -1 }); selectedDecorId = id; saveData(); renderDecors(); }
     function addPolaroid(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { const p = spawnCoords(), id = Date.now(); getTabDecors().push({ id, type: 'polaroid', x: p.x, y: p.y, img: reader.result, caption: 'My moment', scale: 1, rot: 2 }); selectedDecorId = id; saveData(); renderDecors(); }; reader.readAsDataURL(file); }
 
-    function scaleDecor(id, delta, e) {
-      e.stopPropagation();
-      const it = getTabDecors().find(x => x.id === id);
-      if (it) { it.scale = Math.max(0.5, Math.min(2.4, (it.scale || 1) + delta)); saveData(); renderDecors(); }
-    }
-    function rotateDecor(id, delta, e) {
-      e.stopPropagation();
-      const it = getTabDecors().find(x => x.id === id);
-      if (it) { it.rot = (it.rot || 0) + delta; saveData(); renderDecors(); }
-    }
-    function setStickyBg(id, bg, e) {
-      e.stopPropagation();
-      const it = getTabDecors().find(x => x.id === id);
-      if (it) { it.bg = bg; saveData(); renderDecors(); }
-    }
-    function cycleStickyStyle(id, e) {
-      e.stopPropagation();
-      const it = getTabDecors().find(x => x.id === id);
-      if (!it) return;
-      const styles = ['plain', 'pin', 'tape'];
-      it.style = styles[(styles.indexOf(it.style || 'plain') + 1) % styles.length];
-      saveData(); renderDecors();
-    }
+    function scaleDecor(id, delta, e) { e.stopPropagation(); const it = getTabDecors().find(x => x.id === id); if (it) { it.scale = Math.max(0.5, Math.min(2.4, (it.scale || 1) + delta)); saveData(); renderDecors(); } }
+    function rotateDecor(id, delta, e) { e.stopPropagation(); const it = getTabDecors().find(x => x.id === id); if (it) { it.rot = (it.rot || 0) + delta; saveData(); renderDecors(); } }
+    function setStickyBg(id, bg, e) { e.stopPropagation(); const it = getTabDecors().find(x => x.id === id); if (it) { it.bg = bg; saveData(); renderDecors(); } }
+    function cycleStickyStyle(id, e) { e.stopPropagation(); const it = getTabDecors().find(x => x.id === id); if (!it) return; const styles = ['plain', 'pin', 'tape']; it.style = styles[(styles.indexOf(it.style || 'plain') + 1) % styles.length]; saveData(); renderDecors(); }
 
-    viewport.addEventListener('mousedown', (e) => {
-      if (!e.target.closest('.decor-item') && selectedDecorId !== null) {
-        selectedDecorId = null;
-        renderDecors();
-      }
-    });
+    viewport.addEventListener('mousedown', (e) => { if (!e.target.closest('.decor-item') && selectedDecorId !== null) { selectedDecorId = null; renderDecors(); } });
 
     function renderDecors() {
       const layer = document.getElementById('decorLayer'); layer.innerHTML = '';
       getTabDecors().forEach(item => {
         const el = document.createElement('div');
         el.className = 'decor-item' + (item.id === selectedDecorId ? ' selected' : '');
-        el.style.left = item.x + 'px';
-        el.style.top = item.y + 'px';
+        el.style.left = item.x + 'px'; el.style.top = item.y + 'px';
         el.style.transform = `scale(${item.scale || 1}) rotate(${item.rot || 0}deg)`;
 
         let extraStickyControls = '';
@@ -1627,29 +1712,13 @@
           <button class="ctrl-btn del" onclick="deleteDecor(${item.id}, event)" title="Διαγραφή">✕</button>
         </div>`;
 
-        if (item.type === 'sticky') {
-          el.classList.add('sticky-note', 'style-' + (item.style || 'plain'));
-          el.style.background = item.bg || '#faf1d2';
-          el.innerHTML = controlsHtml + `<textarea oninput="updateDecorText(${item.id}, this.value)">${item.text}</textarea>`;
-        } else if (item.type === 'sticker') {
-          el.classList.add('sticker-badge'); el.style.background = item.bg || '#fae8dc';
-          el.innerHTML = controlsHtml + item.text;
-        } else if (item.type === 'emoji') {
-          el.classList.add('emoji-sticker');
-          el.innerHTML = controlsHtml + item.text;
-        } else if (item.type === 'washi') {
-          el.classList.add('washi-tape'); el.style.background = item.bg;
-          el.innerHTML = controlsHtml;
-        } else if (item.type === 'polaroid') {
-          el.classList.add('polaroid');
-          el.innerHTML = controlsHtml + `<img src="${item.img}" /><input value="${item.caption}" oninput="updateDecorCaption(${item.id}, this.value)" />`;
-        }
+        if (item.type === 'sticky') { el.classList.add('sticky-note', 'style-' + (item.style || 'plain')); el.style.background = item.bg || '#faf1d2'; el.innerHTML = controlsHtml + `<textarea oninput="updateDecorText(${item.id}, this.value)">${item.text}</textarea>`; }
+        else if (item.type === 'sticker') { el.classList.add('sticker-badge'); el.style.background = item.bg || '#fae8dc'; el.innerHTML = controlsHtml + item.text; }
+        else if (item.type === 'emoji') { el.classList.add('emoji-sticker'); el.innerHTML = controlsHtml + item.text; }
+        else if (item.type === 'washi') { el.classList.add('washi-tape'); el.style.background = item.bg; el.innerHTML = controlsHtml; }
+        else if (item.type === 'polaroid') { el.classList.add('polaroid'); el.innerHTML = controlsHtml + `<img src="${item.img}" /><input value="${item.caption}" oninput="updateDecorCaption(${item.id}, this.value)" />`; }
 
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (selectedDecorId !== item.id) { selectedDecorId = item.id; renderDecors(); }
-        });
-
+        el.addEventListener('click', (e) => { e.stopPropagation(); if (selectedDecorId !== item.id) { selectedDecorId = item.id; renderDecors(); } });
         makeDraggable(el, item);
         layer.appendChild(el);
       });
