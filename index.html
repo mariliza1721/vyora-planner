@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vyora — Dream it. Plan it. Live it.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #e7e2d8;
+      --bezel: #1f1f21;
+      --paper: #f7f3eb;
+      --paper-card: #faf7f2;
+      --line: #e2dacb;
+      --ink: #2f2b26;
+      --muted: #7f776b;
+      --sage: #b9cbbd;
+      --sage-soft: #e6efe8;
+      --peach: #f3c8ae;
+      --peach-soft: #fae6d8;
+      --rose: #e7c2c4;
+      --rose-soft: #f6e4e5;
+      --yellow-soft: #f8ecc2;
+      --sky-soft: #dce9f2;
+      --tab-bg: #2e2c2a;
+      --tab-active: #faf7f2;
+      --shadow: 0 22px 60px rgba(34, 28, 22, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #efeae0 0%, var(--desk) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* iPad Frame */
+    .ipad-frame {
+      width: 100%;
+      max-width: 1220px;
+      height: calc(100vh - 32px);
+      min-height: 700px;
+      background: var(--bezel);
+      border-radius: 32px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ipad-screen {
+      background: var(--paper);
+      border-radius: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top GoodNotes-style Toolbar */
+    .toolbar {
+      background: #efeae0;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper-card);
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .tool-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tool-btn:hover { background: #ece6da; }
+    .tool-btn.active { background: var(--ink); color: #fff; }
+
+    .color-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-dot.active { border-color: var(--ink); transform: scale(1.15); }
+
+    /* Main Workspace + Right Vertical Tabs */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .page-viewport {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      padding: 22px 26px 40px;
+      background-color: var(--paper);
+      background-image: radial-gradient(#dfd7c8 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Drawing Canvas Overlay */
+    #drawCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 15;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #drawCanvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Freeform Decor Layer (Stickies, Stickers, Polaroids) */
+    #decorLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .decor-item {
+      position: absolute;
+      pointer-events: auto;
+      cursor: grab;
+      user-select: none;
+    }
+    .decor-item:active { cursor: grabbing; }
+    .decor-delete {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: #2f2b26;
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .decor-item:hover .decor-delete { display: flex; }
+
+    .sticky-note {
+      width: 175px;
+      min-height: 120px;
+      background: #fcf1c9;
+      padding: 12px;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(47, 43, 38, 0.12);
+      transform: rotate(-1.5deg);
+    }
+    .sticky-note textarea {
+      width: 100%;
+      height: 95px;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: #3d3528;
+      outline: none;
+    }
+
+    .sticker-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--peach-soft);
+      border: 1px solid #e7bfa7;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .polaroid {
+      width: 155px;
+      background: #fff;
+      padding: 8px 8px 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+      transform: rotate(1.8deg);
+    }
+    .polaroid img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid input {
+      width: 100%;
+      border: none;
+      margin-top: 6px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      outline: none;
+    }
+
+    /* Right-side Dark Charcoal Index Tabs */
+    .side-tabs {
+      width: 44px;
+      background: #e9e3d7;
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 6px 0;
+      gap: 4px;
+      z-index: 25;
+      overflow-y: auto;
+    }
+    .side-tab {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      background: var(--tab-bg);
+      color: #ece6da;
+      border: none;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-right: 4px;
+    }
+    .side-tab:hover { background: #47433e; }
+    .side-tab.active {
+      background: var(--tab-active);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-right: none;
+      margin-right: 0;
+    }
+
+    /* Page Content Styling */
+    .page-section { display: none; position: relative; z-index: 10; }
+    .page-section.active { display: block; }
+
+    .spread-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .spread-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+    }
+    .spread-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    /* Monthly Calendar (like reference image) */
+    .cal-wrapper {
+      display: grid;
+      grid-template-columns: 28px repeat(7, 1fr);
+      border: 1px solid var(--line);
+      background: var(--paper-card);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .cal-day-head {
+      background: var(--sage-soft);
+      color: #425447;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .cal-week-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10px;
+      font-weight: 700;
+      color: #8f6b5a;
+      background: #f5ebe4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .cal-cell {
+      min-height: 82px;
+      padding: 6px;
+      border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cal-cell:hover { background: #f3eee4; }
+    .cal-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cal-tag {
+      font-family: 'Caveat', cursive;
+      font-size: 15px;
+      line-height: 1.15;
+      padding: 2px 5px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+      display: block;
+    }
+    .tag-peach { background: var(--peach-soft); }
+    .tag-sage { background: var(--sage-soft); }
+    .tag-rose { background: var(--rose-soft); }
+    .tag-yellow { background: var(--yellow-soft); }
+
+    .cal-bottom {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    /* Inputs & Buttons */
+    input[type="text"], input[type="date"], input[type="time"], textarea, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: #9e917e; }
+
+    .btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-soft {
+      background: var(--sage-soft);
+      color: #304536;
+    }
+    .btn-peach {
+      background: var(--peach-soft);
+      color: #6b3f28;
+    }
+
+    /* Checklist & Hand-written accents */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 4px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14px;
+    }
+    .check-row.done span { text-decoration: line-through; color: var(--muted); }
+    .hand { font-family: 'Caveat', cursive; font-size: 20px; }
+
+    .greeting-box {
+      background: linear-gradient(135deg, #f6ece2 0%, #eaf1ec 100%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--peach-soft);
+      color: #6b3f28;
+    }
+
+    /* Vision Board Cards */
+    .vision-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .vision-img {
+      height: 150px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+    }
+    .vision-img span {
+      background: rgba(250, 247, 242, 0.9);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .vision-body { padding: 12px; }
+
+    /* Sparkle celebration */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      z-index: 999;
+      animation: floatUp 0.9s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.3); }
+    }
+
+    @media (max-width: 820px) {
+      .ipad-frame { padding: 6px; border-radius: 18px; height: auto; min-height: 96vh; }
+      .grid-2, .grid-4, .cal-bottom { grid-template-columns: 1fr; }
+      .cal-cell { min-height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ipad-frame">
+    <div class="ipad-screen">
+      <!-- Top GoodNotes Toolbar -->
+      <header class="toolbar">
+        <div class="brand">
+          <h1>Vyora</h1>
+          <span>Dream it. Plan it. Live it.</span>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-btn active" id="tool-select" onclick="setTool('select')">👆 Επιλογή</button>
+          <button class="tool-btn" id="tool-pen" onclick="setTool('pen')">✏️ Στυλό</button>
+          <button class="tool-btn" id="tool-highlighter" onclick="setTool('highlighter')">🖍️ Marker</button>
+          <button class="tool-btn" id="tool-eraser" onclick="setTool('eraser')">🧽 Γόμα</button>
+          <span style="width:1px;height:16px;background:var(--line);margin:0 2px;"></span>
+          <button class="color-dot active" style="background:#2f2b26" onclick="setColor('#2f2b26', this)"></button>
+          <button class="color-dot" style="background:#6f8c76" onclick="setColor('#6f8c76', this)"></button>
+          <button class="color-dot" style="background:#d98c66" onclick="setColor('#d98c66', this)"></button>
+          <button class="color-dot" style="background:#c47a84" onclick="setColor('#c47a84', this)"></button>
+          <button class="color-dot" style="background:#6d94b3" onclick="setColor('#6d94b3', this)"></button>
+          <button class="tool-btn" onclick="clearCurrentCanvas()" title="Καθαρισμός σχεδίου σελίδας">🗑️</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-btn" onclick="addStickyNote()">📝 Σημείωση</button>
+          <button class="tool-btn" onclick="addSticker()">✨ Sticker</button>
+          <button class="tool-btn" onclick="document.getElementById('photoUpload').click()">📷 Φωτό</button>
+          <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="addPolaroid(event)" />
+          <button class="tool-btn" onclick="startVoiceQuick()" id="voiceTopBtn">🎙️ Μίλα</button>
+          <button class="tool-btn" onclick="exportData()" title="Εξαγωγή Backup">⬇️</button>
+          <button class="tool-btn" onclick="document.getElementById('importFile').click()" title="Εισαγωγή Backup">⬆️</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+        </div>
+      </header>
+
+      <div class="workspace">
+        <main class="page-viewport" id="pageViewport">
+          <canvas id="drawCanvas"></canvas>
+          <div id="decorLayer"></div>
+
+          <!-- 1. MONTHLY CALENDAR -->
+          <section class="page-section active" id="tab-month">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title" id="monthTitle">2027 Ιανουάριος</div>
+                <div class="spread-sub">Κάνε κλικ σε οποιαδήποτε μέρα για να προσθέσεις σημείωση με highlighter</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-soft" onclick="changeMonth(-1)">← Προηγ.</button>
+                <button class="btn btn-soft" onclick="changeMonth(1)">Επόμ. →</button>
+              </div>
+            </div>
+
+            <div class="cal-wrapper" id="calendarGrid"></div>
+
+            <div class="cal-bottom">
+              <div class="card">
+                <h3>Remember (Μην ξεχάσω αυτόν τον μήνα)</h3>
+                <div style="display:flex;gap:8px;margin-bottom:10px;">
+                  <input type="text" id="monthRemInput" placeholder="π.χ. Κλείσε ραντεβού, δώρο γενεθλίων..." />
+                  <button class="btn btn-peach" onclick="addMonthRemember()">+</button>
+                </div>
+                <div id="monthRemList"></div>
+              </div>
+              <div class="card">
+                <h3>Notes</h3>
+                <textarea id="monthNotes" rows="6" placeholder="Ελεύθερες σημειώσεις του μήνα..." oninput="saveMonthNotes()" style="line-height:1.8;background:repeating-linear-gradient(transparent, transparent 27px, #ebe3d5 28px);"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. YOUR DAY -->
+          <section class="page-section" id="tab-day">
+            <div class="greeting-box">
+              <div>
+                <div class="spread-title" style="font-size:26px;">Your Day — Η προσωπική σου ημέρα</div>
+                <p id="morningGreeting" style="margin-top:4px;font-size:14px;"></p>
+              </div>
+              <button class="btn btn-soft" onclick="autoPlanDay()">✨ Αυτόματο Ημερήσιο Πλάνο</button>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>Ημερήσιο Πρόγραμμα (Timeline)</h3>
+                <div style="display:flex;gap:6px;margin-bottom:10px;">
+                  <input type="time" id="schedTime" style="max-width:110px;" value="11:00" />
+                  <input type="text" id="schedText" placeholder="π.χ. Ραντεβού / Πρωινή ρουτίνα" />
+                  <button class="btn" onclick="addScheduleItem()">+</button>
+                </div>
+                <div id="scheduleList"></div>
+              </div>
+
+              <div>
+                <div class="card">
+                  <h3>Ευγνωμοσύνη (Gratitude)</h3>
+                  <input type="text" id="gratitudeInput" class="hand" placeholder="Για τι νιώθεις ευγνωμοσύνη σήμερα;" oninput="saveDayMeta()" />
+                </div>
+
+                <div class="card">
+                  <h3>To-Do Today</h3>
+                  <div style="display:flex;gap:6px;margin-bottom:10px;">
+                    <input type="text" id="taskInput" placeholder="Νέα εκκρεμότητα..." />
+                    <button class="btn" onclick="addTask()">+</button>
+                  </div>
+                  <div id="todayTasksList"></div>
+                </div>
+
+                <div class="card">
+                  <h3>Daily Check-in (Ενέργεια & Κίνηση)</h3>
+                  <label style="font-size:12px;color:var(--muted);">Επίπεδο Ενέργειας: <b id="energyVal">7</b>/10</label>
+                  <input type="range" min="1" max="10" value="7" id="energyRange" oninput="saveDayMeta()" style="width:100%;margin:6px 0 10px;" />
+                  <input type="text" id="activityInput" placeholder="Σωματική δραστηριότητα (π.χ. Pilates, περπάτημα)" oninput="saveDayMeta()" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. JUST TELL ME -->
+          <section class="page-section" id="tab-tell">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Just Tell Me — Πες μου και θα το οργανώσω</div>
+                <div class="spread-sub">Μίλα φυσικά ή γράψε μια πρόταση και το Vyora θα ξεχωρίσει εργασίες & ημέρες</div>
+              </div>
+            </div>
+            <div class="card">
+              <textarea id="tellInput" rows="4" placeholder="π.χ. Την Παρασκευή πρέπει να πάω τράπεζα, να πάρω τηλέφωνο τον Γιώργο και να αγοράσω δώρο"></textarea>
+              <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                <button class="btn btn-peach" onclick="startVoiceIntoTell()">🎙️ Φωνητική Εντολή (Ελληνικά)</button>
+                <button class="btn" onclick="parseNaturalInput()">✨ Οργάνωσέ τα αυτόματα</button>
+              </div>
+              <div id="tellFeedback" style="margin-top:12px;font-size:13px;color:#3d6346;"></div>
+            </div>
+          </section>
+
+          <!-- 4. REMEMBER EVERYTHING -->
+          <section class="page-section" id="tab-memory">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Remember Everything — Η δεύτερη μνήμη σου</div>
+                <div class="spread-sub">Ιδέες, πράγματα που σου είπαν, αποφάσεις και αναζήτηση</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Ρώτησε τη μνήμη σου</h3>
+              <input type="text" id="memorySearch" placeholder="π.χ. Τι είχα πει ότι ήθελα να αγοράσω;" oninput="renderMemories()" />
+            </div>
+
+            <div class="card">
+              <h3>Αποθήκευση νέας μνήμης</h3>
+              <div class="grid-2" style="margin-bottom:8px;">
+                <select id="memCat">
+                  <option value="Ιδέα">💡 Ιδέα</option>
+                  <option value="Μου είπαν">💬 Πράγμα που μου είπαν</option>
+                  <option value="Απόφαση">🧭 Απόφαση</option>
+                  <option value="Ημερομηνία">📌 Σημαντική ημερομηνία</option>
+                </select>
+                <input type="text" id="memText" placeholder="Γράψε τι θέλεις να θυμάσαι..." />
+              </div>
+              <button class="btn" onclick="addMemory()">Αποθήκευση στη μνήμη</button>
+            </div>
+
+            <div id="memoryList"></div>
+          </section>
+
+          <!-- 5. LIFE BALANCE -->
+          <section class="page-section" id="tab-balance">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Life Balance — Πώς πηγαίνει η ζωή σου;</div>
+                <div class="spread-sub">Εβδομαδιαία εικόνα ισορροπίας στους 5 βασικούς τομείς</div>
+              </div>
+            </div>
+            <div class="card" id="balanceContainer"></div>
+          </section>
+
+          <!-- 6. DAILY REFLECTION -->
+          <section class="page-section" id="tab-reflect">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Daily Reflection — Πώς ήταν η ημέρα σου;</div>
+                <div class="spread-sub">Βραδινός αναστοχασμός & προσωπικό ιστορικό</div>
+              </div>
+            </div>
+            <div class="card">
+              <label style="font-size:13px;font-weight:600;">1. Τι πήγε καλά σήμερα;</label>
+              <textarea id="refGood" rows="2" style="margin:6px 0 12px;"></textarea>
+              <label style="font-size:13px;font-weight:600;">2. Τι σε δυσκόλεψε;</label>
+              <textarea id="refHard" rows="2" style="margin:6px 0 12px;"></textarea>
+              <label style="font-size:13px;font-weight:600;">3. Τι θέλεις να αλλάξεις αύριο;</label>
+              <textarea id="refTomorrow" rows="2" style="margin:6px 0 12px;"></textarea>
+              <button class="btn" onclick="saveReflection()">Αποθήκευση Ημέρας</button>
+            </div>
+            <div id="reflectionHistory"></div>
+          </section>
+
+          <!-- 7. SMART RESCHEDULER -->
+          <section class="page-section" id="tab-reschedule">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Smart Rescheduler — Ξαναφτιάχνει το πρόγραμμά σου</div>
+                <div class="spread-sub">Δεν πρόλαβες κάτι σήμερα; Μετάφερέ το έξυπνα με ένα κλικ</div>
+              </div>
+            </div>
+            <div class="card" id="rescheduleList"></div>
+          </section>
+
+          <!-- 8. NEVER FORGET -->
+          <section class="page-section" id="tab-never">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Never Forget — Δεν ξεχνάς τίποτα</div>
+                <div class="spread-sub">Γενέθλια, επέτειοι, συνδρομές, λογαριασμοί & προθεσμίες</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="grid-2" style="margin-bottom:8px;">
+                <input type="text" id="nfTitle" placeholder="π.χ. Γενέθλια Μαρίας, Λογαριασμός ρεύματος" />
+                <input type="date" id="nfDate" />
+              </div>
+              <div style="display:flex;gap:8px;">
+                <select id="nfType">
+                  <option>🎂 Γενέθλια / Επέτειος</option>
+                  <option>💳 Συνδρομή / Λογαριασμός</option>
+                  <option>⏰ Προθεσμία</option>
+                </select>
+                <button class="btn" onclick="addNeverForget()">Προσθήκη</button>
+              </div>
+            </div>
+            <div id="neverForgetList"></div>
+          </section>
+
+          <!-- 9. WEEKLY REPORT -->
+          <section class="page-section" id="tab-weekly">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Your Weekly Report — Η εβδομάδα σου σε μία εικόνα</div>
+                <div class="spread-sub">Κυριακάτικη ανασκόπηση προόδου & προτάσεις για την επόμενη εβδομάδα</div>
+              </div>
+            </div>
+            <div class="grid-2" id="weeklyReportContent"></div>
+          </section>
+
+          <!-- 10. VISION BOARD -->
+          <section class="page-section" id="tab-vision">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Vision Board — Dream it. Plan it. Live it.</div>
+                <div class="spread-sub">Τα όνειρα και οι στόχοι σου σε 4 εμπνευσμένες ενότητες</div>
+              </div>
+            </div>
+            <div class="grid-4" id="visionGrid"></div>
+          </section>
+        </main>
+
+        <!-- Right-side Vertical Index Tabs -->
+        <nav class="side-tabs">
+          <button class="side-tab active" onclick="switchTab('month', this)">ΜΗΝΑΣ</button>
+          <button class="side-tab" onclick="switchTab('day', this)">ΗΜΕΡΑ</button>
+          <button class="side-tab" onclick="switchTab('tell', this)">ΠΕΣ ΜΟΥ</button>
+          <button class="side-tab" onclick="switchTab('memory', this)">ΜΝΗΜΗ</button>
+          <button class="side-tab" onclick="switchTab('balance', this)">ΖΩΗ</button>
+          <button class="side-tab" onclick="switchTab('reflect', this)">ΒΡΑΔΥ</button>
+          <button class="side-tab" onclick="switchTab('reschedule', this)">ΜΕΤΑΦΟΡΑ</button>
+          <button class="side-tab" onclick="switchTab('never', this)">ΜΗΝ ΞΕΧΑΣΕΙΣ</button>
+          <button class="side-tab" onclick="switchTab('weekly', this)">ΕΒΔΟΜΑΔΑ</button>
+          <button class="side-tab" onclick="switchTab('vision', this)">ΟΝΕΙΡΑ</button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'vyora_planner_v1';
+    let currentTab = 'month';
+    let viewYear = new Date().getFullYear();
+    let viewMonth = new Date().getMonth();
+
+    const defaultData = {
+      calEvents: {
+        '2027-0-5': [{ text: 'Shopping day', color: 'peach' }],
+        '2027-0-14': [{ text: 'Ραντεβού 11:00', color: 'sage' }],
+        '2027-0-22': [{ text: 'Δείπνο με φίλους', color: 'rose' }]
+      },
+      monthRemembers: [
+        { id: 1, text: 'Κλείσε ραντεβού περιποίησης', done: false },
+        { id: 2, text: 'Αγορά δώρου γενεθλίων', done: false }
+      ],
+      monthNotes: '',
+      schedule: [
+        { id: 1, time: '09:00', text: 'Πρωινή ρουτίνα & καφές' },
+        { id: 2, time: '11:00', text: 'Ραντεβού' },
+        { id: 3, time: '17:30', text: 'Ελεύθερος χρόνος / Pilates' }
+      ],
+      tasks: [
+        { id: 1, text: 'Οργάνωση εβδομάδας στο Vyora', done: false, when: 'Σήμερα' },
+        { id: 2, text: 'Απάντηση σε σημαντικά emails', done: false, when: 'Σήμερα' }
+      ],
+      dayMeta: { gratitude: '', energy: 7, activity: '' },
+      memories: [
+        { id: 1, cat: 'Ιδέα', text: 'Να αγοράσω ένα όμορφο αρωματικό κερί για το γραφείο', date: 'Πρόσφατα' }
+      ],
+      balance: [
+        { name: 'Προσωπική ζωή', score: 75 },
+        { name: 'Εργασία', score: 70 },
+        { name: 'Οικονομικοί στόχοι', score: 60 },
+        { name: 'Υγεία & συνήθειες', score: 80 },
+        { name: 'Προσωπική ανάπτυξη', score: 85 }
+      ],
+      reflections: [],
+      neverForget: [
+        { id: 1, title: 'Ανανέωση συνδρομής', date: '2027-01-25', type: '💳 Συνδρομή / Λογαριασμός' }
+      ],
+      vision: [
+        {
+          id: 'travel',
+          title: 'Dreams & Travel',
+          sub: 'Τα ταξίδια που θέλω να κάνω',
+          img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+          goal: 'Καλοκαιρινό ταξίδι σε ελληνικό νησί'
+        },
+        {
+          id: 'home',
+          title: 'My Dream Home',
+          sub: 'Το σπίτι που ονειρεύομαι',
+          img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
+          goal: 'Φωτεινό σαλόνι με ζεστά γήινα χρώματα'
+        },
+        {
+          id: 'career',
+          title: 'Career & Business',
+          sub: 'Οι επαγγελματικές φιλοδοξίες μου',
+          img: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80',
+          goal: 'Δημιουργία του δικού μου project'
+        },
+        {
+          id: 'self',
+          title: 'My Best Self',
+          sub: 'Η καλύτερη εκδοχή του εαυτού μου',
+          img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+          goal: 'Ηρεμία, άσκηση και συνέπεια κάθε μέρα'
+        }
+      ],
+      drawings: {},
+      decors: {}
+    };
+
+    let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function celebrate(x = window.innerWidth / 2, y = window.innerHeight / 2) {
+      const icons = ['✨', '🌿', '🤍', '⭐'];
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.textContent = icons[i % icons.length];
+        el.style.left = (x + (Math.random() * 80 - 40)) + 'px';
+        el.style.top = (y + (Math.random() * 40 - 20)) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    /* Tab Switching */
+    function switchTab(tab, btn) {
+      saveCanvasForTab(currentTab);
+      currentTab = tab;
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelectorAll('.side-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAll();
+      setTimeout(() => {
+        resizeCanvas();
+        loadCanvasForTab(currentTab);
+        renderDecors();
+      }, 30);
+    }
+
+    /* 1. Monthly Calendar */
+    const monthNames = ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
+    const dayHeads = ['ΔΕΥ','ΤΡΙ','ΤΕΤ','ΠΕΜ','ΠΑΡ','ΣΑΒ','ΚΥΡ'];
+
+    function changeMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('monthTitle').textContent = `${viewYear} ${monthNames[viewMonth]}`;
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '<div></div>' + dayHeads.map(d => `<div class="cal-day-head">${d}</div>`).join('');
+
+      const firstDay = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      let dayCounter = 1;
+
+      for (let week = 1; week <= 5; week++) {
+        grid.innerHTML += `<div class="cal-week-label">WEEK ${week}</div>`;
+        for (let d = 0; d < 7; d++) {
+          const cellIndex = (week - 1) * 7 + d;
+          if (cellIndex < firstDay || dayCounter > daysInMonth) {
+            grid.innerHTML += `<div class="cal-cell" style="background:#f3efe7;cursor:default;"></div>`;
+          } else {
+            const key = `${viewYear}-${viewMonth}-${dayCounter}`;
+            const events = data.calEvents[key] || [];
+            const tagsHtml = events.map(ev => `<span class="cal-tag tag-${ev.color}">${ev.text}</span>`).join('');
+            grid.innerHTML += `<div class="cal-cell" onclick="addCalEvent('${key}', ${dayCounter})"><div class="cal-num">${dayCounter}</div>${tagsHtml}</div>`;
+            dayCounter++;
+          }
+        }
+      }
+
+      document.getElementById('monthNotes').value = data.monthNotes || '';
+      document.getElementById('monthRemList').innerHTML = data.monthRemembers.map(r => `
+        <div class="check-row ${r.done ? 'done' : ''}">
+          <input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleMonthRem(${r.id}, event)" />
+          <span class="hand" style="flex:1">${r.text}</span>
+          <button class="tool-btn" onclick="deleteMonthRem(${r.id})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addCalEvent(key, dayNum) {
+      const text = prompt(`Σημείωση για ${dayNum} ${monthNames[viewMonth]}:`);
+      if (!text) return;
+      const colors = ['peach', 'sage', 'rose', 'yellow'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      if (!data.calEvents[key]) data.calEvents[key] = [];
+      data.calEvents[key].push({ text, color });
+      saveData();
+      renderCalendar();
+    }
+
+    function addMonthRemember() {
+      const inp = document.getElementById('monthRemInput');
+      if (!inp.value.trim()) return;
+      data.monthRemembers.push({ id: Date.now(), text: inp.value.trim(), done: false });
+      inp.value = '';
+      saveData();
+      renderCalendar();
+    }
+    function toggleMonthRem(id, e) {
+      const item = data.monthRemembers.find(r => r.id === id);
+      if (item) {
+        item.done = !item.done;
+        if (item.done) celebrate(e.clientX, e.clientY);
+        saveData();
+        renderCalendar();
+      }
+    }
+    function deleteMonthRem(id) {
+      data.monthRemembers = data.monthRemembers.filter(r => r.id !== id);
+      saveData();
+      renderCalendar();
+    }
+    function saveMonthNotes() {
+      data.monthNotes = document.getElementById('monthNotes').value;
+      saveData();
+    }
+
+    /* 2. Your Day */
+    function renderDay() {
+      const pending = data.tasks.filter(t => !t.done).length;
+      const firstAppt = data.schedule[0] ? `${data.schedule[0].text} στις ${data.schedule[0].time}` : 'ελεύθερο πρωινό';
+      document.getElementById('morningGreeting').textContent =
+        `«Καλημέρα! Σήμερα έχεις ${firstAppt}, ${pending} εκκρεμότητες και λίγο ελεύθερο χρόνο το απόγευμα. Ας οργανώσουμε την ημέρα σου.»`;
+
+      document.getElementById('scheduleList').innerHTML = data.schedule
+        .sort((a,b) => a.time.localeCompare(b.time))
+        .map(s => `
+          <div class="check-row">
+            <span class="pill">${s.time}</span>
+            <span class="hand" style="flex:1">${s.text}</span>
+            <button class="tool-btn" onclick="deleteSchedule(${s.id})">✕</button>
+          </div>
+        `).join('');
+
+      document.getElementById('todayTasksList').innerHTML = data.tasks.map(t => `
+        <div class="check-row ${t.done ? 'done' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id}, event)" />
+          <span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when || 'Σήμερα'})</small></span>
+          <button class="tool-btn" onclick="deleteTask(${t.id})">✕</button>
+        </div>
+      `).join('');
+
+      document.getElementById('gratitudeInput').value = data.dayMeta.gratitude || '';
+      document.getElementById('energyRange').value = data.dayMeta.energy || 7;
+      document.getElementById('energyVal').textContent = data.dayMeta.energy || 7;
+      document.getElementById('activityInput').value = data.dayMeta.activity || '';
+    }
+
+    function autoPlanDay() {
+      data.schedule = [
+        { id: 1, time: '08:30', text: 'Πρωινή ρουτίνα, νερό & ήρεμο ξεκίνημα' },
+        { id: 2, time: '11:00', text: 'Βασικό ραντεβού / Deep Focus' },
+        { id: 3, time: '14:00', text: 'Μεσημεριανό & μικρό διάλειμμα' },
+        { id: 4, time: '17:30', text: 'Κίνηση / Pilates / Περπάτημα' },
+        { id: 5, time: '21:00', text: 'Βραδινό Daily Reflection & χαλάρωση' }
+      ];
+      saveData();
+      renderDay();
+      celebrate();
+    }
+
+    function addScheduleItem() {
+      const time = document.getElementById('schedTime').value;
+      const text = document.getElementById('schedText').value.trim();
+      if (!text) return;
+      data.schedule.push({ id: Date.now(), time, text });
+      document.getElementById('schedText').value = '';
+      saveData();
+      renderDay();
+    }
+    function deleteSchedule(id) {
+      data.schedule = data.schedule.filter(s => s.id !== id);
+      saveData();
+      renderDay();
+    }
+    function addTask() {
+      const inp = document.getElementById('taskInput');
+      if (!inp.value.trim()) return;
+      data.tasks.push({ id: Date.now(), text: inp.value.trim(), done: false, when: 'Σήμερα' });
+      inp.value = '';
+      saveData();
+      renderAll();
+    }
+    function toggleTask(id, e) {
+      const t = data.tasks.find(x => x.id === id);
+      if (t) {
+        t.done = !t.done;
+        if (t.done) celebrate(e.clientX, e.clientY);
+        saveData();
+        renderAll();
+      }
+    }
+    function deleteTask(id) {
+      data.tasks = data.tasks.filter(t => t.id !== id);
+      saveData();
+      renderAll();
+    }
+    function saveDayMeta() {
+      data.dayMeta.gratitude = document.getElementById('gratitudeInput').value;
+      data.dayMeta.energy = document.getElementById('energyRange').value;
+      document.getElementById('energyVal').textContent = data.dayMeta.energy;
+      data.dayMeta.activity = document.getElementById('activityInput').value;
+      saveData();
+    }
+
+    /* 3. Just Tell Me & Voice */
+    function parseNaturalInput() {
+      const raw = document.getElementById('tellInput').value.trim();
+      if (!raw) return;
+      const days = ['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή','αύριο','σήμερα'];
+      const foundDay = days.find(d => raw.toLowerCase().includes(d.toLowerCase())) || 'Σήμερα';
+      const parts = raw
+        .replace(/την |το |τον /gi, '')
+        .split(/,| και |\.|;/i)
+        .map(s => s.replace(/πρέπει να|να /gi, '').trim())
+        .filter(s => s.length > 2);
+
+      parts.forEach(p => {
+        data.tasks.push({ id: Date.now() + Math.random(), text: p, done: false, when: foundDay });
+      });
+      saveData();
+      renderAll();
+      document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
+      document.getElementById('tellInput').value = '';
+      celebrate();
+    }
+
+    function runVoice(callback) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('Ο browser σου δεν υποστηρίζει Web Speech API. Δοκίμασε Chrome/Edge ή γράψε το κείμενο.');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'el-GR';
+      rec.start();
+      rec.onresult = (e) => callback(e.results[0][0].transcript);
+    }
+    function startVoiceIntoTell() {
+      runVoice((text) => {
+        document.getElementById('tellInput').value = text;
+        parseNaturalInput();
+      });
+    }
+    function startVoiceQuick() {
+      switchTab('tell', document.querySelectorAll('.side-tab')[2]);
+      startVoiceIntoTell();
+    }
+
+    /* 4. Remember Everything */
+    function addMemory() {
+      const cat = document.getElementById('memCat').value;
+      const text = document.getElementById('memText').value.trim();
+      if (!text) return;
+      data.memories.unshift({ id: Date.now(), cat, text, date: new Date().toLocaleDateString('el-GR') });
+      document.getElementById('memText').value = '';
+      saveData();
+      renderMemories();
+    }
+    function renderMemories() {
+      const q = (document.getElementById('memorySearch')?.value || '').toLowerCase();
+      const filtered = data.memories.filter(m =>
+        !q || m.text.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q)
+      );
+      document.getElementById('memoryList').innerHTML = filtered.map(m => `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <span class="pill">${m.cat}</span>
+            <small style="color:var(--muted);margin-left:6px;">${m.date}</small>
+            <p style="margin-top:6px;">${m.text}</p>
+          </div>
+          <button class="tool-btn" onclick="deleteMemory(${m.id})">✕</button>
+        </div>
+      `).join('') || '<p style="color:var(--muted);font-size:13px;">Δεν βρέθηκαν σχετικές μνήμες.</p>';
+    }
+    function deleteMemory(id) {
+      data.memories = data.memories.filter(m => m.id !== id);
+      saveData();
+      renderMemories();
+    }
+
+    /* 5. Life Balance */
+    function renderBalance() {
+      document.getElementById('balanceContainer').innerHTML = data.balance.map((b, i) => `
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px;">
+            <span>${b.name}</span><span>${b.score}%</span>
+          </div>
+          <input type="range" min="0" max="100" value="${b.score}" oninput="updateBalance(${i}, this.value)" style="width:100%;" />
+          <div style="height:8px;background:#ece6da;border-radius:999px;overflow:hidden;margin-top:4px;">
+            <div style="width:${b.score}%;height:100%;background:var(--sage);"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function updateBalance(idx, val) {
+      data.balance[idx].score = Number(val);
+      saveData();
+      renderBalance();
+      renderWeekly();
+    }
+
+    /* 6. Daily Reflection */
+    function saveReflection() {
+      const good = document.getElementById('refGood').value.trim();
+      const hard = document.getElementById('refHard').value.trim();
+      const tom = document.getElementById('refTomorrow').value.trim();
+      if (!good && !hard && !tom) return;
+      data.reflections.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString('el-GR'),
+        good, hard, tom
+      });
+      document.getElementById('refGood').value = '';
+      document.getElementById('refHard').value = '';
+      document.getElementById('refTomorrow').value = '';
+      saveData();
+      renderReflections();
+      celebrate();
+    }
+    function renderReflections() {
+      document.getElementById('reflectionHistory').innerHTML = data.reflections.map(r => `
+        <div class="card">
+          <div class="pill" style="margin-bottom:8px;">${r.date}</div>
+          <p><b>Πήγε καλά:</b> ${r.good || '-'}</p>
+          <p><b>Με δυσκόλεψε:</b> ${r.hard || '-'}</p>
+          <p><b>Αλλαγή για αύριο:</b> ${r.tom || '-'}</p>
+        </div>
+      `).join('');
+    }
+
+    /* 7. Smart Rescheduler */
+    function renderReschedule() {
+      const pending = data.tasks.filter(t => !t.done);
+      document.getElementById('rescheduleList').innerHTML = pending.length ? pending.map(t => `
+        <div class="check-row" style="justify-content:space-between;flex-wrap:wrap;">
+          <span>${t.text} <small style="color:var(--muted)">(${t.when})</small></span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-soft" onclick="moveTask(${t.id}, 'Αύριο Πρωί')">Αύριο Πρωί</button>
+            <button class="btn btn-peach" onclick="moveTask(${t.id}, 'Αύριο Απόγευμα')">Αύριο Απόγευμα</button>
+            <button class="btn btn-soft" onclick="moveTask(${t.id}, 'Σαββατοκύριακο')">ΣΚ</button>
+          </div>
+        </div>
+      `).join('') : '<p style="color:var(--muted);">Όλες οι εργασίες σου είναι ολοκληρωμένες! ✨</p>';
+    }
+    function moveTask(id, slot) {
+      const t = data.tasks.find(x => x.id === id);
+      if (t) {
+        t.when = slot;
+        saveData();
+        renderAll();
+      }
+    }
+
+    /* 8. Never Forget */
+    function addNeverForget() {
+      const title = document.getElementById('nfTitle').value.trim();
+      const date = document.getElementById('nfDate').value;
+      const type = document.getElementById('nfType').value;
+      if (!title || !date) return;
+      data.neverForget.push({ id: Date.now(), title, date, type });
+      document.getElementById('nfTitle').value = '';
+      saveData();
+      renderNeverForget();
+    }
+    function renderNeverForget() {
+      document.getElementById('neverForgetList').innerHTML = data.neverForget.map(n => `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span class="pill">${n.type}</span>
+            <strong style="margin-left:8px;">${n.title}</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Ημερομηνία: ${n.date}</div>
+          </div>
+          <button class="tool-btn" onclick="deleteNF(${n.id})">✕</button>
+        </div>
+      `).join('');
+    }
+    function deleteNF(id) {
+      data.neverForget = data.neverForget.filter(n => n.id !== id);
+      saveData();
+      renderNeverForget();
+    }
+
+    /* 9. Weekly Report */
+    function renderWeekly() {
+      const done = data.tasks.filter(t => t.done).length;
+      const left = data.tasks.filter(t => !t.done).length;
+      const avgBal = Math.round(data.balance.reduce((s, b) => s + b.score, 0) / data.balance.length);
+      const lowest = [...data.balance].sort((a,b) => a.score - b.score)[0];
+
+      document.getElementById('weeklyReportContent').innerHTML = `
+        <div class="card">
+          <h3>Ολοκληρώθηκαν</h3>
+          <div class="spread-title">${done} εργασίες</div>
+          <p class="spread-sub">Έμειναν πίσω: ${left}</p>
+        </div>
+        <div class="card">
+          <h3>Μέσος όρος Life Balance</h3>
+          <div class="spread-title">${avgBal}%</div>
+          <p class="spread-sub">Πρόταση επόμενης εβδομάδας: Δώσε λίγη παραπάνω φροντίδα στον τομέα «${lowest.name}».</p>
+        </div>
+      `;
+    }
+
+    /* 10. Vision Board */
+    function renderVision() {
+      document.getElementById('visionGrid').innerHTML = data.vision.map((v, i) => `
+        <div class="vision-card">
+          <div class="vision-img" style="background-image:url('${v.img}')">
+            <span>${v.title}</span>
+          </div>
+          <div class="vision-body">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${v.sub}</div>
+            <input type="text" value="${v.goal}" oninput="updateVisionGoal(${i}, this.value)" />
+          </div>
+        </div>
+      `).join('');
+    }
+    function updateVisionGoal(idx, val) {
+      data.vision[idx].goal = val;
+      saveData();
+    }
+
+    /* Freehand Canvas Drawing Layer */
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    const viewport = document.getElementById('pageViewport');
+    let tool = 'select';
+    let strokeColor = '#2f2b26';
+    let isDrawing = false;
+
+    function resizeCanvas() {
+      canvas.width = viewport.scrollWidth;
+      canvas.height = Math.max(viewport.scrollHeight, viewport.clientHeight);
+    }
+
+    function setTool(t) {
+      tool = t;
+      document.querySelectorAll('#tool-select,#tool-pen,#tool-highlighter,#tool-eraser').forEach(b => b.classList.remove('active'));
+      document.getElementById('tool-' + t).classList.add('active');
+      canvas.classList.toggle('drawing-active', t !== 'select');
+    }
+
+    function setColor(c, btn) {
+      strokeColor = c;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      if (tool === 'select') return;
+      isDrawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = 22;
+      } else if (tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = strokeColor + '44';
+        ctx.lineWidth = 18;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 2.4;
+      }
+    }
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    function endDraw() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      saveCanvasForTab(currentTab);
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function saveCanvasForTab(tab) {
+      if (!canvas.width || !canvas.height) return;
+      data.drawings[tab] = canvas.toDataURL();
+      saveData();
+    }
+    function loadCanvasForTab(tab) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (data.drawings[tab]) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = data.drawings[tab];
+      }
+    }
+    function clearCurrentCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      delete data.drawings[currentTab];
+      saveData();
+    }
+
+    /* Draggable Stickies, Stickers & Polaroids */
+    function getTabDecors() {
+      if (!data.decors[currentTab]) data.decors[currentTab] = [];
+      return data.decors[currentTab];
+    }
+
+    function addStickyNote() {
+      getTabDecors().push({ id: Date.now(), type: 'sticky', x: 70, y: 90, text: 'Μικρή σημείωση...' });
+      saveData();
+      renderDecors();
+    }
+    function addSticker() {
+      const phrases = ['✨ You got this', '🌿 Slow & steady', '☀️ Good energy', '🤍 Self-care'];
+      const pick = phrases[Math.floor(Math.random() * phrases.length)];
+      getTabDecors().push({ id: Date.now(), type: 'sticker', x: 160, y: 120, text: pick });
+      saveData();
+      renderDecors();
+    }
+    function addPolaroid(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        getTabDecors().push({ id: Date.now(), type: 'polaroid', x: 120, y: 140, img: reader.result, caption: 'My moment' });
+        saveData();
+        renderDecors();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderDecors() {
+      const layer = document.getElementById('decorLayer');
+      layer.innerHTML = '';
+      getTabDecors().forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'decor-item';
+        el.style.left = item.x + 'px';
+        el.style.top = item.y + 'px';
+
+        if (item.type === 'sticky') {
+          el.classList.add('sticky-note');
+          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>
+            <textarea oninput="updateDecorText(${item.id}, this.value)">${item.text}</textarea>`;
+        } else if (item.type === 'sticker') {
+          el.classList.add('sticker-badge');
+          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>${item.text}`;
+        } else if (item.type === 'polaroid') {
+          el.classList.add('polaroid');
+          el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>
+            <img src="${item.img}" /><input value="${item.caption}" oninput="updateDecorCaption(${item.id}, this.value)" />`;
+        }
+
+        makeDraggable(el, item);
+        layer.appendChild(el);
+      });
+    }
+
+    function makeDraggable(el, item) {
+      let startX, startY, origX, origY;
+      el.addEventListener('mousedown', (e) => {
+        if (['TEXTAREA','INPUT','BUTTON'].includes(e.target.tagName)) return;
+        startX = e.clientX; startY = e.clientY;
+        origX = item.x; origY = item.y;
+        const onMove = (ev) => {
+          item.x = origX + (ev.clientX - startX);
+          item.y = origY + (ev.clientY - startY);
+          el.style.left = item.x + 'px';
+          el.style.top = item.y + 'px';
+        };
+        const onUp = () => {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          saveData();
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+    }
+    function updateDecorText(id, val) {
+      const it = getTabDecors().find(x => x.id === id);
+      if (it) { it.text = val; saveData(); }
+    }
+    function updateDecorCaption(id, val) {
+      const it = getTabDecors().find(x => x.id === id);
+      if (it) { it.caption = val; saveData(); }
+    }
+    function deleteDecor(id) {
+      data.decors[currentTab] = getTabDecors().filter(x => x.id !== id);
+      saveData();
+      renderDecors();
+    }
+
+    /* Export / Import Backup */
+    function exportData() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'vyora-backup.json';
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        data = JSON.parse(reader.result);
+        saveData();
+        renderAll();
+        loadCanvasForTab(currentTab);
+        renderDecors();
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderCalendar();
+      renderDay();
+      renderMemories();
+      renderBalance();
+      renderReflections();
+      renderReschedule();
+      renderNeverForget();
+      renderWeekly();
+      renderVision();
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      loadCanvasForTab(currentTab);
+    });
+
+    renderAll();
+    setTimeout(() => {
+      resizeCanvas();
+      loadCanvasForTab(currentTab);
+      renderDecors();
+    }, 60);
+  </script>
+</body>
+</html>
