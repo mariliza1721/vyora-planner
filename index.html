@@ -8,77 +8,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Default: Fresh Mint & Sage (Zero Pink!) */
+    /* Default: Earthy Linen + Balanced Soft Pastels (Restful & Grounded) */
     :root {
-      --bg: #f7fbf9;
+      --bg: #faf8f4;
       --paper: #ffffff;
-      --paper-soft: #f2f8f5;
-      --line: #dfece6;
-      --ink: #1f2e29;
-      --muted: #687d75;
-      --accent: #38a883;
-      --accent-soft: #dff5ec;
-      --accent-2: #38bdf8;
-      --accent-2-soft: #e0f4fe;
-      --accent-3: #f59e0b;
-      --accent-3-soft: #fef3c7;
-      --yellow-soft: #fef9c3;
-      --dot: #d6e8e0;
-      --grad: linear-gradient(135deg, #e6f7f0 0%, #e6f4fe 100%);
+      --paper-soft: #f5f2ec;
+      --line: #e9e3d9;
+      --ink: #342f2a;
+      --muted: #847b71;
+      --accent: #8b7765;        /* Earthy warm taupe */
+      --accent-soft: #f2ece4;
+      --p-sage: #e6efe8;        /* Soft sage */
+      --p-blush: #f7e8ea;       /* Soft dusty blush */
+      --p-peach: #faeae0;       /* Soft peach */
+      --p-sky: #e6eff5;         /* Soft sky */
+      --p-butter: #fbf3d5;      /* Soft butter yellow */
+      --dot: #e6dfd5;
+      --grad: linear-gradient(135deg, #f7f1e8 0%, #f4edea 50%, #edf3ee 100%);
     }
 
-    body.theme-coastal {
-      --bg: #f6fbff;
+    body.theme-sand {
+      --bg: #fbf8f3;
       --paper: #ffffff;
-      --paper-soft: #eff7fd;
-      --line: #dcebf7;
-      --ink: #1c2e3d;
-      --muted: #657f96;
-      --accent: #0ea5e9;
-      --accent-soft: #dff2fe;
-      --accent-2: #14b8a6;
-      --accent-2-soft: #ddf7f4;
-      --accent-3: #f59e0b;
-      --accent-3-soft: #fef3c7;
-      --yellow-soft: #fef9c3;
-      --dot: #d5e8f7;
-      --grad: linear-gradient(135deg, #e3f4ff 0%, #e2faf6 100%);
+      --paper-soft: #f7f1e8;
+      --line: #ece2d4;
+      --ink: #382f28;
+      --muted: #8c7e70;
+      --accent: #b58367;        /* Soft terracotta clay */
+      --accent-soft: #f6ebe3;
+      --dot: #e9ded0;
+      --grad: linear-gradient(135deg, #f9efe5 0%, #f6eceb 100%);
     }
 
-    body.theme-citrus {
-      --bg: #fffdf5;
+    body.theme-mist {
+      --bg: #f8f9f7;
       --paper: #ffffff;
-      --paper-soft: #fef9e7;
-      --line: #f3e7c4;
-      --ink: #2e291e;
-      --muted: #82765b;
-      --accent: #f59e0b;
-      --accent-soft: #fef0c7;
-      --accent-2: #22c55e;
-      --accent-2-soft: #e2f8e9;
-      --accent-3: #fb923c;
-      --accent-3-soft: #ffedd5;
-      --yellow-soft: #fef9c3;
-      --dot: #efe2bd;
-      --grad: linear-gradient(135deg, #fff5d6 0%, #e7f9ec 100%);
+      --paper-soft: #f1f3ef;
+      --line: #e2e6df;
+      --ink: #2d332e;
+      --muted: #788279;
+      --accent: #748a78;        /* Muted olive sage */
+      --accent-soft: #e9f0ea;
+      --dot: #dde3db;
+      --grad: linear-gradient(135deg, #eef3ee 0%, #f4f1ea 100%);
     }
 
-    body.theme-denim {
-      --bg: #f7f9fc;
+    body.theme-ivory {
+      --bg: #fcfbf9;
       --paper: #ffffff;
-      --paper-soft: #f0f4fa;
-      --line: #dde5f0;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --accent: #4f7cac;
-      --accent-soft: #e2edf8;
-      --accent-2: #65a30d;
-      --accent-2-soft: #ecf8dc;
-      --accent-3: #eab308;
-      --accent-3-soft: #fef6cc;
-      --yellow-soft: #fef9c3;
-      --dot: #d5e0ee;
-      --grad: linear-gradient(135deg, #e7f0fa 0%, #eef7e4 100%);
+      --paper-soft: #f5f4f0;
+      --line: #e7e5df;
+      --ink: #2f2e2c;
+      --muted: #7e7c77;
+      --accent: #7d8794;        /* Soft stone slate */
+      --accent-soft: #eceff2;
+      --dot: #e5e2dc;
+      --grad: linear-gradient(135deg, #f5f3ef 0%, #eef2f5 100%);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -105,7 +90,7 @@
     .top-bar {
       height: 52px;
       padding: 0 18px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
       display: flex;
@@ -157,10 +142,9 @@
       cursor: pointer;
       font-size: 15px;
       transition: 0.18s;
-      position: relative;
     }
     .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
-    .icon-btn.notif-on { background: var(--accent-soft); border-color: var(--accent); }
+    .icon-btn.notif-on { background: var(--p-sage); border-color: #9ab8a1; }
 
     /* In-App Notification Toast */
     .toast-stack {
@@ -181,7 +165,7 @@
       border-bottom: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+      box-shadow: 0 14px 34px rgba(52, 47, 42, 0.12);
       font-size: 13px;
       animation: slideIn 0.25s ease;
     }
@@ -190,7 +174,7 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* Floating Creative Dock (Hidden until tapped) */
+    /* Floating Creative Dock */
     .fab-wrap {
       position: fixed;
       bottom: 22px;
@@ -210,7 +194,7 @@
       color: #fff;
       font-size: 21px;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(31, 46, 41, 0.22);
+      box-shadow: 0 10px 26px rgba(52, 47, 42, 0.2);
       transition: transform 0.2s, background 0.2s;
     }
     .fab-main:hover { transform: scale(1.06); }
@@ -225,7 +209,7 @@
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 12px;
-      box-shadow: 0 16px 40px rgba(31, 46, 41, 0.15);
+      box-shadow: 0 16px 40px rgba(52, 47, 42, 0.14);
       min-width: 265px;
     }
     .creative-dock.open { display: flex; }
@@ -265,67 +249,33 @@
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 20px;
-      box-shadow: 0 18px 45px rgba(31, 46, 41, 0.18);
+      box-shadow: 0 18px 45px rgba(52, 47, 42, 0.16);
       padding: 12px;
       z-index: 95;
       display: none;
     }
     .sticker-drawer.open { display: block; }
     .sticker-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
-      flex-wrap: wrap;
+      display: flex; gap: 6px; margin-bottom: 10px;
+      border-bottom: 1px solid var(--line); padding-bottom: 8px; flex-wrap: wrap;
     }
     .sticker-tab-btn {
-      border: none;
-      background: var(--paper-soft);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: none; background: var(--paper-soft); color: var(--ink);
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
     }
     .sticker-tab-btn.active { background: var(--accent); color: #fff; }
-    .sticker-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      max-height: 230px;
-      overflow-y: auto;
-    }
+    .sticker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 230px; overflow-y: auto; }
     .sticker-grid.wide { grid-template-columns: repeat(2, 1fr); }
     .sticker-pick {
-      border: 1px solid transparent;
-      background: var(--paper-soft);
-      border-radius: 12px;
-      padding: 8px 6px;
-      cursor: pointer;
-      font-size: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.15s;
+      border: 1px solid transparent; background: var(--paper-soft); border-radius: 12px;
+      padding: 8px 6px; cursor: pointer; font-size: 22px;
+      display: flex; align-items: center; justify-content: center; transition: 0.15s;
     }
     .sticker-pick:hover { transform: scale(1.06); background: var(--accent-soft); }
-    .sticker-pick.quote-pick {
-      font-family: 'Caveat', cursive;
-      font-size: 17px;
-      padding: 7px 10px;
-      border-radius: 999px;
-    }
-    .sticker-pick.tape-pick {
-      height: 30px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(31, 46, 41, 0.8);
-    }
+    .sticker-pick.quote-pick { font-family: 'Caveat', cursive; font-size: 17px; padding: 7px 10px; border-radius: 999px; }
+    .sticker-pick.tape-pick { height: 30px; border-radius: 6px; font-size: 11px; font-weight: 600; color: rgba(52, 47, 42, 0.8); }
 
-    /* Main Workspace + Right Vertical Tabs */
+    /* Main Workspace + Soft Pastel Right Tabs */
     .workspace { flex: 1; display: flex; overflow: hidden; position: relative; }
     .page-viewport {
       flex: 1;
@@ -334,17 +284,13 @@
       overflow-x: hidden;
       padding: 22px 26px 90px;
       background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-image: radial-gradient(var(--dot) 1.15px, transparent 1.15px);
       background-size: 24px 24px;
     }
 
     #drawCanvas {
-      position: absolute;
-      top: 0; left: 0;
-      z-index: 15;
-      pointer-events: none;
-      touch-action: none;
-      mix-blend-mode: multiply;
+      position: absolute; top: 0; left: 0; z-index: 15;
+      pointer-events: none; touch-action: none; mix-blend-mode: multiply;
     }
     #drawCanvas.drawing-active { pointer-events: auto; cursor: crosshair; }
 
@@ -352,28 +298,25 @@
     .decor-item { position: absolute; pointer-events: auto; cursor: grab; user-select: none; touch-action: none; }
     .decor-item:active { cursor: grabbing; }
     .decor-delete {
-      position: absolute; top: -9px; right: -9px;
-      width: 22px; height: 22px; border-radius: 50%; border: none;
-      background: var(--ink); color: #fff; font-size: 11px;
-      cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 5;
+      position: absolute; top: -9px; right: -9px; width: 22px; height: 22px;
+      border-radius: 50%; border: none; background: var(--ink); color: #fff;
+      font-size: 11px; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 5;
     }
     .decor-item:hover .decor-delete, .decor-item:focus-within .decor-delete { display: flex; }
 
     .sticky-note {
-      width: 175px; min-height: 120px; background: #fef6c7;
+      width: 175px; min-height: 120px; background: var(--p-butter);
       padding: 12px; border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(31, 46, 41, 0.1);
-      transform: rotate(-1.5deg);
+      box-shadow: 0 8px 20px rgba(52, 47, 42, 0.1); transform: rotate(-1.5deg);
     }
     .sticky-note textarea {
       width: 100%; height: 95px; border: none; background: transparent; resize: none;
       font-family: 'Caveat', cursive; font-size: 19px; color: #3d3528; outline: none;
     }
     .sticker-badge {
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(31, 46, 41, 0.08);
+      padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(52, 47, 42, 0.08);
       font-family: 'Caveat', cursive; font-size: 21px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.06); white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05); white-space: nowrap;
     }
     .emoji-sticker { font-size: 38px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.08)); }
     .washi-tape {
@@ -390,7 +333,7 @@
       font-family: 'Caveat', cursive; font-size: 16px; outline: none;
     }
 
-    /* Fresh Pastel Vertical Index Tabs */
+    /* Balanced Pastel Right Index Tabs */
     .side-tabs {
       width: 44px;
       background: var(--paper-soft);
@@ -406,9 +349,8 @@
     .side-tab {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      background: var(--accent-soft);
       color: var(--ink);
-      border: 1px solid transparent;
+      border: 1px solid rgba(52, 47, 42, 0.05);
       border-radius: 0 10px 10px 0;
       padding: 9px 6px;
       font-size: 10.5px;
@@ -418,11 +360,14 @@
       transition: 0.2s;
       margin-right: 4px;
     }
-    .side-tab:nth-child(3n+2) { background: var(--accent-2-soft); }
-    .side-tab:nth-child(3n+3) { background: var(--accent-3-soft); }
-    .side-tab:hover { filter: brightness(0.96); }
+    .side-tab:nth-child(5n+1) { background: var(--p-peach); }
+    .side-tab:nth-child(5n+2) { background: var(--p-sage); }
+    .side-tab:nth-child(5n+3) { background: var(--p-blush); }
+    .side-tab:nth-child(5n+4) { background: var(--p-sky); }
+    .side-tab:nth-child(5n+5) { background: var(--p-butter); }
+    .side-tab:hover { filter: brightness(0.97); }
     .side-tab.active {
-      background: var(--paper);
+      background: var(--paper) !important;
       color: var(--ink);
       border-color: var(--accent);
       border-right: none;
@@ -461,7 +406,7 @@
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(31, 46, 41, 0.03);
+      box-shadow: 0 6px 20px rgba(52, 47, 42, 0.03);
     }
     .card h3 {
       font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
@@ -469,17 +414,17 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
     /* Calendar */
     .cal-wrapper {
       display: grid; grid-template-columns: 28px repeat(7, 1fr);
       border: 1px solid var(--line); background: var(--paper);
       border-radius: 16px; overflow: hidden;
-      box-shadow: 0 8px 24px rgba(31, 46, 41, 0.04);
+      box-shadow: 0 8px 24px rgba(52, 47, 42, 0.035);
     }
     .cal-day-head {
-      background: var(--accent-soft); color: var(--ink);
+      background: var(--paper-soft); color: var(--ink);
       font-size: 11px; font-weight: 700; text-align: center;
       padding: 9px 4px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line);
     }
@@ -500,70 +445,75 @@
       font-family: 'Caveat', cursive; font-size: 16px; line-height: 1.15;
       padding: 2px 6px; border-radius: 6px; margin-bottom: 3px; display: block;
     }
-    .tag-mint { background: var(--accent-soft); }
-    .tag-sky { background: var(--accent-2-soft); }
-    .tag-amber { background: var(--accent-3-soft); }
-    .tag-yellow { background: var(--yellow-soft); }
+    .tag-sage { background: var(--p-sage); }
+    .tag-blush { background: var(--p-blush); }
+    .tag-peach { background: var(--p-peach); }
+    .tag-sky { background: var(--p-sky); }
+    .tag-butter { background: var(--p-butter); }
 
     .cal-bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 14px; }
 
-    /* Wellness: Fasting & Water */
-    .fasting-clock {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--ink);
-      margin: 8px 0;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: var(--line);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.4s ease;
-    }
-    .water-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
+    /* Wellness */
+    .fasting-clock { font-size: 38px; font-weight: 700; letter-spacing: 1px; color: var(--ink); margin: 8px 0; }
+    .progress-bar { width: 100%; height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+    .water-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .water-cup {
-      width: 38px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1.5px solid var(--accent-2);
-      background: var(--paper-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      cursor: pointer;
-      transition: 0.18s;
-      opacity: 0.45;
+      width: 38px; height: 44px; border-radius: 10px;
+      border: 1.5px solid #9cbcd4; background: var(--paper-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer; transition: 0.18s; opacity: 0.45;
     }
-    .water-cup.filled {
-      background: var(--accent-2-soft);
-      opacity: 1;
-      transform: translateY(-2px);
+    .water-cup.filled { background: var(--p-sky); opacity: 1; transform: translateY(-2px); }
+
+    /* Vision Board Overview + Interactive Detail View */
+    .vision-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 6px 18px rgba(52, 47, 42, 0.04);
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .vision-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(52, 47, 42, 0.08); }
+    .vision-img {
+      height: 165px; background-size: cover; background-position: center;
+      display: flex; align-items: flex-end; justify-content: space-between; padding: 12px;
+    }
+    .vision-img span {
+      background: rgba(255, 255, 255, 0.92); padding: 4px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .vision-body { padding: 14px; }
+    .vision-stats { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .mood-photo {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(52, 47, 42, 0.05);
+    }
+    .mood-photo img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .mood-photo .cap {
+      padding: 8px 10px;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .mood-del {
+      position: absolute; top: 8px; right: 8px;
+      width: 24px; height: 24px; border-radius: 50%; border: none;
+      background: rgba(52, 47, 42, 0.78); color: #fff; font-size: 11px; cursor: pointer;
     }
 
     input[type="text"], input[type="date"], input[type="time"], input[type="number"], textarea, select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--paper-soft);
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--ink);
-      outline: none;
+      width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--paper-soft); font-family: inherit; font-size: 13px; color: var(--ink); outline: none;
     }
     input:focus, textarea:focus { border-color: var(--accent); background: #fff; }
 
@@ -574,7 +524,9 @@
     .btn:hover { opacity: 0.9; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-soft { background: var(--accent-soft); color: var(--ink); }
-    .btn-sky { background: var(--accent-2-soft); color: var(--ink); }
+    .btn-sage { background: var(--p-sage); color: var(--ink); }
+    .btn-blush { background: var(--p-blush); color: var(--ink); }
+    .btn-sky { background: var(--p-sky); color: var(--ink); }
 
     .check-row {
       display: flex; align-items: center; gap: 10px;
@@ -593,20 +545,6 @@
       display: inline-block; padding: 3px 10px; border-radius: 999px;
       font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--ink);
     }
-
-    .vision-card {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
-      overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.03);
-    }
-    .vision-img {
-      height: 155px; background-size: cover; background-position: center;
-      display: flex; align-items: flex-end; padding: 10px;
-    }
-    .vision-img span {
-      background: rgba(255, 255, 255, 0.92); padding: 4px 12px;
-      border-radius: 999px; font-size: 12px; font-weight: 700;
-    }
-    .vision-body { padding: 12px; }
 
     .sparkle {
       position: fixed; pointer-events: none; font-size: 20px; z-index: 999;
@@ -628,7 +566,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Toast Notification Stack -->
     <div class="toast-stack" id="toastStack"></div>
 
     <!-- Clean Minimal Header -->
@@ -639,11 +576,11 @@
       </div>
 
       <div class="top-actions">
-        <div class="theme-dots" title="Αλλαγή χρωμάτων">
-          <button class="theme-dot" style="background:#38a883" onclick="setTheme('')" title="Fresh Mint"></button>
-          <button class="theme-dot" style="background:#0ea5e9" onclick="setTheme('theme-coastal')" title="Coastal Sky"></button>
-          <button class="theme-dot" style="background:#f59e0b" onclick="setTheme('theme-citrus')" title="Sunny Citrus"></button>
-          <button class="theme-dot" style="background:#4f7cac" onclick="setTheme('theme-denim')" title="Clean Denim"></button>
+        <div class="theme-dots" title="Αλλαγή γήινης παλέτας">
+          <button class="theme-dot" style="background:#d8cbb8" onclick="setTheme('')" title="Warm Linen & Pastels"></button>
+          <button class="theme-dot" style="background:#d9b39c" onclick="setTheme('theme-sand')" title="Soft Sand & Clay"></button>
+          <button class="theme-dot" style="background:#b7c9ba" onclick="setTheme('theme-mist')" title="Morning Mist"></button>
+          <button class="theme-dot" style="background:#c9cfd6" onclick="setTheme('theme-ivory')" title="Pure Ivory & Stone"></button>
         </div>
         <button class="icon-btn" id="notifBtn" onclick="enableNotifications()" title="Ενεργοποίηση Ειδοποιήσεων">🔔</button>
         <button class="icon-btn" onclick="startVoiceQuick()" title="Φωνητική εντολή">🎙️</button>
@@ -651,6 +588,7 @@
         <button class="icon-btn" onclick="document.getElementById('importFile').click()" title="Εισαγωγή Backup">⬆️</button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
         <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="addPolaroid(event)" />
+        <input type="file" id="visionPhotoUpload" accept="image/*" style="display:none" onchange="handleVisionPhotoUpload(event)" />
       </div>
     </header>
 
@@ -736,7 +674,7 @@
               <div class="spread-title" style="font-size:26px;">Your Day — Η προσωπική σου ημέρα</div>
               <p id="morningGreeting" style="margin-top:4px;font-size:14px;"></p>
             </div>
-            <button class="btn btn-soft" onclick="autoPlanDay()">✨ Αυτόματο Ημερήσιο Πλάνο</button>
+            <button class="btn btn-sage" onclick="autoPlanDay()">✨ Αυτόματο Ημερήσιο Πλάνο</button>
           </div>
 
           <div class="grid-2">
@@ -786,7 +724,6 @@
           </div>
 
           <div class="grid-2">
-            <!-- Intermittent Fasting Tracker -->
             <div class="card">
               <h3>⏱️ Intermittent Fasting (Διαλειμματική Νηστεία)</h3>
               <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;">
@@ -797,22 +734,21 @@
                   <option value="20">20:4 (20 ώρες fasting)</option>
                 </select>
               </div>
-              <div id="fastStatusLabel" class="pill">Έτοιμο για έναρξη</div>
+              <div id="fastStatusLabel" class="pill" style="background:var(--p-sage)">Έτοιμο για έναρξη</div>
               <div class="fasting-clock" id="fastClock">00:00:00</div>
               <div id="fastEndInfo" style="font-size:13px;color:var(--muted);margin-bottom:8px;">
                 Πάτα «Έναρξη Fasting» όταν τελειώσεις το τελευταίο σου γεύμα.
               </div>
               <div class="progress-bar"><div class="progress-fill" id="fastProgress" style="width:0%"></div></div>
               <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-                <button class="btn btn-accent" id="fastStartBtn" onclick="startFasting()">▶ Έναρξη Fasting</button>
+                <button class="btn btn-accent" onclick="startFasting()">▶ Έναρξη Fasting</button>
                 <button class="btn btn-soft" onclick="stopFasting()">⏹ Λήξη</button>
               </div>
             </div>
 
-            <!-- Period / Cycle Tracker -->
             <div class="card">
-              <h3>🌿 Κύκλος (Πότε αδιαθέτησες)</h3>
-              <div id="cycleSummary" style="background:var(--paper-soft);padding:12px;border-radius:12px;margin-bottom:12px;font-size:13px;"></div>
+              <h3>🌸 Κύκλος (Πότε αδιαθέτησες)</h3>
+              <div id="cycleSummary" style="background:var(--p-blush);padding:12px;border-radius:12px;margin-bottom:12px;font-size:13px;"></div>
               <div class="grid-2" style="gap:8px;margin-bottom:10px;">
                 <div>
                   <label style="font-size:11px;color:var(--muted);">Ημερομηνία έναρξης</label>
@@ -824,7 +760,7 @@
                 </div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                <button class="btn btn-accent" onclick="logPeriodToday()">+ Αδιαθέτησα σήμερα</button>
+                <button class="btn btn-blush" onclick="logPeriodToday()">+ Αδιαθέτησα σήμερα</button>
                 <button class="btn btn-soft" onclick="logPeriodDate()">Αποθήκευση ημερομηνίας</button>
               </div>
               <div id="periodHistory"></div>
@@ -832,7 +768,6 @@
           </div>
 
           <div class="grid-2">
-            <!-- Nutrition Goals -->
             <div class="card">
               <h3>🥗 Goals Διατροφής</h3>
               <div style="display:flex;gap:6px;margin-bottom:10px;">
@@ -842,7 +777,6 @@
               <div id="nutritionGoalsList"></div>
             </div>
 
-            <!-- Hydration Tracker -->
             <div class="card">
               <h3>💧 Στόχος Νερού (<span id="waterCount">0</span>/8 ποτήρια)</h3>
               <p style="font-size:12px;color:var(--muted);">Πάτα πάνω στα ποτήρια καθώς πίνεις νερό μέσα στη μέρα</p>
@@ -976,19 +910,26 @@
           <div class="grid-2" id="weeklyReportContent"></div>
         </section>
 
-        <!-- 11. VISION BOARD -->
+        <!-- 11. VISION BOARD (Interactive Sections!) -->
         <section class="page-section" id="tab-vision">
-          <div class="spread-header">
-            <div>
-              <div class="spread-title">Vision Board — Dream it. Plan it. Live it.</div>
-              <div class="spread-sub">Τα όνειρα και οι στόχοι σου σε 4 εμπνευσμένες ενότητες</div>
+          <!-- Overview Grid -->
+          <div id="visionOverview">
+            <div class="spread-header">
+              <div>
+                <div class="spread-title">Vision Board — Dream it. Plan it. Live it.</div>
+                <div class="spread-sub">Πάτα πάνω σε κάθε ενότητα για να μπεις μέσα και να προσθέσεις φωτογραφίες, όνειρα & βήματα</div>
+              </div>
+              <button class="btn btn-soft" onclick="addCustomVisionCategory()">+ Νέα Ενότητα</button>
             </div>
+            <div class="grid-4" id="visionGrid"></div>
           </div>
-          <div class="grid-4" id="visionGrid"></div>
+
+          <!-- Inside a Single Vision Category -->
+          <div id="visionDetail" style="display:none;"></div>
         </section>
       </main>
 
-      <!-- Right-side Fresh Vertical Index Tabs -->
+      <!-- Right-side Soft Pastel Index Tabs -->
       <nav class="side-tabs">
         <button class="side-tab active" onclick="switchTab('month', this)">ΜΗΝΑΣ</button>
         <button class="side-tab" onclick="switchTab('day', this)">ΗΜΕΡΑ</button>
@@ -1006,17 +947,18 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vyora_planner_v2';
+    const STORAGE_KEY = 'vyora_planner_v3';
     let currentTab = 'month';
+    let activeVisionId = null;
     let viewYear = new Date().getFullYear();
     let viewMonth = new Date().getMonth();
 
     const defaultData = {
       theme: '',
       calEvents: {
-        '2027-0-5': [{ text: 'Shopping day', color: 'amber' }],
-        '2027-0-14': [{ text: 'Ραντεβού 11:00', color: 'mint' }],
-        '2027-0-22': [{ text: 'Δείπνο με φίλους', color: 'sky' }]
+        '2027-0-5': [{ text: 'Shopping day', color: 'peach' }],
+        '2027-0-14': [{ text: 'Ραντεβού 11:00', color: 'sage' }],
+        '2027-0-22': [{ text: 'Δείπνο με φίλους', color: 'blush' }]
       },
       monthRemembers: [
         { id: 1, text: 'Κλείσε ραντεβού περιποίησης', done: false },
@@ -1062,22 +1004,32 @@
         {
           id: 'travel', title: 'Dreams & Travel', sub: 'Τα ταξίδια που θέλω να κάνω',
           img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-          goal: 'Καλοκαιρινό ταξίδι σε ελληνικό νησί'
+          photos: [
+            { id: 1, img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80', caption: 'Ελληνικά νησιά 🌊' }
+          ],
+          notes: [{ id: 1, text: 'Φθινοπωρινό ταξίδι στην Ιταλία ή σε ένα ήσυχο νησί' }],
+          steps: [{ id: 1, text: 'Αποταμίευση για αεροπορικά εισιτήρια', done: false }]
         },
         {
           id: 'home', title: 'My Dream Home', sub: 'Το σπίτι που ονειρεύομαι',
           img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
-          goal: 'Φωτεινό σαλόνι με ζεστά χρώματα'
+          photos: [],
+          notes: [{ id: 1, text: 'Φωτεινό σαλόνι με λινές κουρτίνες, ξύλο και φυτά εσωτερικού χώρου' }],
+          steps: [{ id: 1, text: 'Δημιουργία φακέλου με ιδέες διακόσμησης', done: false }]
         },
         {
           id: 'career', title: 'Career & Business', sub: 'Οι επαγγελματικές φιλοδοξίες μου',
           img: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80',
-          goal: 'Δημιουργία του δικού μου project'
+          photos: [],
+          notes: [{ id: 1, text: 'Ανάπτυξη του δικού μου δημιουργικού project με ελευθερία χρόνου' }],
+          steps: [{ id: 1, text: 'Σχεδιασμός πρώτου πλάνου δράσης', done: false }]
         },
         {
           id: 'self', title: 'My Best Self', sub: 'Η καλύτερη εκδοχή του εαυτού μου',
           img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
-          goal: 'Ηρεμία, άσκηση και συνέπεια κάθε μέρα'
+          photos: [],
+          notes: [{ id: 1, text: 'Ηρεμία, συνέπεια στη διατροφή, κίνηση και περισσότερος ποιοτικός ύπνος' }],
+          steps: [{ id: 1, text: '3 φορές την εβδομάδα Pilates / περπάτημα', done: false }]
         }
       ],
       drawings: {},
@@ -1086,6 +1038,11 @@
 
     let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
     if (!data.wellness) data.wellness = structuredClone(defaultData.wellness);
+    data.vision.forEach(v => {
+      if (!v.photos) v.photos = [];
+      if (!v.notes) v.notes = [];
+      if (!v.steps) v.steps = [];
+    });
 
     function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 
@@ -1096,7 +1053,7 @@
     }
     if (data.theme) document.body.className = data.theme;
 
-    /* Notifications System */
+    /* Notifications */
     function showToast(title, body) {
       const stack = document.getElementById('toastStack');
       const el = document.createElement('div');
@@ -1105,14 +1062,10 @@
       stack.appendChild(el);
       setTimeout(() => el.remove(), 6000);
     }
-
     function sendNotification(title, body) {
       showToast(title, body);
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(title, { body });
-      }
+      if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body });
     }
-
     function enableNotifications() {
       if (!('Notification' in window)) {
         showToast('Ειδοποιήσεις', 'Θα βλέπεις τις ειδοποιήσεις μέσα στην εφαρμογή Vyora.');
@@ -1127,10 +1080,7 @@
         }
       });
     }
-
-    function testNotification() {
-      sendNotification('✨ Vyora Υπενθύμιση', 'Οι ειδοποιήσεις σου λειτουργούν κανονικά!');
-    }
+    function testNotification() { sendNotification('✨ Vyora Υπενθύμιση', 'Οι ειδοποιήσεις σου λειτουργούν κανονικά!'); }
 
     function toggleCreativeDock() {
       const dock = document.getElementById('creativeDock');
@@ -1145,7 +1095,7 @@
     }
 
     function celebrate(x = window.innerWidth / 2, y = window.innerHeight / 2) {
-      const icons = ['✨', '🌿', '⭐', '💧'];
+      const icons = ['✨', '🌿', '🤍', '⭐'];
       for (let i = 0; i < 6; i++) {
         const el = document.createElement('div');
         el.className = 'sparkle';
@@ -1213,9 +1163,7 @@
       if (tool !== 'select') return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
-        changeMonth(dx < 0 ? 1 : -1);
-      }
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) changeMonth(dx < 0 ? 1 : -1);
     }, { passive: true });
 
     function renderCalendar() {
@@ -1257,23 +1205,20 @@
         </div>
       `).join('');
     }
-
     function addCalEvent(key, dayNum) {
       const text = prompt(`Σημείωση για ${dayNum} ${monthNames[viewMonth]}:`);
       if (!text) return;
-      const colors = ['mint', 'sky', 'amber', 'yellow'];
+      const colors = ['sage', 'blush', 'peach', 'sky', 'butter'];
       const color = colors[Math.floor(Math.random() * colors.length)];
       if (!data.calEvents[key]) data.calEvents[key] = [];
       data.calEvents[key].push({ text, color });
-      saveData();
-      renderCalendar();
+      saveData(); renderCalendar();
     }
     function addMonthRemember() {
       const inp = document.getElementById('monthRemInput');
       if (!inp.value.trim()) return;
       data.monthRemembers.push({ id: Date.now(), text: inp.value.trim(), done: false });
-      inp.value = '';
-      saveData(); renderCalendar();
+      inp.value = ''; saveData(); renderCalendar();
     }
     function toggleMonthRem(id, e) {
       const item = data.monthRemembers.find(r => r.id === id);
@@ -1293,7 +1238,7 @@
         .sort((a,b) => a.time.localeCompare(b.time))
         .map(s => `
           <div class="check-row">
-            <span class="pill">${s.time}</span>
+            <span class="pill" style="background:var(--p-peach)">${s.time}</span>
             <span class="hand" style="flex:1">${s.text}</span>
             <button class="dock-btn" onclick="deleteSchedule(${s.id})">✕</button>
           </div>
@@ -1350,29 +1295,14 @@
       saveData();
     }
 
-    /* 3. WELLNESS: FASTING, CYCLE, NUTRITION & WATER */
-    function updateFastPlan() {
-      data.wellness.fasting.hours = Number(document.getElementById('fastPlan').value);
-      saveData();
-      updateFastingUI();
-    }
+    /* 3. Wellness */
+    function updateFastPlan() { data.wellness.fasting.hours = Number(document.getElementById('fastPlan').value); saveData(); updateFastingUI(); }
     function startFasting() {
-      data.wellness.fasting = {
-        active: true,
-        startTime: Date.now(),
-        hours: Number(document.getElementById('fastPlan').value),
-        notified: false
-      };
-      saveData();
-      updateFastingUI();
+      data.wellness.fasting = { active: true, startTime: Date.now(), hours: Number(document.getElementById('fastPlan').value), notified: false };
+      saveData(); updateFastingUI();
       showToast('⏱️ Fasting ξεκίνησε!', `Θα σε ειδοποιήσω μόλις ολοκληρωθούν οι ${data.wellness.fasting.hours} ώρες.`);
     }
-    function stopFasting() {
-      data.wellness.fasting.active = false;
-      data.wellness.fasting.startTime = null;
-      saveData();
-      updateFastingUI();
-    }
+    function stopFasting() { data.wellness.fasting.active = false; data.wellness.fasting.startTime = null; saveData(); updateFastingUI(); }
     function updateFastingUI() {
       const f = data.wellness.fasting;
       document.getElementById('fastPlan').value = f.hours || 16;
@@ -1388,13 +1318,10 @@
         bar.style.width = '0%';
         return;
       }
-
       const totalMs = f.hours * 3600 * 1000;
       const endMs = f.startTime + totalMs;
       const remaining = Math.max(0, endMs - Date.now());
-      const pct = Math.min(100, ((Date.now() - f.startTime) / totalMs) * 100);
-      bar.style.width = pct.toFixed(1) + '%';
-
+      bar.style.width = Math.min(100, ((Date.now() - f.startTime) / totalMs) * 100).toFixed(1) + '%';
       const endDate = new Date(endMs);
       const endStr = endDate.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' });
 
@@ -1403,8 +1330,7 @@
         clock.textContent = '00:00:00';
         endInfo.textContent = `Το fasting σου ολοκληρώθηκε στις ${endStr}!`;
         if (!f.notified) {
-          f.notified = true;
-          saveData();
+          f.notified = true; saveData();
           sendNotification('✅ Τέλος Fasting!', `Μπράβο! Ολοκλήρωσες ${f.hours} ώρες fasting.`);
           celebrate();
         }
@@ -1418,67 +1344,34 @@
       }
     }
 
-    function saveCycleLen() {
-      data.wellness.cycleLength = Number(document.getElementById('cycleLenInput').value) || 28;
-      saveData();
-      renderWellness();
-    }
+    function saveCycleLen() { data.wellness.cycleLength = Number(document.getElementById('cycleLenInput').value) || 28; saveData(); renderWellness(); }
     function logPeriodToday() {
       const today = new Date().toISOString().split('T')[0];
-      if (!data.wellness.periods.includes(today)) {
-        data.wellness.periods.unshift(today);
-        data.wellness.periods.sort().reverse();
-      }
-      saveData();
-      renderWellness();
-      showToast('🌿 Κύκλος', 'Καταχωρήθηκε η σημερινή ημερομηνία.');
+      if (!data.wellness.periods.includes(today)) { data.wellness.periods.unshift(today); data.wellness.periods.sort().reverse(); }
+      saveData(); renderWellness(); showToast('🌸 Κύκλος', 'Καταχωρήθηκε η σημερινή ημερομηνία.');
     }
     function logPeriodDate() {
-      const d = document.getElementById('periodDateInput').value;
-      if (!d) return;
-      if (!data.wellness.periods.includes(d)) {
-        data.wellness.periods.unshift(d);
-        data.wellness.periods.sort().reverse();
-      }
-      saveData();
-      renderWellness();
+      const d = document.getElementById('periodDateInput').value; if (!d) return;
+      if (!data.wellness.periods.includes(d)) { data.wellness.periods.unshift(d); data.wellness.periods.sort().reverse(); }
+      saveData(); renderWellness();
     }
-    function deletePeriod(d) {
-      data.wellness.periods = data.wellness.periods.filter(x => x !== d);
-      saveData();
-      renderWellness();
-    }
-
+    function deletePeriod(d) { data.wellness.periods = data.wellness.periods.filter(x => x !== d); saveData(); renderWellness(); }
     function addNutritionGoal() {
-      const inp = document.getElementById('nutGoalInput');
-      if (!inp.value.trim()) return;
+      const inp = document.getElementById('nutGoalInput'); if (!inp.value.trim()) return;
       data.wellness.nutritionGoals.push({ id: Date.now(), text: inp.value.trim(), done: false });
-      inp.value = '';
-      saveData();
-      renderWellness();
+      inp.value = ''; saveData(); renderWellness();
     }
     function toggleNutGoal(id, e) {
       const g = data.wellness.nutritionGoals.find(x => x.id === id);
       if (g) { g.done = !g.done; if (g.done) celebrate(e.clientX, e.clientY); saveData(); renderWellness(); }
     }
-    function deleteNutGoal(id) {
-      data.wellness.nutritionGoals = data.wellness.nutritionGoals.filter(x => x.id !== id);
-      saveData();
-      renderWellness();
-    }
-
-    function setWater(count) {
-      data.wellness.water = count;
-      saveData();
-      renderWellness();
-      if (count === 8) celebrate();
-    }
+    function deleteNutGoal(id) { data.wellness.nutritionGoals = data.wellness.nutritionGoals.filter(x => x.id !== id); saveData(); renderWellness(); }
+    function setWater(count) { data.wellness.water = count; saveData(); renderWellness(); if (count === 8) celebrate(); }
     function resetWater() { data.wellness.water = 0; saveData(); renderWellness(); }
 
     function renderWellness() {
       updateFastingUI();
       document.getElementById('cycleLenInput').value = data.wellness.cycleLength || 28;
-
       const summary = document.getElementById('cycleSummary');
       if (data.wellness.periods.length === 0) {
         summary.innerHTML = 'Καταχώρησε την τελευταία ημερομηνία που αδιαθέτησες για να υπολογίσει το Vyora τον κύκλο σου.';
@@ -1491,17 +1384,14 @@
         summary.innerHTML = `
           <div><b>Ημέρα κύκλου:</b> ${dayOfCycle > 0 ? dayOfCycle + 'η μέρα' : 'Προγραμματισμένη'}</div>
           <div style="margin-top:4px;"><b>Επόμενη αναμενόμενη:</b> ${nextDate.toLocaleDateString('el-GR')}
-          (${daysLeft > 0 ? `σε ${daysLeft} μέρες` : daysLeft === 0 ? 'Σήμερα' : `πριν ${Math.abs(daysLeft)} μέρες`})</div>
-        `;
+          (${daysLeft > 0 ? `σε ${daysLeft} μέρες` : daysLeft === 0 ? 'Σήμερα' : `πριν ${Math.abs(daysLeft)} μέρες`})</div>`;
       }
-
       document.getElementById('periodHistory').innerHTML = data.wellness.periods.slice(0, 5).map(d => `
         <div class="check-row" style="justify-content:space-between;">
           <span>📅 ${new Date(d + 'T00:00:00').toLocaleDateString('el-GR')}</span>
           <button class="dock-btn" onclick="deletePeriod('${d}')">✕</button>
         </div>
       `).join('');
-
       document.getElementById('nutritionGoalsList').innerHTML = data.wellness.nutritionGoals.map(g => `
         <div class="check-row ${g.done ? 'done' : ''}">
           <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleNutGoal(${g.id}, event)" />
@@ -1509,67 +1399,48 @@
           <button class="dock-btn" onclick="deleteNutGoal(${g.id})">✕</button>
         </div>
       `).join('');
-
       const w = data.wellness.water || 0;
       document.getElementById('waterCount').textContent = w;
       let cups = '';
-      for (let i = 1; i <= 8; i++) {
-        cups += `<button class="water-cup ${i <= w ? 'filled' : ''}" onclick="setWater(${i})">💧</button>`;
-      }
+      for (let i = 1; i <= 8; i++) cups += `<button class="water-cup ${i <= w ? 'filled' : ''}" onclick="setWater(${i})">💧</button>`;
       document.getElementById('waterRow').innerHTML = cups;
     }
 
-    // Background ticker for Fasting & Schedule Notifications
     setInterval(() => {
       updateFastingUI();
       const now = new Date();
       const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
       if (now.getSeconds() === 0) {
-        data.schedule.forEach(s => {
-          if (s.time === hhmm) sendNotification('⏰ Ώρα για το πρόγραμμά σου', s.text);
-        });
+        data.schedule.forEach(s => { if (s.time === hhmm) sendNotification('⏰ Ώρα για το πρόγραμμά σου', s.text); });
       }
     }, 1000);
 
-    /* 4. Just Tell Me & Voice */
+    /* 4. Just Tell Me */
     function parseNaturalInput() {
-      const raw = document.getElementById('tellInput').value.trim();
-      if (!raw) return;
+      const raw = document.getElementById('tellInput').value.trim(); if (!raw) return;
       const days = ['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή','αύριο','σήμερα'];
       const foundDay = days.find(d => raw.toLowerCase().includes(d.toLowerCase())) || 'Σήμερα';
-      const parts = raw
-        .replace(/την |το |τον /gi, '')
-        .split(/,| και |\.|;/i)
-        .map(s => s.replace(/πρέπει να|να /gi, '').trim())
-        .filter(s => s.length > 2);
-
-      parts.forEach(p => {
-        data.tasks.push({ id: Date.now() + Math.random(), text: p, done: false, when: foundDay });
-      });
+      const parts = raw.replace(/την |το |τον /gi, '').split(/,| και |\.|;/i).map(s => s.replace(/πρέπει να|να /gi, '').trim()).filter(s => s.length > 2);
+      parts.forEach(p => data.tasks.push({ id: Date.now() + Math.random(), text: p, done: false, when: foundDay }));
       saveData(); renderAll();
       document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
-      document.getElementById('tellInput').value = '';
-      celebrate();
+      document.getElementById('tellInput').value = ''; celebrate();
     }
     function runVoice(callback) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { alert('Ο browser σου δεν υποστηρίζει Web Speech API. Δοκίμασε Chrome/Edge ή γράψε το κείμενο.'); return; }
-      const rec = new SR();
-      rec.lang = 'el-GR';
-      rec.start();
+      const rec = new SR(); rec.lang = 'el-GR'; rec.start();
       rec.onresult = (e) => callback(e.results[0][0].transcript);
     }
     function startVoiceIntoTell() { runVoice((text) => { document.getElementById('tellInput').value = text; parseNaturalInput(); }); }
     function startVoiceQuick() { switchTab('tell', document.querySelectorAll('.side-tab')[3]); startVoiceIntoTell(); }
 
-    /* 5. Remember Everything */
+    /* 5. Memories */
     function addMemory() {
       const cat = document.getElementById('memCat').value;
-      const text = document.getElementById('memText').value.trim();
-      if (!text) return;
+      const text = document.getElementById('memText').value.trim(); if (!text) return;
       data.memories.unshift({ id: Date.now(), cat, text, date: new Date().toLocaleDateString('el-GR') });
-      document.getElementById('memText').value = '';
-      saveData(); renderMemories();
+      document.getElementById('memText').value = ''; saveData(); renderMemories();
     }
     function renderMemories() {
       const q = (document.getElementById('memorySearch')?.value || '').toLowerCase();
@@ -1577,7 +1448,7 @@
       document.getElementById('memoryList').innerHTML = filtered.map(m => `
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
           <div>
-            <span class="pill">${m.cat}</span>
+            <span class="pill" style="background:var(--p-butter)">${m.cat}</span>
             <small style="color:var(--muted);margin-left:6px;">${m.date}</small>
             <p style="margin-top:6px;">${m.text}</p>
           </div>
@@ -1589,6 +1460,7 @@
 
     /* 6. Life Balance */
     function renderBalance() {
+      const fills = ['#b6cdb9', '#e5b8bf', '#e6bfa8', '#b2cde0', '#e8d89e'];
       document.getElementById('balanceContainer').innerHTML = data.balance.map((b, i) => `
         <div style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px;">
@@ -1596,7 +1468,7 @@
           </div>
           <input type="range" min="0" max="100" value="${b.score}" oninput="updateBalance(${i}, this.value)" style="width:100%;" />
           <div style="height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:4px;">
-            <div style="width:${b.score}%;height:100%;background:var(--accent);"></div>
+            <div style="width:${b.score}%;height:100%;background:${fills[i % fills.length]};"></div>
           </div>
         </div>
       `).join('');
@@ -1610,15 +1482,13 @@
       const tom = document.getElementById('refTomorrow').value.trim();
       if (!good && !hard && !tom) return;
       data.reflections.unshift({ id: Date.now(), date: new Date().toLocaleDateString('el-GR'), good, hard, tom });
-      document.getElementById('refGood').value = '';
-      document.getElementById('refHard').value = '';
-      document.getElementById('refTomorrow').value = '';
+      document.getElementById('refGood').value = ''; document.getElementById('refHard').value = ''; document.getElementById('refTomorrow').value = '';
       saveData(); renderReflections(); celebrate();
     }
     function renderReflections() {
       document.getElementById('reflectionHistory').innerHTML = data.reflections.map(r => `
         <div class="card">
-          <div class="pill" style="margin-bottom:8px;">${r.date}</div>
+          <div class="pill" style="margin-bottom:8px;background:var(--p-blush)">${r.date}</div>
           <p><b>Πήγε καλά:</b> ${r.good || '-'}</p>
           <p><b>Με δυσκόλεψε:</b> ${r.hard || '-'}</p>
           <p><b>Αλλαγή για αύριο:</b> ${r.tom || '-'}</p>
@@ -1633,9 +1503,9 @@
         <div class="check-row" style="justify-content:space-between;flex-wrap:wrap;">
           <span>${t.text} <small style="color:var(--muted)">(${t.when})</small></span>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-soft" onclick="moveTask(${t.id}, 'Αύριο Πρωί')">Αύριο Πρωί</button>
-            <button class="btn btn-sky" onclick="moveTask(${t.id}, 'Αύριο Απόγευμα')">Αύριο Απόγευμα</button>
-            <button class="btn btn-soft" onclick="moveTask(${t.id}, 'Σαββατοκύριακο')">ΣΚ</button>
+            <button class="btn btn-sage" onclick="moveTask(${t.id}, 'Αύριο Πρωί')">Αύριο Πρωί</button>
+            <button class="btn btn-blush" onclick="moveTask(${t.id}, 'Αύριο Απόγευμα')">Αύριο Απόγευμα</button>
+            <button class="btn btn-sky" onclick="moveTask(${t.id}, 'Σαββατοκύριακο')">ΣΚ</button>
           </div>
         </div>
       `).join('') : '<p style="color:var(--muted);">Όλες οι εργασίες σου είναι ολοκληρωμένες! ✨</p>';
@@ -1649,14 +1519,13 @@
       const type = document.getElementById('nfType').value;
       if (!title || !date) return;
       data.neverForget.push({ id: Date.now(), title, date, type });
-      document.getElementById('nfTitle').value = '';
-      saveData(); renderNeverForget();
+      document.getElementById('nfTitle').value = ''; saveData(); renderNeverForget();
     }
     function renderNeverForget() {
       document.getElementById('neverForgetList').innerHTML = data.neverForget.map(n => `
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <span class="pill">${n.type}</span>
+            <span class="pill" style="background:var(--p-peach)">${n.type}</span>
             <strong style="margin-left:8px;">${n.title}</strong>
             <div style="font-size:12px;color:var(--muted);margin-top:4px;">Ημερομηνία: ${n.date}</div>
           </div>
@@ -1687,33 +1556,166 @@
       `;
     }
 
-    /* 11. Vision Board */
+    /* 11. Interactive Vision Board (Enter any section & add photos, notes, steps!) */
     function renderVision() {
-      document.getElementById('visionGrid').innerHTML = data.vision.map((v, i) => `
-        <div class="vision-card">
-          <div class="vision-img" style="background-image:url('${v.img}')"><span>${v.title}</span></div>
-          <div class="vision-body">
-            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${v.sub}</div>
-            <input type="text" value="${v.goal}" oninput="updateVisionGoal(${i}, this.value)" />
-          </div>
-        </div>
-      `).join('');
-    }
-    function updateVisionGoal(idx, val) { data.vision[idx].goal = val; saveData(); }
+      const overview = document.getElementById('visionOverview');
+      const detail = document.getElementById('visionDetail');
 
-    /* Drawing Canvas (Non-pink Light Pastel Markers) */
+      if (!activeVisionId) {
+        overview.style.display = 'block';
+        detail.style.display = 'none';
+        document.getElementById('visionGrid').innerHTML = data.vision.map(v => `
+          <div class="vision-card" onclick="openVisionSection('${v.id}')">
+            <div class="vision-img" style="background-image:url('${v.img}')">
+              <span>${v.title}</span>
+              <span style="font-size:11px;">Άνοιγμα →</span>
+            </div>
+            <div class="vision-body">
+              <div style="font-size:13px;color:var(--muted);">${v.sub}</div>
+              <div class="vision-stats">
+                <span class="pill" style="background:var(--p-peach)">📷 ${v.photos.length} φωτό</span>
+                <span class="pill" style="background:var(--p-sage)">✅ ${v.steps.length} βήματα</span>
+                <span class="pill" style="background:var(--p-blush)">📝 ${v.notes.length} σημειώσεις</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        const v = data.vision.find(x => x.id === activeVisionId);
+        if (!v) { activeVisionId = null; renderVision(); return; }
+        overview.style.display = 'none';
+        detail.style.display = 'block';
+        detail.innerHTML = `
+          <div class="spread-header">
+            <div>
+              <button class="btn btn-soft" onclick="closeVisionSection()" style="margin-bottom:8px;">← Πίσω στα Όνειρα</button>
+              <div class="spread-title">${v.title}</div>
+              <div class="spread-sub">${v.sub}</div>
+            </div>
+            <button class="btn btn-accent" onclick="document.getElementById('visionPhotoUpload').click()">📷 Προσθήκη Φωτογραφίας</button>
+          </div>
+
+          <div class="card">
+            <h3>🖼️ Moodboard Φωτογραφιών</h3>
+            ${v.photos.length ? `
+              <div class="moodboard-grid">
+                ${v.photos.map(p => `
+                  <div class="mood-photo">
+                    <button class="mood-del" onclick="deleteVisionPhoto(${p.id})">✕</button>
+                    <img src="${p.img}" />
+                    <div class="cap">${p.caption || 'My Dream'}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<p style="font-size:13px;color:var(--muted);">Πάτα «Προσθήκη Φωτογραφίας» για να φτιάξεις το προσωπικό σου κολάζ σε αυτή την ενότητα.</p>'}
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>📝 Ιδέες, Όνειρα & Σημειώσεις</h3>
+              <div style="display:flex;gap:6px;margin-bottom:10px;">
+                <input type="text" id="vNoteInput" placeholder="Γράψε ένα όνειρο, ιδέα ή μέρος..." />
+                <button class="btn btn-blush" onclick="addVisionNote()">+</button>
+              </div>
+              ${v.notes.map(n => `
+                <div class="check-row" style="justify-content:space-between;">
+                  <span class="hand" style="flex:1">✨ ${n.text}</span>
+                  <button class="dock-btn" onclick="deleteVisionNote(${n.id})">✕</button>
+                </div>
+              `).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις ακόμα.</p>'}
+            </div>
+
+            <div class="card">
+              <h3>✅ Βήματα Υλοποίησης (Plan it. Live it.)</h3>
+              <div style="display:flex;gap:6px;margin-bottom:10px;">
+                <input type="text" id="vStepInput" placeholder="Τι μικρό βήμα θα σε φέρει πιο κοντά;" />
+                <button class="btn btn-sage" onclick="addVisionStep()">+</button>
+              </div>
+              ${v.steps.map(s => `
+                <div class="check-row ${s.done ? 'done' : ''}">
+                  <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleVisionStep(${s.id}, event)" />
+                  <span style="flex:1">${s.text}</span>
+                  <button class="dock-btn" onclick="deleteVisionStep(${s.id})">✕</button>
+                </div>
+              `).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε το πρώτο σου βήμα!</p>'}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openVisionSection(id) { activeVisionId = id; renderVision(); viewport.scrollTop = 0; }
+    function closeVisionSection() { activeVisionId = null; renderVision(); }
+
+    function addCustomVisionCategory() {
+      const title = prompt('Όνομα νέας ενότητας ονείρων (π.χ. Σπουδές, Χόμπι, Σχέσεις):');
+      if (!title || !title.trim()) return;
+      const sub = prompt('Μικρή περιγραφή:') || 'Η προσωπική μου ενότητα';
+      data.vision.push({
+        id: 'v_' + Date.now(),
+        title: title.trim(),
+        sub,
+        img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
+        photos: [], notes: [], steps: []
+      });
+      saveData(); renderVision();
+    }
+
+    function handleVisionPhotoUpload(e) {
+      const file = e.target.files[0]; if (!file || !activeVisionId) return;
+      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const caption = prompt('Μικρή λεζάντα για τη φωτογραφία (προαιρετικό):') || '';
+        v.photos.unshift({ id: Date.now(), img: reader.result, caption });
+        saveData(); renderVision();
+        e.target.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+    function deleteVisionPhoto(pid) {
+      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
+      v.photos = v.photos.filter(p => p.id !== pid); saveData(); renderVision();
+    }
+    function addVisionNote() {
+      const inp = document.getElementById('vNoteInput'); if (!inp.value.trim()) return;
+      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
+      v.notes.unshift({ id: Date.now(), text: inp.value.trim() });
+      saveData(); renderVision();
+    }
+    function deleteVisionNote(nid) {
+      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
+      v.notes = v.notes.filter(n => n.id !== nid); saveData(); renderVision();
+    }
+    function addVisionStep() {
+      const inp = document.getElementById('vStepInput'); if (!inp.value.trim()) return;
+      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
+      v.steps.push({ id: Date.now(), text: inp.value.trim(), done: false });
+      saveData(); renderVision();
+    }
+    function toggleVisionStep(sid, e) {
+      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
+      const s = v.steps.find(x => x.id === sid);
+      if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); }
+    }
+    function deleteVisionStep(sid) {
+      const v = data.vision.find(x => x.id === activeVisionId); if (!v) return;
+      v.steps = v.steps.filter(s => s.id !== sid); saveData(); renderVision();
+    }
+
+    /* Drawing Canvas (Earthy Pens + Light Pastel Markers) */
     const canvas = document.getElementById('drawCanvas');
     const ctx = canvas.getContext('2d');
     const viewport = document.getElementById('pageViewport');
 
-    const penColors = ['#1f2e29', '#0d9488', '#0284c7', '#d97706', '#4f46e5', '#65a30d'];
+    const penColors = ['#342f2a', '#7c6f64', '#6d8a74', '#b87a82', '#c48668', '#6887a1'];
     const markerColors = [
-      { hex: '#fef08a', rgba: 'rgba(254, 240, 138, 0.55)' },
-      { hex: '#a7f3d0', rgba: 'rgba(167, 243, 208, 0.55)' },
-      { hex: '#bae6fd', rgba: 'rgba(186, 230, 253, 0.55)' },
-      { hex: '#fed7aa', rgba: 'rgba(254, 215, 170, 0.55)' },
-      { hex: '#d9f99d', rgba: 'rgba(217, 249, 157, 0.55)' },
-      { hex: '#c7d2fe', rgba: 'rgba(199, 210, 254, 0.55)' }
+      { hex: '#fbf0b8', rgba: 'rgba(251, 240, 184, 0.55)' }, // Butter
+      { hex: '#f7d8dc', rgba: 'rgba(247, 216, 220, 0.55)' }, // Soft Blush
+      { hex: '#d4e8d9', rgba: 'rgba(212, 232, 217, 0.55)' }, // Soft Sage
+      { hex: '#f8dccb', rgba: 'rgba(248, 220, 203, 0.55)' }, // Soft Peach
+      { hex: '#d4e6f4', rgba: 'rgba(212, 230, 244, 0.55)' }, // Soft Sky
+      { hex: '#e4dcf2', rgba: 'rgba(228, 220, 242, 0.55)' }  // Soft Lilac
     ];
 
     let tool = 'select';
@@ -1775,27 +1777,27 @@
     }
     function clearCurrentCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); delete data.drawings[currentTab]; saveData(); }
 
-    /* Stickers (Non-pink palette) */
+    /* Stickers */
     const stickerLibrary = {
-      emojis: ['✨','🌿','☀️','🌙','⭐','☁️','🦋','🍋','🍵','☕','🥐','🥑','🥗','💧','📌','💡','🎯','✅','🔥','💫','🌈','🌊','✈️','🕊️','🍀','🌻','🍊','🫐','🥝','🥥'],
+      emojis: ['✨','🤍','🌿','🌸','☀️','🌙','⭐','☁️','🦋','🌷','🍵','☕','🥐','🥑','🥗','💧','📌','💡','🎯','✅','🔥','💫','🌊','✈️','🕊️','🍀','🌻','🍋','🎀','🧸'],
       lifestyle: ['🧘‍♀️','🏃‍♀️','💪','📚','💻','🎨','🎧','🛍️','🏡','🚗','🏖️','🎬','🎵','🧴','🥂','📅','⏰','📝','💼','💰','🎓','🎉','⏱️','🥗','💧'],
       quotes: [
-        { text: '✨ You got this', bg: '#dff5ec' },
-        { text: '🌿 Slow & steady', bg: '#e0f4fe' },
-        { text: '☀️ Good energy', bg: '#fef9c3' },
-        { text: '☕ Coffee first', bg: '#ffedd5' },
-        { text: '🎯 Focus mode', bg: '#e2edf8' },
-        { text: '💧 Stay hydrated', bg: '#ddf7f4' },
-        { text: '📌 Don’t forget!', bg: '#fef3c7' },
-        { text: '✅ Done & proud', bg: '#e2f8e9' }
+        { text: '✨ You got this', bg: '#faeae0' },
+        { text: '🌿 Slow & steady', bg: '#e6efe8' },
+        { text: '🤍 Self-care day', bg: '#f7e8ea' },
+        { text: '☀️ Good energy', bg: '#fbf3d5' },
+        { text: '☕ Coffee first', bg: '#f2ece4' },
+        { text: '🎯 Focus mode', bg: '#e6eff5' },
+        { text: '💧 Stay hydrated', bg: '#e6eff5' },
+        { text: '✅ Done & proud', bg: '#e6efe8' }
       ],
       washi: [
-        { label: 'Mint Tape', bg: 'repeating-linear-gradient(45deg, #a7f3d0, #a7f3d0 8px, #d1fae5 8px, #d1fae5 16px)' },
-        { label: 'Sky Tape', bg: 'repeating-linear-gradient(90deg, #bae6fd, #bae6fd 10px, #e0f2fe 10px, #e0f2fe 20px)' },
-        { label: 'Lemon Tape', bg: 'linear-gradient(90deg, #fef08a, #fef9c3)' },
-        { label: 'Apricot Tape', bg: 'repeating-linear-gradient(-45deg, #fed7aa, #fed7aa 8px, #ffedd5 8px, #ffedd5 16px)' },
-        { label: 'Sage Tape', bg: 'linear-gradient(90deg, #bbf7d0, #dcfce7)' },
-        { label: 'Denim Tape', bg: 'linear-gradient(90deg, #bfdbfe, #dbeafe)' }
+        { label: 'Sage Tape', bg: 'repeating-linear-gradient(45deg, #c9decb, #c9decb 8px, #e4f0e6 8px, #e4f0e6 16px)' },
+        { label: 'Blush Tape', bg: 'repeating-linear-gradient(-45deg, #efd0d5, #efd0d5 8px, #f9e8eb 8px, #f9e8eb 16px)' },
+        { label: 'Peach Tape', bg: 'repeating-linear-gradient(45deg, #f5d4c1, #f5d4c1 8px, #fbe9de 8px, #fbe9de 16px)' },
+        { label: 'Butter Tape', bg: 'linear-gradient(90deg, #f8ecbd, #fcf5d9)' },
+        { label: 'Sky Tape', bg: 'repeating-linear-gradient(90deg, #cbe0ee, #cbe0ee 10px, #e5f0f7 10px, #e5f0f7 20px)' },
+        { label: 'Linen Tape', bg: 'linear-gradient(90deg, #e5dcd0, #f2ece3)' }
       ]
     };
 
@@ -1838,7 +1840,7 @@
           el.classList.add('sticky-note');
           el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button><textarea oninput="updateDecorText(${item.id}, this.value)">${item.text}</textarea>`;
         } else if (item.type === 'sticker') {
-          el.classList.add('sticker-badge'); el.style.background = item.bg || '#dff5ec';
+          el.classList.add('sticker-badge'); el.style.background = item.bg || '#faeae0';
           el.innerHTML = `<button class="decor-delete" onclick="deleteDecor(${item.id})">✕</button>${item.text}`;
         } else if (item.type === 'emoji') {
           el.classList.add('emoji-sticker');
