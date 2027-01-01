@@ -130,9 +130,7 @@
       z-index: 140; display: none;
     }
     .palette-popover.open { display: block; }
-    .palette-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px;
-    }
+    .palette-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
     .palette-item {
       display: flex; align-items: center; gap: 8px;
       padding: 7px 9px; border-radius: 12px;
@@ -170,10 +168,7 @@
       padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.18);
       max-height: 88vh; overflow-y: auto;
     }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
     .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; }
     .tag-color-row { display: flex; gap: 8px; margin: 8px 0 12px; align-items: center; }
     .tag-swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
@@ -423,7 +418,7 @@
         <span style="font-size:12px;color:var(--muted);font-weight:600;">Δικό σου χρώμα:</span>
         <div style="display:flex;align-items:center;gap:6px;">
           <input type="color" id="customAccentPicker" value="#8c7560" oninput="setCustomAccent(this.value)" style="width:32px;height:26px;border:none;background:none;cursor:pointer;" />
-          <button class="dock-btn" onclick="resetCustomAccent()">Reset</button>
+          <button class="dock-btn" onclick="resetThemeAndAccent()">Reset</button>
         </div>
       </div>
     </div>
@@ -784,22 +779,31 @@
           </div>
         </section>
 
-        <!-- 6. JUST TELL ME -->
+        <!-- 6. JUST TELL ME (With Checkboxes & Delete!) -->
         <section class="page-section" id="tab-tell">
           <div class="spread-header">
             <div>
               <div class="spread-title">Just Tell Me — Πες μου και θα το οργανώσω</div>
-              <div class="spread-sub">Μίλα φυσικά ή γράψε μια πρόταση και το Vyora θα ξεχωρίσει εργασίες & ημέρες</div>
+              <div class="spread-sub">Μίλα φυσικά ή γράψε μια πρόταση • Τίκαρε ό,τι ολοκλήρωσες ή διάγραψέ το</div>
             </div>
           </div>
           <div class="card">
-            <textarea id="tellInput" rows="4" placeholder="π.χ. Την Παρασκευή πρέπει να πάω τράπεζα, να πάρω τηλέφωνο τον Γιώργο και να αγοράσω δώρο"></textarea>
-            <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center;">
+            <textarea id="tellInput" rows="3" placeholder="π.χ. Την Παρασκευή πρέπει να πάω τράπεζα, να πάρω τηλέφωνο τον Γιώργο και να αγοράσω δώρο"></textarea>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">
               <button class="btn btn-accent" id="voiceTellBtn" onclick="startVoiceIntoTell()">🎙️ Φωνητική Εντολή (Ελληνικά)</button>
-              <button class="btn" onclick="parseNaturalInput()">✨ Οργάνωσέ τα αυτόματα</button>
+              <button class="btn" onclick="parseNaturalInput()">✨ Οργάνωσέ τα</button>
+              <button class="btn btn-soft" onclick="document.getElementById('tellInput').value=''">Καθαρισμός</button>
               <span id="voiceStatus" style="font-size:12px;color:var(--muted);"></span>
             </div>
-            <div id="tellFeedback" style="margin-top:12px;font-size:13px;color:var(--accent);"></div>
+            <div id="tellFeedback" style="margin-top:10px;font-size:13px;color:var(--accent);"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="margin:0;">✅ Οι εργασίες σου (πάτα το κουτάκι όταν το κάνεις)</h3>
+              <button class="dock-btn" onclick="clearDoneTellTasks()">Διαγραφή ολοκληρωμένων</button>
+            </div>
+            <div id="tellTasksList"></div>
           </div>
         </section>
 
@@ -967,7 +971,6 @@
     };
 
     let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
-    // Ensure vision items always have arrays
     if (!Array.isArray(data.vision)) data.vision = structuredClone(defaultData.vision);
     data.vision.forEach(v => {
       if (!Array.isArray(v.photos)) v.photos = [];
@@ -1001,7 +1004,7 @@
 
     function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 
-    /* Theme Palette Popover */
+    /* Theme Palette Popover (Fixed Reset!) */
     const appThemes = [
       { id: '', name: 'Warm Linen', color: '#d8cab8' },
       { id: 'theme-sage', name: 'Botanical Sage', color: '#6f967c' },
@@ -1041,10 +1044,15 @@
       document.documentElement.style.setProperty('--accent', hex);
       saveData();
     }
-    function resetCustomAccent() {
+    function resetThemeAndAccent() {
+      data.theme = '';
       data.customAccent = '';
+      document.body.className = '';
       document.documentElement.style.removeProperty('--accent');
+      document.getElementById('customAccentPicker').value = '#8c7560';
       saveData();
+      renderThemePalette();
+      showToast('Παλέτα', 'Επαναφέρθηκε στο αρχικό θέμα (Warm Linen).');
     }
     if (data.theme) document.body.className = data.theme;
     if (data.customAccent) {
@@ -1253,8 +1261,8 @@
     function addScheduleItem() { const time = document.getElementById('schedTime').value; const text = document.getElementById('schedText').value.trim(); if (!text) return; getDayLog().schedule.push({ id: Date.now(), time, text }); document.getElementById('schedText').value = ''; saveData(); renderDay(); }
     function deleteSchedule(id) { const log = getDayLog(); log.schedule = log.schedule.filter(s => s.id !== id); saveData(); renderDay(); }
     function addTask() { const inp = document.getElementById('taskInput'); if (!inp.value.trim()) return; getDayLog().tasks.push({ id: Date.now(), text: inp.value.trim(), done: false, when: formatDateBadge(selectedDate) }); inp.value = ''; saveData(); renderAll(); }
-    function toggleTask(id, e) { const t = getDayLog().tasks.find(x => x.id === id); if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); } }
-    function deleteTask(id) { const log = getDayLog(); log.tasks = log.tasks.filter(t => t.id !== id); saveData(); renderAll(); }
+    function toggleTask(id, e) { const t = getDayLog().tasks.find(x => String(x.id) === String(id)); if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); } }
+    function deleteTask(id) { const log = getDayLog(); log.tasks = log.tasks.filter(t => String(t.id) !== String(id)); saveData(); renderAll(); }
     function saveDayMeta() { const log = getDayLog(); log.gratitude = document.getElementById('gratitudeInput').value; log.energy = document.getElementById('energyRange').value; document.getElementById('energyVal').textContent = log.energy; log.activity = document.getElementById('activityInput').value; saveData(); }
 
     let focusSec = 25 * 60, focusInitial = 25 * 60, focusRunning = false, focusInterval = null, focusStopwatch = false;
@@ -1397,16 +1405,44 @@
       document.getElementById('expensesList').innerHTML = data.finance.expenses.map(e => `<div class="check-row" style="justify-content:space-between;"><span>${e.title} <small style="color:var(--muted)">(${e.date})</small></span><div style="display:flex;align-items:center;gap:8px;"><strong>${e.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteExpense(${e.id})">✕</button></div></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν έχουν καταχωρηθεί έξοδα.</p>';
     }
 
-    /* 6. Just Tell Me & Improved Voice Recognition */
+    /* 6. Just Tell Me (Live Speech + Checkboxes & Delete!) */
+    function renderTellTasks() {
+      const log = getDayLog(toISO(new Date()));
+      document.getElementById('tellTasksList').innerHTML = log.tasks.map(t => `
+        <div class="check-row ${t.done ? 'done' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTellTask('${t.id}', event)" />
+          <span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when || 'Σήμερα'})</small></span>
+          <button type="button" class="dock-btn" onclick="deleteTellTask('${t.id}')">✕</button>
+        </div>
+      `).join('') || '<p style="font-size:13px;color:var(--muted);">Δεν υπάρχουν ακόμα εργασίες. Πες ή γράψε κάτι παραπάνω!</p>';
+    }
+    function toggleTellTask(id, e) {
+      const log = getDayLog(toISO(new Date()));
+      const t = log.tasks.find(x => String(x.id) === String(id));
+      if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); }
+    }
+    function deleteTellTask(id) {
+      const log = getDayLog(toISO(new Date()));
+      log.tasks = log.tasks.filter(x => String(x.id) !== String(id));
+      saveData(); renderAll();
+    }
+    function clearDoneTellTasks() {
+      const log = getDayLog(toISO(new Date()));
+      log.tasks = log.tasks.filter(x => !x.done);
+      saveData(); renderAll();
+    }
+
     function parseNaturalInput() {
       const raw = document.getElementById('tellInput').value.trim(); if (!raw) return;
       const days = ['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή','αύριο','σήμερα'];
       const foundDay = days.find(d => raw.toLowerCase().includes(d.toLowerCase())) || 'Σήμερα';
       const parts = raw.replace(/την |το |τον /gi, '').split(/,| και |\.|;/i).map(s => s.replace(/πρέπει να|να /gi, '').trim()).filter(s => s.length > 2);
       const log = getDayLog(toISO(new Date()));
-      parts.forEach(p => log.tasks.push({ id: Date.now() + Math.random(), text: p, done: false, when: foundDay }));
-      saveData(); renderAll(); document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
-      document.getElementById('tellInput').value = ''; celebrate();
+      parts.forEach(p => log.tasks.unshift({ id: Date.now() + Math.floor(Math.random() * 10000), text: p, done: false, when: foundDay }));
+      saveData(); renderAll();
+      document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
+      document.getElementById('tellInput').value = '';
+      celebrate();
     }
 
     let activeRecognition = null;
@@ -1422,7 +1458,7 @@
     function runVoice(cb) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        showToast('Φωνητική Εντολή', 'Ο browser σου δεν υποστηρίζει αναγνώριση ομιλίας. Δοκίμασε Chrome, Edge ή Safari.');
+        showToast('Φωνητική Εντολή', 'Ο browser δεν υποστηρίζει αναγνώριση ομιλίας. Μπορείς να πατήσεις στο πλαίσιο κειμένου και να χρησιμοποιήσεις το μικρόφωνο του πληκτρολογίου.');
         return;
       }
       if (activeRecognition) {
@@ -1436,15 +1472,25 @@
         activeRecognition = rec;
         rec.lang = 'el-GR';
         rec.continuous = false;
-        rec.interimResults = false;
+        rec.interimResults = true;
+        let finalTranscript = '';
+
         rec.onstart = () => {
           setVoiceUI(true, 'Μίλα τώρα στα Ελληνικά...');
-          showToast('🎙️ Ακούω...', 'Πες τι θέλεις να οργανώσεις.');
+          showToast('🎙️ Ακούω...', 'Μίλα καθαρά και περίμενε 1–2 δευτερόλεπτα.');
         };
         rec.onresult = (e) => {
-          const transcript = e.results[0][0].transcript;
-          setVoiceUI(false, `Άκουσα: «${transcript}»`);
-          cb(transcript);
+          let interim = '';
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            const tr = e.results[i][0].transcript;
+            if (e.results[i].isFinal) finalTranscript += tr;
+            else interim += tr;
+          }
+          document.getElementById('tellInput').value = (finalTranscript + interim).trim();
+          if (finalTranscript.trim()) {
+            setVoiceUI(false, `Άκουσα: «${finalTranscript.trim()}»`);
+            cb(finalTranscript.trim());
+          }
         };
         rec.onerror = (e) => {
           let reason = 'Δεν μπόρεσα να σε ακούσω.';
@@ -1466,10 +1512,7 @@
       }
     }
     function startVoiceIntoTell() { runVoice((t) => { document.getElementById('tellInput').value = t; parseNaturalInput(); }); }
-    function startVoiceQuick() {
-      switchTab('tell', document.querySelectorAll('.side-tab')[5]);
-      startVoiceIntoTell();
-    }
+    function startVoiceQuick() { switchTab('tell', document.querySelectorAll('.side-tab')[5]); startVoiceIntoTell(); }
 
     /* 7-11. Memories, Balance, Reflection, Rescheduler, Never Forget */
     function addMemory() { const cat = document.getElementById('memCat').value, text = document.getElementById('memText').value.trim(); if (!text) return; data.memories.unshift({ id: Date.now(), cat, text, date: new Date().toLocaleDateString('el-GR') }); document.getElementById('memText').value = ''; saveData(); renderMemories(); }
@@ -1482,21 +1525,17 @@
     function saveReflection() { const g = document.getElementById('refGood').value.trim(), h = document.getElementById('refHard').value.trim(), t = document.getElementById('refTomorrow').value.trim(); if (!g && !h && !t) return; data.reflections.unshift({ id: Date.now(), date: new Date().toLocaleDateString('el-GR'), good: g, hard: h, tom: t }); document.getElementById('refGood').value = ''; document.getElementById('refHard').value = ''; document.getElementById('refTomorrow').value = ''; saveData(); renderReflections(); celebrate(); }
     function renderReflections() { document.getElementById('reflectionHistory').innerHTML = data.reflections.map(r => `<div class="card"><div class="pill" style="margin-bottom:8px;background:var(--p-blush)">${r.date}</div><p><b>Πήγε καλά:</b> ${r.good || '-'}</p><p><b>Με δυσκόλεψε:</b> ${r.hard || '-'}</p><p><b>Αλλαγή για αύριο:</b> ${r.tom || '-'}</p></div>`).join(''); }
 
-    function renderReschedule() { const pending = getDayLog(toISO(new Date())).tasks.filter(t => !t.done); document.getElementById('rescheduleList').innerHTML = pending.length ? pending.map(t => `<div class="check-row" style="justify-content:space-between;flex-wrap:wrap;"><span>${t.text} <small style="color:var(--muted)">(${t.when})</small></span><div style="display:flex;gap:6px;"><button class="btn btn-sage" onclick="moveTask(${t.id}, 'Αύριο Πρωί')">Αύριο Πρωί</button><button class="btn btn-blush" onclick="moveTask(${t.id}, 'Αύριο Απόγευμα')">Αύριο Απόγευμα</button><button class="btn btn-sky" onclick="moveTask(${t.id}, 'Σαββατοκύριακο')">ΣΚ</button></div></div>`).join('') : '<p style="color:var(--muted);">Όλες οι σημερινές εργασίες σου είναι ολοκληρωμένες! ✨</p>'; }
-    function moveTask(id, slot) { const t = getDayLog(toISO(new Date())).tasks.find(x => x.id === id); if (t) { t.when = slot; saveData(); renderAll(); } }
+    function renderReschedule() { const pending = getDayLog(toISO(new Date())).tasks.filter(t => !t.done); document.getElementById('rescheduleList').innerHTML = pending.length ? pending.map(t => `<div class="check-row" style="justify-content:space-between;flex-wrap:wrap;"><span>${t.text} <small style="color:var(--muted)">(${t.when})</small></span><div style="display:flex;gap:6px;"><button class="btn btn-sage" onclick="moveTask('${t.id}', 'Αύριο Πρωί')">Αύριο Πρωί</button><button class="btn btn-blush" onclick="moveTask('${t.id}', 'Αύριο Απόγευμα')">Αύριο Απόγευμα</button><button class="btn btn-sky" onclick="moveTask('${t.id}', 'Σαββατοκύριακο')">ΣΚ</button></div></div>`).join('') : '<p style="color:var(--muted);">Όλες οι σημερινές εργασίες σου είναι ολοκληρωμένες! ✨</p>'; }
+    function moveTask(id, slot) { const t = getDayLog(toISO(new Date())).tasks.find(x => String(x.id) === String(id)); if (t) { t.when = slot; saveData(); renderAll(); } }
 
     function addNeverForget() { const title = document.getElementById('nfTitle').value.trim(), date = document.getElementById('nfDate').value, type = document.getElementById('nfType').value; if (!title || !date) return; data.neverForget.push({ id: Date.now(), title, date, type }); document.getElementById('nfTitle').value = ''; saveData(); renderAll(); }
     function renderNeverForget() { document.getElementById('neverForgetList').innerHTML = data.neverForget.map(n => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><span class="pill" style="background:var(--p-peach)">${n.type}</span><strong style="margin-left:8px;">${n.title}</strong><div style="font-size:12px;color:var(--muted);margin-top:4px;">Ημερομηνία: ${n.date}</div></div><button class="dock-btn" onclick="deleteNF(${n.id})">✕</button></div>`).join(''); }
     function deleteNF(id) { data.neverForget = data.neverForget.filter(n => n.id !== id); saveData(); renderAll(); }
 
-    /* 12. Interactive Vision Board (Fixed + and X buttons) */
+    /* 12. Interactive Vision Board */
     function getActiveVision() {
       const v = data.vision.find(x => String(x.id) === String(activeVisionId));
-      if (v) {
-        if (!Array.isArray(v.photos)) v.photos = [];
-        if (!Array.isArray(v.notes)) v.notes = [];
-        if (!Array.isArray(v.steps)) v.steps = [];
-      }
+      if (v) { if (!Array.isArray(v.photos)) v.photos = []; if (!Array.isArray(v.notes)) v.notes = []; if (!Array.isArray(v.steps)) v.steps = []; }
       return v;
     }
 
@@ -1506,10 +1545,7 @@
         overview.style.display = 'block'; detail.style.display = 'none';
         document.getElementById('visionGrid').innerHTML = data.vision.map(v => `
           <div class="vision-card" onclick="openVisionSection('${v.id}')">
-            <div class="vision-img" style="background-image:url('${v.img}')">
-              <span>${v.title}</span>
-              <span style="font-size:11px;">Άνοιγμα →</span>
-            </div>
+            <div class="vision-img" style="background-image:url('${v.img}')"><span>${v.title}</span><span style="font-size:11px;">Άνοιγμα →</span></div>
             <div class="vision-body">
               <div style="font-size:13px;color:var(--muted);">${v.sub}</div>
               <div class="vision-stats">
@@ -1520,8 +1556,7 @@
             </div>
           </div>`).join('');
       } else {
-        const v = getActiveVision();
-        if (!v) { activeVisionId = null; renderVision(); return; }
+        const v = getActiveVision(); if (!v) { activeVisionId = null; renderVision(); return; }
         overview.style.display = 'none'; detail.style.display = 'block';
         detail.innerHTML = `
           <div class="spread-header">
@@ -1534,12 +1569,7 @@
           </div>
           <div class="card">
             <h3>🖼️ Moodboard Φωτογραφιών</h3>
-            ${v.photos.length ? `<div class="moodboard-grid">${v.photos.map(p => `
-              <div class="mood-photo">
-                <button type="button" class="mood-del" onclick="deleteVisionPhoto('${p.id}', event)">✕</button>
-                <img src="${p.img}" />
-                <div class="cap">${p.caption || 'My Dream'}</div>
-              </div>`).join('')}</div>` : '<p style="font-size:13px;color:var(--muted);">Πάτα «Προσθήκη Φωτογραφίας» για να φτιάξεις το προσωπικό σου κολάζ.</p>'}
+            ${v.photos.length ? `<div class="moodboard-grid">${v.photos.map(p => `<div class="mood-photo"><button type="button" class="mood-del" onclick="deleteVisionPhoto('${p.id}', event)">✕</button><img src="${p.img}" /><div class="cap">${p.caption || 'My Dream'}</div></div>`).join('')}</div>` : '<p style="font-size:13px;color:var(--muted);">Πάτα «Προσθήκη Φωτογραφίας» για να φτιάξεις το προσωπικό σου κολάζ.</p>'}
           </div>
           <div class="grid-2">
             <div class="card">
@@ -1548,11 +1578,7 @@
                 <input type="text" id="vNoteInput" placeholder="Γράψε ένα όνειρο, ιδέα ή μέρος..." onkeydown="if(event.key==='Enter') addVisionNote()" />
                 <button type="button" class="btn btn-blush" onclick="addVisionNote()">+</button>
               </div>
-              ${v.notes.map(n => `
-                <div class="check-row" style="justify-content:space-between;">
-                  <span class="hand" style="flex:1">✨ ${n.text}</span>
-                  <button type="button" class="dock-btn" onclick="deleteVisionNote('${n.id}', event)">✕</button>
-                </div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις ακόμα.</p>'}
+              ${v.notes.map(n => `<div class="check-row" style="justify-content:space-between;"><span class="hand" style="flex:1">✨ ${n.text}</span><button type="button" class="dock-btn" onclick="deleteVisionNote('${n.id}', event)">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις ακόμα.</p>'}
             </div>
             <div class="card">
               <h3>✅ Βήματα Υλοποίησης</h3>
@@ -1560,52 +1586,20 @@
                 <input type="text" id="vStepInput" placeholder="Τι μικρό βήμα θα σε φέρει πιο κοντά;" onkeydown="if(event.key==='Enter') addVisionStep()" />
                 <button type="button" class="btn btn-sage" onclick="addVisionStep()">+</button>
               </div>
-              ${v.steps.map(s => `
-                <div class="check-row ${s.done ? 'done' : ''}">
-                  <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleVisionStep('${s.id}', event)" />
-                  <span style="flex:1">${s.text}</span>
-                  <button type="button" class="dock-btn" onclick="deleteVisionStep('${s.id}', event)">✕</button>
-                </div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε το πρώτο σου βήμα!</p>'}
+              ${v.steps.map(s => `<div class="check-row ${s.done ? 'done' : ''}"><input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleVisionStep('${s.id}', event)" /><span style="flex:1">${s.text}</span><button type="button" class="dock-btn" onclick="deleteVisionStep('${s.id}', event)">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε το πρώτο σου βήμα!</p>'}
             </div>
           </div>`;
       }
     }
     function openVisionSection(id) { activeVisionId = id; renderVision(); viewport.scrollTop = 0; }
     function closeVisionSection() { activeVisionId = null; renderVision(); }
-    function addCustomVisionCategory() {
-      const title = prompt('Όνομα νέας ενότητας ονείρων:'); if (!title || !title.trim()) return;
-      const sub = prompt('Μικρή περιγραφή:') || 'Η προσωπική μου ενότητα';
-      data.vision.push({ id: 'v_' + Date.now(), title: title.trim(), sub, img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80', photos: [], notes: [], steps: [] });
-      saveData(); renderVision();
-    }
-    function handleVisionPhotoUpload(e) {
-      const file = e.target.files[0]; if (!file || !activeVisionId) return;
-      const v = getActiveVision(); if (!v) return;
-      const reader = new FileReader();
-      reader.onload = () => { const caption = prompt('Μικρή λεζάντα (προαιρετικό):') || ''; v.photos.unshift({ id: Date.now(), img: reader.result, caption }); saveData(); renderVision(); e.target.value = ''; };
-      reader.readAsDataURL(file);
-    }
+    function addCustomVisionCategory() { const title = prompt('Όνομα νέας ενότητας ονείρων:'); if (!title || !title.trim()) return; const sub = prompt('Μικρή περιγραφή:') || 'Η προσωπική μου ενότητα'; data.vision.push({ id: 'v_' + Date.now(), title: title.trim(), sub, img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80', photos: [], notes: [], steps: [] }); saveData(); renderVision(); }
+    function handleVisionPhotoUpload(e) { const file = e.target.files[0]; if (!file || !activeVisionId) return; const v = getActiveVision(); if (!v) return; const reader = new FileReader(); reader.onload = () => { const caption = prompt('Μικρή λεζάντα (προαιρετικό):') || ''; v.photos.unshift({ id: Date.now(), img: reader.result, caption }); saveData(); renderVision(); e.target.value = ''; }; reader.readAsDataURL(file); }
     function deleteVisionPhoto(pid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.photos = v.photos.filter(p => String(p.id) !== String(pid)); saveData(); renderVision(); } }
-    function addVisionNote() {
-      const inp = document.getElementById('vNoteInput');
-      if (!inp || !inp.value.trim()) return;
-      const v = getActiveVision(); if (!v) return;
-      v.notes.unshift({ id: Date.now(), text: inp.value.trim() });
-      saveData(); renderVision();
-    }
+    function addVisionNote() { const inp = document.getElementById('vNoteInput'); if (!inp || !inp.value.trim()) return; const v = getActiveVision(); if (!v) return; v.notes.unshift({ id: Date.now(), text: inp.value.trim() }); saveData(); renderVision(); }
     function deleteVisionNote(nid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.notes = v.notes.filter(n => String(n.id) !== String(nid)); saveData(); renderVision(); } }
-    function addVisionStep() {
-      const inp = document.getElementById('vStepInput');
-      if (!inp || !inp.value.trim()) return;
-      const v = getActiveVision(); if (!v) return;
-      v.steps.push({ id: Date.now(), text: inp.value.trim(), done: false });
-      saveData(); renderVision();
-    }
-    function toggleVisionStep(sid, e) {
-      const v = getActiveVision(); if (!v) return;
-      const s = v.steps.find(x => String(x.id) === String(sid));
-      if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); }
-    }
+    function addVisionStep() { const inp = document.getElementById('vStepInput'); if (!inp || !inp.value.trim()) return; const v = getActiveVision(); if (!v) return; v.steps.push({ id: Date.now(), text: inp.value.trim(), done: false }); saveData(); renderVision(); }
+    function toggleVisionStep(sid, e) { const v = getActiveVision(); if (!v) return; const s = v.steps.find(x => String(x.id) === String(sid)); if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); } }
     function deleteVisionStep(sid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.steps = v.steps.filter(s => String(s.id) !== String(sid)); saveData(); renderVision(); } }
 
     /* Drawing Canvas */
@@ -1743,7 +1737,7 @@
     function exportData() { const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vyora-backup.json'; a.click(); }
     function importData(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { data = JSON.parse(reader.result); saveData(); if (data.theme !== undefined) document.body.className = data.theme; renderAll(); loadCanvasForTab(currentTab); renderDecors(); }; reader.readAsText(file); }
 
-    function renderAll() { renderCalendar(); renderDay(); renderWellness(); renderWeekly(); renderFinance(); renderMemories(); renderBalance(); renderReflections(); renderReschedule(); renderNeverForget(); renderVision(); }
+    function renderAll() { renderCalendar(); renderDay(); renderWellness(); renderWeekly(); renderFinance(); renderTellTasks(); renderMemories(); renderBalance(); renderReflections(); renderReschedule(); renderNeverForget(); renderVision(); }
     window.addEventListener('resize', () => { resizeCanvas(); loadCanvasForTab(currentTab); });
     renderPalette(); renderFocusClock(); renderAll();
     setTimeout(() => { resizeCanvas(); loadCanvasForTab(currentTab); renderDecors(); }, 60);
