@@ -48,8 +48,11 @@
     .palette-item.active { border-color:var(--ink); background:var(--paper); }
     .palette-swatch { width:18px; height:18px; border-radius:50%; flex-shrink:0; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.15); }
 
-    .toast-stack { position:fixed; top:62px; right:58px; z-index:160; display:flex; flex-direction:column; gap:8px; max-width:320px; }
-    .toast { background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:14px; padding:12px 14px; box-shadow:0 14px 34px rgba(0,0,0,.1); font-size:13px; animation:slideIn .25s ease; }
+    /* Toast Notifications with Close X */
+    .toast-stack { position:fixed; top:62px; right:58px; z-index:160; display:flex; flex-direction:column; gap:8px; max-width:330px; }
+    .toast { background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:14px; padding:12px 34px 12px 14px; box-shadow:0 14px 34px rgba(0,0,0,.12); font-size:13px; animation:slideIn .25s ease; position:relative; }
+    .toast-close { position:absolute; top:8px; right:8px; width:22px; height:22px; border-radius:50%; border:none; background:var(--paper-soft); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .toast-close:hover { background:var(--accent-soft); color:var(--ink); }
     @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
 
     .modal-backdrop { position:fixed; inset:0; background:rgba(34,30,26,.35); backdrop-filter:blur(4px); z-index:150; display:none; align-items:center; justify-content:center; padding:16px; }
@@ -76,16 +79,18 @@
     .color-dot { width:20px; height:20px; border-radius:50%; border:2px solid rgba(0,0,0,.08); cursor:pointer; }
     .color-dot.active { border-color:var(--ink); transform:scale(1.18); }
 
-    .sticker-drawer { position:fixed; bottom:86px; right:62px; width:345px; max-width:calc(100vw - 30px); background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 45px rgba(0,0,0,.14); padding:12px; z-index:95; display:none; }
+    .sticker-drawer { position:fixed; bottom:86px; right:62px; width:355px; max-width:calc(100vw - 30px); background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 45px rgba(0,0,0,.14); padding:12px; z-index:95; display:none; }
     .sticker-drawer.open { display:block; }
     .sticker-tabs { display:flex; gap:5px; margin-bottom:10px; border-bottom:1px solid var(--line); padding-bottom:8px; flex-wrap:wrap; }
     .sticker-tab-btn { border:none; background:var(--paper-soft); color:var(--ink); font-size:11px; font-weight:600; padding:5px 9px; border-radius:999px; cursor:pointer; }
     .sticker-tab-btn.active { background:var(--accent); color:#fff; }
     .sticker-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:5px; max-height:240px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
     .sticker-grid.wide { grid-template-columns:repeat(2,1fr); }
-    .sticker-pick { border:1px solid transparent; background:var(--paper-soft); border-radius:10px; padding:7px 4px; cursor:pointer; font-size:22px; display:flex; align-items:center; justify-content:center; }
+    .sticker-pick { border:1px solid transparent; background:var(--paper-soft); border-radius:10px; padding:7px 4px; cursor:pointer; font-size:22px; display:flex; align-items:center; justify-content:center; color:var(--ink); }
+    .sticker-pick:hover { background:var(--accent-soft); }
     .sticker-pick.quote-pick { font-family:'Caveat',cursive; font-size:17px; padding:7px 10px; border-radius:999px; }
-    .sticker-pick.tape-pick { height:30px; border-radius:6px; font-size:11px; font-weight:600; color:rgba(52,47,42,.8); }
+    .sticker-pick.arrow-pick { height:46px; padding:6px 10px; }
+    .sticker-pick.arrow-pick svg { width:68px; height:32px; stroke:var(--ink); stroke-width:2.2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
 
     .workspace { flex:1; display:flex; overflow:hidden; position:relative; min-height:0; }
     .page-viewport { flex:1; position:relative; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; padding:20px 26px 110px; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.15px,transparent 1.15px); background-size:24px 24px; }
@@ -101,13 +106,21 @@
     .ctrl-btn.del { background:#332e29; color:#fff; border-color:#332e29; }
     .mini-swatch { width:15px; height:15px; border-radius:50%; border:1px solid rgba(0,0,0,.18); cursor:pointer; }
 
-    .sticky-note { width:185px; min-height:128px; background:var(--p-butter); padding:14px 12px 12px; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,.09); position:relative; }
+    /* Stick-it Notes with Styles + Patterns! */
+    .sticky-note { width:190px; min-height:132px; background-color:var(--p-butter); padding:15px 12px 12px; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,.09); position:relative; }
     .sticky-note.style-pin::before { content:'📌'; position:absolute; top:-12px; left:50%; transform:translateX(-50%); font-size:18px; }
-    .sticky-note.style-tape::before { content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg); width:68px; height:18px; background:rgba(255,255,255,.65); border:1px solid rgba(0,0,0,.06); }
-    .sticky-note textarea { width:100%; height:98px; border:none; background:transparent; resize:none; font-family:'Caveat',cursive; font-size:20px; color:#3d3528; outline:none; line-height:1.25; }
+    .sticky-note.style-tape::before { content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg); width:68px; height:18px; background:rgba(255,255,255,.68); border:1px solid rgba(0,0,0,.06); }
+    .sticky-note.style-clip::before { content:'📎'; position:absolute; top:-13px; right:14px; font-size:19px; transform:rotate(12deg); }
+    .sticky-note.pat-lined { background-image:repeating-linear-gradient(transparent, transparent 22px, rgba(51,46,41,.14) 23px); }
+    .sticky-note.pat-grid { background-image:linear-gradient(rgba(51,46,41,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(51,46,41,.09) 1px, transparent 1px); background-size:16px 16px; }
+    .sticky-note.pat-dots { background-image:radial-gradient(rgba(51,46,41,.2) 1.2px, transparent 1.2px); background-size:14px 14px; }
+    .sticky-note.pat-stripes { background-image:repeating-linear-gradient(-45deg, rgba(255,255,255,.28), rgba(255,255,255,.28) 8px, transparent 8px, transparent 16px); }
+    .sticky-note textarea { width:100%; height:102px; border:none; background:transparent; resize:none; font-family:'Caveat',cursive; font-size:20px; color:#3d3528; outline:none; line-height:23px; }
+
     .sticker-badge { padding:6px 14px; border-radius:999px; border:1px solid rgba(0,0,0,.07); font-family:'Caveat',cursive; font-size:21px; box-shadow:0 6px 14px rgba(0,0,0,.05); white-space:nowrap; }
     .emoji-sticker { font-size:40px; line-height:1; filter:drop-shadow(0 3px 6px rgba(0,0,0,.08)); }
-    .washi-tape { width:140px; height:28px; opacity:.72; mix-blend-mode:multiply; border-radius:3px; }
+    .arrow-sticker { width:92px; height:44px; display:flex; align-items:center; justify-content:center; }
+    .arrow-sticker svg { width:100%; height:100%; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
     .polaroid { width:160px; background:#fff; padding:8px 8px 24px; border-radius:4px; box-shadow:0 10px 24px rgba(0,0,0,.12); }
     .polaroid img { width:100%; height:128px; object-fit:cover; display:block; border-radius:2px; }
     .polaroid input { width:100%; border:none; margin-top:6px; text-align:center; font-family:'Caveat',cursive; font-size:16px; outline:none; }
@@ -292,7 +305,7 @@
         <button class="icon-btn" id="paletteBtn" onclick="togglePalettePopover()" title="Παλέτα Χρωμάτων">
           <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
         </button>
-        <button class="icon-btn" id="notifBtn" onclick="enableNotifications()" title="Ειδοποιήσεις">
+        <button class="icon-btn" id="notifBtn" onclick="enableNotifications()" title="Ειδοποιήσεις & Ήχος">
           <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
         <button class="icon-btn" id="micTopBtn" onclick="startVoiceQuick()" title="Φωνητική εντολή">
@@ -332,17 +345,18 @@
       </button>
     </div>
 
-    <!-- Sticker Drawer -->
+    <!-- Sticker Drawer (Seasonal + Cute Arrows + No Washi) -->
     <div class="sticker-drawer" id="stickerDrawer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong style="font-size:13px;">Stickers (πάτα πάνω για μέγεθος)</strong>
+        <strong style="font-size:13px;">Stickers (πάτα πάνω για μέγεθος/χρώμα)</strong>
         <button class="dock-btn" onclick="toggleStickerDrawer()">✕</button>
       </div>
       <div class="sticker-tabs">
-        <button class="sticker-tab-btn active" onclick="renderStickerCategory('faces',this)">Φατσούλες</button>
+        <button class="sticker-tab-btn active" onclick="renderStickerCategory('seasonal',this)">Εποχιακά</button>
+        <button class="sticker-tab-btn" onclick="renderStickerCategory('arrows',this)">Βελάκια</button>
+        <button class="sticker-tab-btn" onclick="renderStickerCategory('faces',this)">Φατσούλες</button>
         <button class="sticker-tab-btn" onclick="renderStickerCategory('emojis',this)">Emojis</button>
         <button class="sticker-tab-btn" onclick="renderStickerCategory('quotes',this)">Quotes</button>
-        <button class="sticker-tab-btn" onclick="renderStickerCategory('washi',this)">Washi</button>
         <button class="sticker-tab-btn" onclick="renderStickerCategory('lifestyle',this)">Lifestyle</button>
       </div>
       <div class="sticker-grid" id="stickerGrid"></div>
@@ -484,7 +498,7 @@
           <div class="grid-2" id="weeklyReportContent"></div>
         </section>
 
-        <!-- 5. FINANCES (Clickable Categories for Income, Bills & Expenses + Yearly Summary) -->
+        <!-- 5. FINANCES -->
         <section class="page-section" id="tab-finance">
           <div class="spread-header">
             <div><div class="spread-title">Οικονομικά & Προϋπολογισμός</div><div class="spread-sub">Πάτα κατηγορία, γράψε ποσό & δες σύνολα μήνα και έτους</div></div>
@@ -495,7 +509,6 @@
           </div>
           <div class="fin-summary-grid" id="finSummaryStrip"></div>
           <div class="grid-2">
-            <!-- Income -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">💰 Έσοδα Μήνα</h3><span class="pill" id="totalIncomePill" style="background:var(--p-sage)">0.00€</span></div>
               <div class="cat-chips" id="incCatChips"></div>
@@ -507,7 +520,6 @@
               <div id="incomesList"></div>
             </div>
 
-            <!-- Fixed Bills with clickable chips (ΔΕΗ, ΟΤΕ, ΕΥΔΑΠ, κλπ) -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🧾 Πάγια & Λογαριασμοί</h3><span class="pill" id="totalBillsPill" style="background:var(--p-butter)">0.00€</span></div>
               <div class="cat-chips" id="billCatChips"></div>
@@ -519,7 +531,6 @@
               <div id="billsList"></div>
             </div>
 
-            <!-- Daily Expenses -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">💳 Καθημερινά Έξοδα</h3><span class="pill" id="totalExpensePill" style="background:var(--p-peach)">0.00€</span></div>
               <div class="cat-chips" id="expCatChips"></div>
@@ -532,14 +543,12 @@
               <div id="expensesList"></div>
             </div>
 
-            <!-- Savings Jars -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🏺 Κουμπαράδες Στόχων</h3><span class="pill" id="totalJarsPill" style="background:var(--p-sky)">0€</span></div>
               <div id="savingsJarsList"></div>
             </div>
           </div>
 
-          <!-- Yearly Summary & Monthly Breakdown -->
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <h3 style="margin:0;">📅 Σύνοψη Έτους (<span id="finYearTitle">2027</span>)</h3>
@@ -659,6 +668,36 @@
     function toISO(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
     let selectedDate = toISO(new Date());
 
+    /* Gentle Notification Sound (Web Audio API) */
+    let audioCtx = null;
+    function unlockAudio(){
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        if(!audioCtx) audioCtx = new AC();
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+      } catch(e){}
+    }
+    document.addEventListener('pointerdown', unlockAudio, { once: true });
+
+    function playNotifSound(){
+      try {
+        unlockAudio();
+        if(!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const notes = [659.25, 880.0]; // Soft E5 -> A5 chime
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.13 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.13 + 0.45);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.13); osc.stop(now + idx * 0.13 + 0.48);
+        });
+      } catch(e){}
+    }
+
     const dailyQuotesEN = [
       "Small steps every day add up to big results.","Do something today that your future self will thank you for.",
       "Calm mind brings inner strength and self-confidence.","Progress, not perfection.",
@@ -767,7 +806,7 @@
       clearTimeout(saveTimer);
       saveTimer = setTimeout(()=>{
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-        catch(e) { showToast('Μνήμη γεμάτη','Διέγραψε μερικές παλιές φωτογραφίες ή κάνε Backup.'); }
+        catch(e) { showToast('Μνήμη γεμάτη','Διέγραψε μερικές παλιές φωτογραφίες ή κάνε Backup.', true); }
       }, 150);
     }
 
@@ -814,9 +853,36 @@
     function shiftSelectedDate(d){ const dt=new Date(selectedDate+'T00:00:00'); dt.setDate(dt.getDate()+d); selectedDate=toISO(dt); renderActiveTab(); refreshPageDecorAndCanvas(); }
     function resetSelectedDate(){ selectedDate=toISO(new Date()); renderActiveTab(); refreshPageDecorAndCanvas(); }
 
-    function showToast(title,body){ const s=document.getElementById('toastStack'),el=document.createElement('div'); el.className='toast'; el.innerHTML=`<strong>${title}</strong><div style="color:var(--muted);margin-top:2px;">${body}</div>`; s.appendChild(el); setTimeout(()=>el.remove(),5000); }
-    function sendNotification(t,b){ showToast(t,b); if('Notification' in window && Notification.permission==='granted') new Notification(t,{body:b}); }
-    function enableNotifications(){ if(!('Notification' in window)){ showToast('Ειδοποιήσεις','Ενεργές εντός εφαρμογής.'); return; } Notification.requestPermission().then(p=>{ if(p==='granted'){ document.getElementById('notifBtn').classList.add('notif-on'); sendNotification('vyora.','Ενεργοποιήθηκαν οι ειδοποιήσεις.'); } else showToast('Ειδοποιήσεις','Ενεργές εντός εφαρμογής.'); }); }
+    /* Notifications with Close X + Sound */
+    function showToast(title, body, withSound=false){
+      const s=document.getElementById('toastStack'), el=document.createElement('div');
+      el.className='toast';
+      el.innerHTML=`<button class="toast-close" onclick="this.parentElement.remove()" title="Κλείσιμο">✕</button><strong>${title}</strong><div style="color:var(--muted);margin-top:2px;">${body}</div>`;
+      s.appendChild(el);
+      if(withSound) playNotifSound();
+      setTimeout(()=>{ if(el.parentElement) el.remove(); }, 8000);
+    }
+    function sendNotification(t, b){
+      showToast(t, b, true);
+      if('Notification' in window && Notification.permission==='granted'){
+        try { new Notification(t, { body: b }); } catch(e){}
+      }
+    }
+    function enableNotifications(){
+      unlockAudio();
+      const btn = document.getElementById('notifBtn');
+      if(!('Notification' in window)){
+        btn.classList.add('notif-on');
+        showToast('🔔 Ειδοποιήσεις Ενεργές', 'Θα ακούς ήχο και θα βλέπεις ειδοποιήσεις μέσα στο vyora.', true);
+        return;
+      }
+      Notification.requestPermission().then(p=>{
+        btn.classList.add('notif-on');
+        if(p==='granted') sendNotification('🔔 vyora. Ειδοποιήσεις', 'Ενεργοποιήθηκαν με ήχο για fasting, focus timer & ραντεβού.');
+        else showToast('🔔 Ειδοποιήσεις Ενεργές', 'Θα βλέπεις ειδοποιήσεις με ήχο εντός εφαρμογής.', true);
+      });
+    }
+    if('Notification' in window && Notification.permission==='granted') document.getElementById('notifBtn').classList.add('notif-on');
 
     function toggleCreativeDock(){ const d=document.getElementById('creativeDock'),f=document.getElementById('fabMain'),o=d.classList.toggle('open'); f.classList.toggle('open',o); if(!o){ document.getElementById('stickerDrawer').classList.remove('open'); setTool('select'); } }
     function celebrate(x=innerWidth/2,y=innerHeight/2){ const ic=['✨','🌿','🤍','⭐']; for(let i=0;i<5;i++){ const el=document.createElement('div'); el.className='sparkle'; el.textContent=ic[i%4]; el.style.left=(x+Math.random()*70-35)+'px'; el.style.top=(y+Math.random()*36-18)+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),900); } }
@@ -915,6 +981,7 @@
     function adjustFocus(dm){ if(focusStopwatch)return; focusSec=Math.max(60,focusSec+dm*60); renderFocusClock(); }
     function resetFocusTimer(){ focusRunning=false; clearInterval(focusInterval); focusSec=focusStopwatch?0:focusInitial; document.getElementById('focusStartBtn').textContent='▶ Έναρξη'; renderFocusClock(); }
     function toggleFocusTimer(){
+      unlockAudio();
       if(focusRunning){ focusRunning=false; clearInterval(focusInterval); document.getElementById('focusStartBtn').textContent='▶ Συνέχεια'; }
       else {
         focusRunning=true; document.getElementById('focusStartBtn').textContent='⏸ Παύση';
@@ -928,7 +995,7 @@
     function updateCustomWellnessNote(id,v){ const n=data.wellness.customNotes.find(x=>x.id===id); if(n){n.text=v;saveData();} }
     function deleteCustomWellnessNote(id){ data.wellness.customNotes=data.wellness.customNotes.filter(x=>x.id!==id); saveData(); renderWellness(); }
     function updateFastPlan(){ data.wellness.fasting.hours=Number(document.getElementById('fastPlan').value); saveData(); updateFastingUI(); }
-    function startFasting(){ data.wellness.fasting={active:true,startTime:Date.now(),hours:Number(document.getElementById('fastPlan').value),notified:false}; saveData(); updateFastingUI(); showToast('Fasting','Ξεκίνησε!'); }
+    function startFasting(){ unlockAudio(); data.wellness.fasting={active:true,startTime:Date.now(),hours:Number(document.getElementById('fastPlan').value),notified:false}; saveData(); updateFastingUI(); showToast('⏱️ Fasting','Ξεκίνησε! Θα σε ειδοποιήσω με ήχο μόλις ολοκληρωθεί.', true); }
     function stopAndLogFasting(){
       const f=data.wellness.fasting;
       if(f.active&&f.startTime){
@@ -941,14 +1008,38 @@
     function logManualFast(){ const h=prompt(`Ώρες fasting (${formatDateBadge(selectedDate)}):`,'16'); if(!h||isNaN(Number(h)))return; data.wellness.fastHistory.unshift({id:Date.now(),date:selectedDate,startStr:'Χειροκίνητη',endStr:'καταγραφή',durationLabel:`${h}ω 0λ`,target:16,met:Number(h)>=16}); saveData(); renderWellness(); }
     function deleteFastEntry(id){ data.wellness.fastHistory=data.wellness.fastHistory.filter(x=>x.id!==id); saveData(); renderWellness(); }
     function updateFastingUI(){
-      const f=data.wellness.fasting; document.getElementById('fastPlan').value=f.hours||16;
-      const cl=document.getElementById('fastClock'),st=document.getElementById('fastStatusLabel'),ei=document.getElementById('fastEndInfo'),br=document.getElementById('fastProgress');
-      if(!f.active||!f.startTime){ st.textContent='Έτοιμο'; cl.textContent='00:00:00'; ei.textContent='Πάτα «Έναρξη» μετά το τελευταίο σου γεύμα.'; br.style.width='0%'; return; }
+      const f=data.wellness.fasting;
+      if(!f.active||!f.startTime){
+        if(currentTab==='wellness'){
+          document.getElementById('fastPlan').value=f.hours||16;
+          document.getElementById('fastStatusLabel').textContent='Έτοιμο';
+          document.getElementById('fastClock').textContent='00:00:00';
+          document.getElementById('fastEndInfo').textContent='Πάτα «Έναρξη» μετά το τελευταίο σου γεύμα.';
+          document.getElementById('fastProgress').style.width='0%';
+        }
+        return;
+      }
       const tot=f.hours*3600000, end=f.startTime+tot, rem=Math.max(0,end-Date.now());
-      br.style.width=Math.min(100,((Date.now()-f.startTime)/tot)*100).toFixed(1)+'%';
       const ed=new Date(end), es=ed.toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'});
-      if(rem===0){ st.textContent='Ολοκληρώθηκε!'; cl.textContent='00:00:00'; ei.textContent=`Ολοκληρώθηκε στις ${es}!`; if(!f.notified){f.notified=true;saveData();sendNotification('Τέλος Fasting!',`Ολοκλήρωσες ${f.hours} ώρες.`);celebrate();} }
-      else { const h=Math.floor(rem/3600000),m=Math.floor((rem%3600000)/60000),s=Math.floor((rem%60000)/1000); st.textContent='Σε εξέλιξη'; cl.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; ei.textContent=`Τελειώνει στις ${es}`; }
+      if(rem===0 && !f.notified){
+        f.notified=true; saveData();
+        sendNotification('🎉 Τέλος Fasting!',`Μπράβο! Ολοκλήρωσες ${f.hours} ώρες fasting.`);
+        celebrate();
+      }
+      if(currentTab==='wellness'){
+        document.getElementById('fastPlan').value=f.hours||16;
+        document.getElementById('fastProgress').style.width=Math.min(100,((Date.now()-f.startTime)/tot)*100).toFixed(1)+'%';
+        if(rem===0){
+          document.getElementById('fastStatusLabel').textContent='Ολοκληρώθηκε!';
+          document.getElementById('fastClock').textContent='00:00:00';
+          document.getElementById('fastEndInfo').textContent=`Ολοκληρώθηκε στις ${es}!`;
+        } else {
+          const h=Math.floor(rem/3600000),m=Math.floor((rem%3600000)/60000),s=Math.floor((rem%60000)/1000);
+          document.getElementById('fastStatusLabel').textContent='Σε εξέλιξη';
+          document.getElementById('fastClock').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+          document.getElementById('fastEndInfo').textContent=`Τελειώνει στις ${es}`;
+        }
+      }
     }
     function saveCycleLen(){ data.wellness.cycleLength=Number(document.getElementById('cycleLenInput').value)||28; saveData(); renderWellness(); }
     function logPeriodToday(){ const t=toISO(new Date()); if(!data.wellness.periods.includes(t)){data.wellness.periods.unshift(t);data.wellness.periods.sort().reverse();} saveData(); renderWellness(); }
@@ -985,7 +1076,17 @@
       document.getElementById('waterRow').innerHTML=cups;
       document.getElementById('customWellnessList').innerHTML=data.wellness.customNotes.map(n=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="margin:0;">📝 ${n.title}</h3><button class="dock-btn" onclick="deleteCustomWellnessNote(${n.id})">✕</button></div><textarea rows="3" oninput="updateCustomWellnessNote(${n.id},this.value)">${n.text}</textarea></div>`).join('');
     }
-    setInterval(()=>{ if(currentTab==='wellness'&&data.wellness.enabled.fasting&&data.wellness.fasting.active) updateFastingUI(); const n=new Date(),hm=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`; if(n.getSeconds()===0) getDayLog(toISO(n)).schedule.forEach(s=>{ if(s.time===hm) sendNotification('Πρόγραμμα',s.text); }); },1000);
+
+    /* Reliable Background Notification Checker (works on ALL tabs!) */
+    let lastCheckedMin = '';
+    setInterval(()=>{
+      if(data.wellness.enabled.fasting && data.wellness.fasting.active) updateFastingUI();
+      const n=new Date(), hm=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
+      if(hm !== lastCheckedMin){
+        lastCheckedMin = hm;
+        getDayLog(toISO(n)).schedule.forEach(s=>{ if(s.time===hm) sendNotification('⏰ Ώρα για το πρόγραμμά σου', s.text); });
+      }
+    }, 1000);
 
     /* 4. Weekly */
     function addHabit(){ const i=document.getElementById('newHabitInput'); if(!i.value.trim())return; data.habits.push({id:Date.now(),name:i.value.trim(),days:[false,false,false,false,false,false,false]}); i.value=''; saveData(); renderWeekly(); }
@@ -1008,7 +1109,7 @@
         <div class="card"><h3>✨ Εικόνα Εβδομάδας</h3><div style="font-size:14px;line-height:1.8;"><div>⏱️ Καταγραφές Fasting: <b>${(data.wellness.fastHistory||[]).length}</b></div><div>💧 Σημερινό νερό: <b>${tl.water||0}/8 ποτήρια</b></div><div>📖 Daily Reflections: <b>${data.reflections.length}</b></div></div></div>`;
     }
 
-    /* 5. Finances (With Bill Chips: ΔΕΗ, ΟΤΕ, ΕΥΔΑΠ + Yearly Summary) */
+    /* 5. Finances */
     function getFinMonthPrefix(y=finYear,m=finMonth){ return `${y}-${String(m+1).padStart(2,'0')}`; }
     function shiftFinMonth(d){ finMonth+=d; if(finMonth<0){finMonth=11;finYear--;} if(finMonth>11){finMonth=0;finYear++;} renderFinance(); refreshPageDecorAndCanvas(); }
     function jumpFinMonth(m){ finMonth=m; renderFinance(); refreshPageDecorAndCanvas(); viewport.scrollTop=0; }
@@ -1017,9 +1118,9 @@
     function selectBillCat(c){ selectedBillCat=c; renderFinance(); const inp=document.getElementById('billAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
     function selectExpCat(c){ selectedExpCat=c; renderFinance(); const inp=document.getElementById('expAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
 
-    function addIncomeCategory(){ const n=prompt('Νέα κατηγορία εσόδων (π.χ. 📈 Επενδύσεις, 💰 Bonus):'); if(!n||!n.trim())return; if(!data.finance.incomeCategories.includes(n.trim())){ data.finance.incomeCategories.push(n.trim()); selectedIncCat=n.trim(); saveData(); renderFinance(); } }
-    function addBillCategory(){ const n=prompt('Νέος λογαριασμός / πάγιο (π.χ. 🏋️ Γυμναστήριο, 🛡️ Ασφάλεια):'); if(!n||!n.trim())return; if(!data.finance.billCategories.includes(n.trim())){ data.finance.billCategories.push(n.trim()); selectedBillCat=n.trim(); saveData(); renderFinance(); } }
-    function addExpenseCategory(){ const n=prompt('Νέα κατηγορία εξόδων (π.χ. 🐶 Κατοικίδιο, 💅 Ομορφιά):'); if(!n||!n.trim())return; if(!data.finance.categories.includes(n.trim())){ data.finance.categories.push(n.trim()); selectedExpCat=n.trim(); saveData(); renderFinance(); } }
+    function addIncomeCategory(){ const n=prompt('Νέα κατηγορία εσόδων:'); if(!n||!n.trim())return; if(!data.finance.incomeCategories.includes(n.trim())){ data.finance.incomeCategories.push(n.trim()); selectedIncCat=n.trim(); saveData(); renderFinance(); } }
+    function addBillCategory(){ const n=prompt('Νέος λογαριασμός / πάγιο:'); if(!n||!n.trim())return; if(!data.finance.billCategories.includes(n.trim())){ data.finance.billCategories.push(n.trim()); selectedBillCat=n.trim(); saveData(); renderFinance(); } }
+    function addExpenseCategory(){ const n=prompt('Νέα κατηγορία εξόδων:'); if(!n||!n.trim())return; if(!data.finance.categories.includes(n.trim())){ data.finance.categories.push(n.trim()); selectedExpCat=n.trim(); saveData(); renderFinance(); } }
 
     function addIncome(){
       const a=Number(document.getElementById('incAmount').value); if(!a||a<=0)return;
@@ -1059,18 +1160,9 @@
 
     function renderFinance(){
       const mp=getFinMonthPrefix(); document.getElementById('finMonthLabel').textContent=`${monthNames[finMonth]} ${finYear}`;
-
-      document.getElementById('incCatChips').innerHTML =
-        data.finance.incomeCategories.map(c=>`<button class="cat-chip ${c===selectedIncCat?'active':''}" onclick="selectIncCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
-        `<button class="cat-chip add-chip" onclick="addIncomeCategory()">+ Νέα</button>`;
-
-      document.getElementById('billCatChips').innerHTML =
-        data.finance.billCategories.map(c=>`<button class="cat-chip ${c===selectedBillCat?'active':''}" onclick="selectBillCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
-        `<button class="cat-chip add-chip" onclick="addBillCategory()">+ Νέο</button>`;
-
-      document.getElementById('expCatChips').innerHTML =
-        data.finance.categories.map(c=>`<button class="cat-chip ${c===selectedExpCat?'active':''}" onclick="selectExpCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
-        `<button class="cat-chip add-chip" onclick="addExpenseCategory()">+ Νέα</button>`;
+      document.getElementById('incCatChips').innerHTML=data.finance.incomeCategories.map(c=>`<button class="cat-chip ${c===selectedIncCat?'active':''}" onclick="selectIncCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('')+`<button class="cat-chip add-chip" onclick="addIncomeCategory()">+ Νέα</button>`;
+      document.getElementById('billCatChips').innerHTML=data.finance.billCategories.map(c=>`<button class="cat-chip ${c===selectedBillCat?'active':''}" onclick="selectBillCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('')+`<button class="cat-chip add-chip" onclick="addBillCategory()">+ Νέο</button>`;
+      document.getElementById('expCatChips').innerHTML=data.finance.categories.map(c=>`<button class="cat-chip ${c===selectedExpCat?'active':''}" onclick="selectExpCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('')+`<button class="cat-chip add-chip" onclick="addExpenseCategory()">+ Νέα</button>`;
 
       const mInc=data.finance.incomes.filter(i=>(i.date||'').startsWith(mp)), totInc=mInc.reduce((s,i)=>s+i.amount,0);
       const totBills=data.finance.bills.reduce((s,b)=>s+b.amount,0), paidBills=data.finance.bills.filter(b=>b.paidMonths&&b.paidMonths[mp]).reduce((s,b)=>s+b.amount,0);
@@ -1104,7 +1196,6 @@
         return `<div style="padding:12px;background:var(--paper-soft);border-radius:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${j.title}</strong><button class="dock-btn" onclick="deleteJar(${j.id})">✕</button></div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${j.saved}€ / ${j.target}€ (${p}%)</div><div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sage" onclick="addToJar(${j.id},10)">+10€</button><button class="btn btn-sky" onclick="addToJar(${j.id},50)">+50€</button><button class="btn btn-soft" onclick="addCustomToJar(${j.id})">+ Ποσό</button></div></div>`;
       }).join('')||'<p style="font-size:13px;color:var(--muted);">Πάτα «+ Κουμπαράς».</p>';
 
-      /* Yearly Summary */
       document.getElementById('finYearTitle').textContent = finYear;
       let yrInc=0, yrOut=0, rowsHtml='';
       for(let m=0;m<12;m++){
@@ -1122,13 +1213,8 @@
         </tr>`;
       }
       const yrBal = yrInc - yrOut;
-      document.getElementById('finYearPills').innerHTML = `
-        <span class="pill" style="background:var(--p-sage)">Έσοδα: ${yrInc.toFixed(2)}€</span>
-        <span class="pill" style="background:var(--p-peach)">Έξοδα: ${yrOut.toFixed(2)}€</span>
-        <span class="pill" style="background:${yrBal>=0?'var(--p-sky)':'var(--p-blush)'}">Υπόλοιπο: ${yrBal>=0?'+':''}${yrBal.toFixed(2)}€</span>`;
-      document.getElementById('finYearTable').innerHTML = `
-        <thead><tr><th>Μήνας (πάτα για άνοιγμα)</th><th>Έσοδα</th><th>Έξοδα + Πληρ. Πάγια</th><th>Υπόλοιπο</th></tr></thead>
-        <tbody>${rowsHtml}</tbody>`;
+      document.getElementById('finYearPills').innerHTML = `<span class="pill" style="background:var(--p-sage)">Έσοδα: ${yrInc.toFixed(2)}€</span><span class="pill" style="background:var(--p-peach)">Έξοδα: ${yrOut.toFixed(2)}€</span><span class="pill" style="background:${yrBal>=0?'var(--p-sky)':'var(--p-blush)'}">Υπόλοιπο: ${yrBal>=0?'+':''}${yrBal.toFixed(2)}€</span>`;
+      document.getElementById('finYearTable').innerHTML = `<thead><tr><th>Μήνας (πάτα για άνοιγμα)</th><th>Έσοδα</th><th>Έξοδα + Πληρ. Πάγια</th><th>Υπόλοιπο</th></tr></thead><tbody>${rowsHtml}</tbody>`;
     }
 
     /* 6. Just Tell Me */
@@ -1166,7 +1252,7 @@
     function startVoiceIntoTell(){ runVoice(t=>{ document.getElementById('tellInput').value=t; parseNaturalInput(); }); }
     function startVoiceQuick(){ switchTab('tell'); startVoiceIntoTell(); }
 
-    /* 7-10. Memory, Reflection, Smart Rescheduler (With Delete!), Never Forget */
+    /* 7-10. Memory, Reflection, Smart Rescheduler, Never Forget */
     function addMemory(){ const c=document.getElementById('memCat').value,t=document.getElementById('memText').value.trim(); if(!t)return; data.memories.unshift({id:Date.now(),cat:c,text:t,date:new Date().toLocaleDateString('el-GR')}); document.getElementById('memText').value=''; saveData(); renderMemories(); }
     function renderMemories(){ const q=(document.getElementById('memorySearch')?.value||'').toLowerCase(); const f=data.memories.filter(m=>!q||m.text.toLowerCase().includes(q)||m.cat.toLowerCase().includes(q)); document.getElementById('memoryList').innerHTML=f.map(m=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="pill" style="background:var(--p-butter)">${m.cat}</span><small style="color:var(--muted);margin-left:6px;">${m.date}</small><p style="margin-top:6px;">${m.text}</p></div><button class="dock-btn" onclick="deleteMemory(${m.id})">✕</button></div>`).join('')||'<p style="color:var(--muted);font-size:13px;">Δεν βρέθηκαν μνήμες.</p>'; }
     function deleteMemory(id){ data.memories=data.memories.filter(m=>m.id!==id); saveData(); renderMemories(); }
@@ -1242,7 +1328,7 @@
     function toggleVisionStep(sid,e){ const v=getActiveVision(); if(!v)return; const s=v.steps.find(x=>String(x.id)===String(sid)); if(s){s.done=!s.done;if(s.done)celebrate(e.clientX,e.clientY);saveData();renderVision();} }
     function deleteVisionStep(sid,e){ e?.stopPropagation(); const v=getActiveVision(); if(v){v.steps=v.steps.filter(s=>String(s.id)!==String(sid));saveData();renderVision();} }
 
-    /* Drawing Canvas & Stickers */
+    /* Drawing Canvas & Stickers (Seasonal + Aesthetic Arrows + Stick-it Patterns) */
     const canvas=document.getElementById('drawCanvas'), ctx=canvas.getContext('2d'), viewport=document.getElementById('pageViewport');
     const penColors=['#342f2a','#7c6f64','#5c7c65','#b87a82','#c48668','#5c7d99'];
     const markerColors=[{hex:'#fbf0b8',rgba:'rgba(251,240,184,.55)'},{hex:'#f7d8dc',rgba:'rgba(247,216,220,.55)'},{hex:'#d4e8d9',rgba:'rgba(212,232,217,.55)'},{hex:'#f8dccb',rgba:'rgba(248,220,203,.55)'},{hex:'#d4e6f4',rgba:'rgba(212,230,244,.55)'},{hex:'#e4dcf2',rgba:'rgba(228,220,242,.55)'}];
@@ -1263,34 +1349,57 @@
     function loadCanvasForTab(k){ ctx.clearRect(0,0,canvas.width,canvas.height); if(data.drawings[k]){ const im=new Image(); im.onload=()=>ctx.drawImage(im,0,0); im.src=data.drawings[k]; } }
     function clearCurrentCanvas(){ ctx.clearRect(0,0,canvas.width,canvas.height); delete data.drawings[getCurrentPageKey()]; saveData(); }
 
+    const arrowSVGs = [
+      // 0. Soft curved arrow
+      `<svg viewBox="0 0 100 44"><path d="M8 32 Q 48 6 88 22"/><path d="M77 12 L90 22 L76 31"/></svg>`,
+      // 1. Loop-de-loop hand-drawn arrow
+      `<svg viewBox="0 0 100 44"><path d="M8 30 C 32 36, 46 10, 32 10 C 18 10, 34 32, 88 22"/><path d="M78 13 L90 22 L77 31"/></svg>`,
+      // 2. Dashed curved arrow
+      `<svg viewBox="0 0 100 44"><path d="M8 30 Q 48 8 86 24" stroke-dasharray="5 5"/><path d="M76 14 L88 24 L75 32"/></svg>`,
+      // 3. Cute heart arrow
+      `<svg viewBox="0 0 100 44"><path d="M10 22 H86"/><path d="M75 13 L88 22 L75 31"/><path d="M22 22 C18 14, 10 16, 12 22 C10 28, 18 30, 22 22 Z"/></svg>`,
+      // 4. Double-headed arrow
+      `<svg viewBox="0 0 100 44"><path d="M14 22 H86"/><path d="M25 13 L12 22 L25 31"/><path d="M75 13 L88 22 L75 31"/></svg>`,
+      // 5. Wavy aesthetic arrow
+      `<svg viewBox="0 0 100 44"><path d="M8 24 Q 24 10 40 24 T 72 24 L 88 22"/><path d="M77 13 L90 22 L77 31"/></svg>`,
+      // 6. Down-right corner arrow
+      `<svg viewBox="0 0 100 44"><path d="M14 8 V24 Q14 32 22 32 H86"/><path d="M75 23 L88 32 L75 40"/></svg>`,
+      // 7. Feathered boho arrow
+      `<svg viewBox="0 0 100 44"><path d="M14 22 H88"/><path d="M77 13 L90 22 L77 31"/><path d="M10 14 L18 22 L10 30"/><path d="M18 14 L26 22 L18 30"/></svg>`
+    ];
+
     const stickerLibrary={
+      seasonal:['🌸','🌷','🌼','🦋','🐣','🌈','☀️','🏖️','🌊','🍉','🍦','🕶️','🌴','🐚','🍂','🍁','🎃','🍄','🌰','🧣','☕','❄️','⛄','🎄','🎅','🎁','🥂','🎆','💘','🌹','🌻','🧺','🍓','🍋','🌙','⭐'],
       faces:['😊','🥰','😍','😌','🥹','🥳','😎','🤩','🤗','😇','😴','🥱','🤔','😅','😂','🤣','😉','🤭','🫠','😮‍💨','😤','🥺','😭','🤯','🥶','🥵','🤒','🫶','🙌','👏','👍','✌️','🤞','🙏','💃','🕺'],
-      emojis:['✨','🤍','🤎','💚','🩵','💛','🩷','❤️','🌿','🌸','🌼','🌻','🌷','🍀','☀️','🌙','⭐','☁️','🌈','🦋','🐝','🕊️','🌊','🔥','💫','🫧','🎀','🧸','🎈','🎉','🎁','💌','📌','💡','🎯','✅','💎','👑','✈️','🏖️','⛰️','🏡'],
-      lifestyle:['☕','🍵','🧋','🥐','🥞','🥑','🥗','🍓','🍒','🍋','🍰','🥂','💧','🧘‍♀️','🏃‍♀️','💪','🚲','📚','💻','🎨','🎧','🛍️','🚗','🎬','🎵','🧴','💅','🛁','📅','⏰','📝','💼','💰','🎓','⏱️','🕯️'],
-      quotes:[{text:'✨ You got this',bg:'#fae8dc'},{text:'🌿 Slow & steady',bg:'#e4efe6'},{text:'🤍 Self-care day',bg:'#f6e6e8'},{text:'☀️ Good energy',bg:'#faf1d2'},{text:'☕ Coffee first',bg:'#f2ede4'},{text:'🎯 Focus mode',bg:'#e4eef5'},{text:'💧 Stay hydrated',bg:'#e4eef5'},{text:'✅ Done & proud',bg:'#e4efe6'}],
-      washi:[{label:'Sage Tape',bg:'repeating-linear-gradient(45deg,#c9decb,#c9decb 8px,#e4f0e6 8px,#e4f0e6 16px)'},{label:'Blush Tape',bg:'repeating-linear-gradient(-45deg,#efd0d5,#efd0d5 8px,#f9e8eb 8px,#f9e8eb 16px)'},{label:'Peach Tape',bg:'repeating-linear-gradient(45deg,#f5d4c1,#f5d4c1 8px,#fbe9de 8px,#fbe9de 16px)'},{label:'Butter Tape',bg:'linear-gradient(90deg,#f8ecbd,#fcf5d9)'},{label:'Sky Tape',bg:'repeating-linear-gradient(90deg,#cbe0ee,#cbe0ee 10px,#e5f0f7 10px,#e5f0f7 20px)'},{label:'Linen Tape',bg:'linear-gradient(90deg,#e5dcd0,#f2ece3)'}]
+      emojis:['✨','🤍','🤎','💚','🩵','💛','🩷','❤️','🌿','🍀','☁️','🐝','🕊️','🔥','💫','🫧','🎀','🧸','🎈','🎉','💌','📌','💡','🎯','✅','💎','👑','✈️','⛰️','🏡'],
+      lifestyle:['☕','🍵','🧋','🥐','🥞','🥑','🥗','🍒','🍰','💧','🧘‍♀️','🏃‍♀️','💪','🚲','📚','💻','🎨','🎧','🛍️','🚗','🎬','🎵','🧴','💅','🛁','📅','⏰','📝','💼','💰','🎓','⏱️','🕯️'],
+      quotes:[{text:'✨ You got this',bg:'#fae8dc'},{text:'🌿 Slow & steady',bg:'#e4efe6'},{text:'🤍 Self-care day',bg:'#f6e6e8'},{text:'☀️ Good energy',bg:'#faf1d2'},{text:'☕ Coffee first',bg:'#f2ede4'},{text:'🎯 Focus mode',bg:'#e4eef5'},{text:'💧 Stay hydrated',bg:'#e4eef5'},{text:'✅ Done & proud',bg:'#e4efe6'}]
     };
     const stickyColors=['#faf1d2','#e4efe6','#f6e6e8','#fae8dc','#e4eef5','#ffffff'];
+    const arrowColors=['#332e29','#8c7560','#4c735b','#b86d57','#4c708a','#a86472'];
 
-    function toggleStickerDrawer(){ const d=document.getElementById('stickerDrawer'); d.classList.toggle('open'); if(d.classList.contains('open')) renderStickerCategory('faces',document.querySelector('.sticker-tab-btn')); }
+    function toggleStickerDrawer(){ const d=document.getElementById('stickerDrawer'); d.classList.toggle('open'); if(d.classList.contains('open')) renderStickerCategory('seasonal',document.querySelector('.sticker-tab-btn')); }
     function renderStickerCategory(cat,btn){
       document.querySelectorAll('.sticker-tab-btn').forEach(b=>b.classList.remove('active')); if(btn)btn.classList.add('active');
-      const g=document.getElementById('stickerGrid'); g.className='sticker-grid'+((cat==='quotes'||cat==='washi')?' wide':'');
-      if(cat==='faces'||cat==='emojis'||cat==='lifestyle') g.innerHTML=stickerLibrary[cat].map(em=>`<button class="sticker-pick" onclick="placeSticker('emoji','${em}')">${em}</button>`).join('');
+      const g=document.getElementById('stickerGrid'); g.className='sticker-grid'+((cat==='quotes'||cat==='arrows')?' wide':'');
+      if(cat==='seasonal'||cat==='faces'||cat==='emojis'||cat==='lifestyle') g.innerHTML=stickerLibrary[cat].map(em=>`<button class="sticker-pick" onclick="placeSticker('emoji','${em}')">${em}</button>`).join('');
       else if(cat==='quotes') g.innerHTML=stickerLibrary.quotes.map((q,i)=>`<button class="sticker-pick quote-pick" style="background:${q.bg}" onclick="placeQuoteSticker(${i})">${q.text}</button>`).join('');
-      else g.innerHTML=stickerLibrary.washi.map((w,i)=>`<button class="sticker-pick tape-pick" style="background:${w.bg}" onclick="placeWashi(${i})">${w.label}</button>`).join('');
+      else if(cat==='arrows') g.innerHTML=arrowSVGs.map((svg,i)=>`<button class="sticker-pick arrow-pick" onclick="placeArrow(${i})">${svg}</button>`).join('');
     }
     function getTabDecors(){ const k=getCurrentPageKey(); if(!data.decors[k])data.decors[k]=[]; return data.decors[k]; }
     function spawnCoords(){ return {x:90+Math.floor(Math.random()*140),y:(viewport.scrollTop||0)+90+Math.floor(Math.random()*100)}; }
     function placeSticker(type,val){ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type,x:p.x,y:p.y,text:val,scale:1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
     function placeQuoteSticker(i){ const q=stickerLibrary.quotes[i],p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'sticker',x:p.x,y:p.y,text:q.text,bg:q.bg,scale:1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
-    function placeWashi(i){ const w=stickerLibrary.washi[i],p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'washi',x:p.x,y:p.y,bg:w.bg,scale:1,rot:-3}); selectedDecorId=id; saveData(); renderDecors(); }
-    function addStickyNote(){ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'sticky',x:p.x,y:p.y,text:'Μικρή σημείωση...',bg:'#faf1d2',style:'plain',scale:1,rot:-1}); selectedDecorId=id; saveData(); renderDecors(); }
+    function placeArrow(i){ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'arrow',svgIndex:i,color:'#8c7560',x:p.x,y:p.y,scale:1.1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
+    function addStickyNote(){ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'sticky',x:p.x,y:p.y,text:'Μικρή σημείωση...',bg:'#faf1d2',style:'plain',pattern:'solid',scale:1,rot:-1}); selectedDecorId=id; saveData(); renderDecors(); }
     function addPolaroid(e){ const f=e.target.files[0]; if(!f)return; compressImage(f,480,url=>{ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'polaroid',x:p.x,y:p.y,img:url,caption:'My moment',scale:1,rot:2}); selectedDecorId=id; saveData(); renderDecors(); e.target.value=''; }); }
-    function scaleDecor(id,d,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.scale=Math.max(.5,Math.min(2.4,(it.scale||1)+d));saveData();renderDecors();} }
+
+    function scaleDecor(id,d,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.scale=Math.max(.5,Math.min(2.6,(it.scale||1)+d));saveData();renderDecors();} }
     function rotateDecor(id,d,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.rot=(it.rot||0)+d;saveData();renderDecors();} }
     function setStickyBg(id,bg,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.bg=bg;saveData();renderDecors();} }
-    function cycleStickyStyle(id,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(!it)return; const st=['plain','pin','tape']; it.style=st[(st.indexOf(it.style||'plain')+1)%3]; saveData(); renderDecors(); }
+    function setArrowColor(id,c,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.color=c;saveData();renderDecors();} }
+    function cycleStickyStyle(id,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(!it)return; const st=['plain','pin','tape','clip']; it.style=st[(st.indexOf(it.style||'plain')+1)%st.length]; saveData(); renderDecors(); }
+    function cycleStickyPattern(id,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(!it)return; const pats=['solid','lined','grid','dots','stripes']; it.pattern=pats[(pats.indexOf(it.pattern||'solid')+1)%pats.length]; saveData(); renderDecors(); }
 
     viewport.addEventListener('mousedown',e=>{ if(!e.target.closest('.decor-item')&&selectedDecorId!==null){selectedDecorId=null;renderDecors();} });
     function renderDecors(){
@@ -1299,13 +1408,22 @@
         const el=document.createElement('div');
         el.className='decor-item'+(item.id===selectedDecorId?' selected':'');
         el.style.left=item.x+'px'; el.style.top=item.y+'px'; el.style.transform=`scale(${item.scale||1}) rotate(${item.rot||0}deg)`;
-        const extra=item.type==='sticky'?`<span style="width:1px;height:14px;background:var(--line);margin:0 2px;"></span>${stickyColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setStickyBg(${item.id},'${c}',event)"></button>`).join('')}<button class="ctrl-btn" onclick="cycleStickyStyle(${item.id},event)">📌</button>`:'';
-        const ctrls=`<div class="decor-controls"><button class="ctrl-btn" onclick="scaleDecor(${item.id},-.15,event)">−</button><button class="ctrl-btn" onclick="scaleDecor(${item.id},.15,event)">+</button><button class="ctrl-btn" onclick="rotateDecor(${item.id},-8,event)">↺</button><button class="ctrl-btn" onclick="rotateDecor(${item.id},8,event)">↻</button>${extra}<button class="ctrl-btn del" onclick="deleteDecor(${item.id},event)">✕</button></div>`;
-        if(item.type==='sticky'){ el.classList.add('sticky-note','style-'+(item.style||'plain')); el.style.background=item.bg||'#faf1d2'; el.innerHTML=ctrls+`<textarea oninput="updateDecorText(${item.id},this.value)">${item.text}</textarea>`; }
+
+        let extra='';
+        if(item.type==='sticky'){
+          extra=`<span style="width:1px;height:14px;background:var(--line);margin:0 2px;"></span>${stickyColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setStickyBg(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}<button class="ctrl-btn" onclick="cycleStickyPattern(${item.id},event)" title="Σχέδιο (Ριγέ / Τετράγωνα / Κουκκίδες)">▦</button><button class="ctrl-btn" onclick="cycleStickyStyle(${item.id},event)" title="Καρφίτσα / Ταινία / Συνδετήρας">📌</button>`;
+        } else if(item.type==='arrow'){
+          extra=`<span style="width:1px;height:14px;background:var(--line);margin:0 2px;"></span>${arrowColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setArrowColor(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}`;
+        }
+
+        const ctrls=`<div class="decor-controls"><button class="ctrl-btn" onclick="scaleDecor(${item.id},-.15,event)">−</button><button class="ctrl-btn" onclick="scaleDecor(${item.id},.15,event)">+</button><button class="ctrl-btn" onclick="rotateDecor(${item.id},-15,event)">↺</button><button class="ctrl-btn" onclick="rotateDecor(${item.id},15,event)">↻</button>${extra}<button class="ctrl-btn del" onclick="deleteDecor(${item.id},event)">✕</button></div>`;
+
+        if(item.type==='sticky'){ el.classList.add('sticky-note','style-'+(item.style||'plain'),'pat-'+(item.pattern||'solid')); el.style.backgroundColor=item.bg||'#faf1d2'; el.innerHTML=ctrls+`<textarea oninput="updateDecorText(${item.id},this.value)">${item.text}</textarea>`; }
         else if(item.type==='sticker'){ el.classList.add('sticker-badge'); el.style.background=item.bg||'#fae8dc'; el.innerHTML=ctrls+item.text; }
         else if(item.type==='emoji'){ el.classList.add('emoji-sticker'); el.innerHTML=ctrls+item.text; }
-        else if(item.type==='washi'){ el.classList.add('washi-tape'); el.style.background=item.bg; el.innerHTML=ctrls; }
+        else if(item.type==='arrow'){ el.classList.add('arrow-sticker'); el.innerHTML=ctrls+(arrowSVGs[item.svgIndex||0]||arrowSVGs[0]); el.querySelector('svg').style.stroke=item.color||'#8c7560'; }
         else if(item.type==='polaroid'){ el.classList.add('polaroid'); el.innerHTML=ctrls+`<img src="${item.img}" /><input value="${item.caption}" oninput="updateDecorCaption(${item.id},this.value)" />`; }
+
         el.addEventListener('click',e=>{ e.stopPropagation(); if(selectedDecorId!==item.id){selectedDecorId=item.id;renderDecors();} });
         makeDraggable(el,item); layer.appendChild(el);
       });
