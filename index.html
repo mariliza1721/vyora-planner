@@ -48,7 +48,6 @@
     .palette-item.active { border-color:var(--ink); background:var(--paper); }
     .palette-swatch { width:18px; height:18px; border-radius:50%; flex-shrink:0; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.15); }
 
-    /* Toast Notifications with Close X */
     .toast-stack { position:fixed; top:62px; right:58px; z-index:160; display:flex; flex-direction:column; gap:8px; max-width:330px; }
     .toast { background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:14px; padding:12px 34px 12px 14px; box-shadow:0 14px 34px rgba(0,0,0,.12); font-size:13px; animation:slideIn .25s ease; position:relative; }
     .toast-close { position:absolute; top:8px; right:8px; width:22px; height:22px; border-radius:50%; border:none; background:var(--paper-soft); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
@@ -79,6 +78,7 @@
     .color-dot { width:20px; height:20px; border-radius:50%; border:2px solid rgba(0,0,0,.08); cursor:pointer; }
     .color-dot.active { border-color:var(--ink); transform:scale(1.18); }
 
+    /* Sticker & Sticky-Shape Drawers */
     .sticker-drawer { position:fixed; bottom:86px; right:62px; width:355px; max-width:calc(100vw - 30px); background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 45px rgba(0,0,0,.14); padding:12px; z-index:95; display:none; }
     .sticker-drawer.open { display:block; }
     .sticker-tabs { display:flex; gap:5px; margin-bottom:10px; border-bottom:1px solid var(--line); padding-bottom:8px; flex-wrap:wrap; }
@@ -86,6 +86,10 @@
     .sticker-tab-btn.active { background:var(--accent); color:#fff; }
     .sticker-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:5px; max-height:240px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
     .sticker-grid.wide { grid-template-columns:repeat(2,1fr); }
+    .sticky-shape-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+    .sticky-shape-btn { border:1px solid var(--line); background:var(--paper-soft); border-radius:14px; padding:8px 6px 6px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; font-weight:600; color:var(--ink); transition:.15s; }
+    .sticky-shape-btn:hover { background:var(--accent-soft); border-color:var(--accent); transform:translateY(-1px); }
+    .sticky-shape-btn svg { width:56px; height:48px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.08)); }
     .sticker-pick { border:1px solid transparent; background:var(--paper-soft); border-radius:10px; padding:7px 4px; cursor:pointer; font-size:22px; display:flex; align-items:center; justify-content:center; color:var(--ink); }
     .sticker-pick:hover { background:var(--accent-soft); }
     .sticker-pick.quote-pick { font-family:'Caveat',cursive; font-size:17px; padding:7px 10px; border-radius:999px; }
@@ -100,22 +104,38 @@
     #decorLayer { position:absolute; inset:0; pointer-events:none; z-index:20; }
     .decor-item { position:absolute; pointer-events:auto; cursor:grab; user-select:none; touch-action:none; transform-origin:center; }
     .decor-item.selected { outline:1.5px dashed var(--accent); outline-offset:6px; z-index:35; }
-    .decor-controls { position:absolute; top:-42px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.96); border:1px solid var(--line); border-radius:999px; padding:4px 7px; display:none; align-items:center; gap:4px; box-shadow:0 8px 20px rgba(0,0,0,.12); white-space:nowrap; z-index:40; }
+    .decor-controls { position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%); background:rgba(255,255,255,.97); border:1px solid var(--line); border-radius:16px; padding:5px 8px; display:none; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px; max-width:260px; width:max-content; box-shadow:0 8px 20px rgba(0,0,0,.12); z-index:40; }
     .decor-item.selected .decor-controls { display:flex; }
     .ctrl-btn { width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:var(--paper-soft); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
     .ctrl-btn.del { background:#332e29; color:#fff; border-color:#332e29; }
     .mini-swatch { width:15px; height:15px; border-radius:50%; border:1px solid rgba(0,0,0,.18); cursor:pointer; }
 
-    /* Stick-it Notes with Styles + Patterns! */
-    .sticky-note { width:190px; min-height:132px; background-color:var(--p-butter); padding:15px 12px 12px; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,.09); position:relative; }
-    .sticky-note.style-pin::before { content:'📌'; position:absolute; top:-12px; left:50%; transform:translateX(-50%); font-size:18px; }
-    .sticky-note.style-tape::before { content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg); width:68px; height:18px; background:rgba(255,255,255,.68); border:1px solid rgba(0,0,0,.06); }
-    .sticky-note.style-clip::before { content:'📎'; position:absolute; top:-13px; right:14px; font-size:19px; transform:rotate(12deg); }
-    .sticky-note.pat-lined { background-image:repeating-linear-gradient(transparent, transparent 22px, rgba(51,46,41,.14) 23px); }
-    .sticky-note.pat-grid { background-image:linear-gradient(rgba(51,46,41,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(51,46,41,.09) 1px, transparent 1px); background-size:16px 16px; }
-    .sticky-note.pat-dots { background-image:radial-gradient(rgba(51,46,41,.2) 1.2px, transparent 1.2px); background-size:14px 14px; }
-    .sticky-note.pat-stripes { background-image:repeating-linear-gradient(-45deg, rgba(255,255,255,.28), rgba(255,255,255,.28) 8px, transparent 8px, transparent 16px); }
-    .sticky-note textarea { width:100%; height:102px; border:none; background:transparent; resize:none; font-family:'Caveat',cursive; font-size:20px; color:#3d3528; outline:none; line-height:23px; }
+    /* Shaped SVG Stick-it Notes */
+    .sticky-note { position:absolute; filter:drop-shadow(0 8px 14px rgba(0,0,0,.10)); }
+    .sticky-note .sticky-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; display:block; overflow:visible; }
+    .sticky-note.style-pin::before { content:'📌'; position:absolute; top:-8px; left:50%; transform:translateX(-50%); font-size:18px; z-index:4; pointer-events:none; }
+    .sticky-note.style-tape::before { content:''; position:absolute; top:-6px; left:50%; transform:translateX(-50%) rotate(-2deg); width:64px; height:16px; background:rgba(255,255,255,.72); border:1px solid rgba(0,0,0,.07); z-index:4; pointer-events:none; }
+    .sticky-note.style-clip::before { content:'📎'; position:absolute; top:-9px; right:26px; font-size:19px; transform:rotate(12deg); z-index:4; pointer-events:none; }
+    .sticky-note textarea { position:absolute; z-index:2; width:auto; height:auto; border:none; background:transparent; resize:none; font-family:'Caveat',cursive; font-size:19px; color:#3d3528; outline:none; line-height:1.18; padding:0; }
+
+    .sticky-note.shape-rect { width:192px; height:168px; }
+    .sticky-note.shape-rect textarea { top:18px; right:18px; bottom:18px; left:18px; text-align:left; }
+    .sticky-note.shape-flower { width:218px; height:218px; }
+    .sticky-note.shape-flower textarea { top:54px; right:52px; bottom:54px; left:52px; text-align:center; }
+    .sticky-note.shape-leaf { width:210px; height:210px; }
+    .sticky-note.shape-leaf textarea { top:48px; right:44px; bottom:50px; left:44px; text-align:center; }
+    .sticky-note.shape-heart { width:216px; height:206px; }
+    .sticky-note.shape-heart textarea { top:54px; right:48px; bottom:60px; left:48px; text-align:center; }
+    .sticky-note.shape-cloud { width:232px; height:176px; }
+    .sticky-note.shape-cloud textarea { top:52px; right:38px; bottom:32px; left:38px; text-align:center; }
+    .sticky-note.shape-circle { width:198px; height:198px; }
+    .sticky-note.shape-circle textarea { top:42px; right:38px; bottom:42px; left:38px; text-align:center; }
+    .sticky-note.shape-arch { width:192px; height:212px; }
+    .sticky-note.shape-arch textarea { top:48px; right:26px; bottom:20px; left:26px; text-align:center; }
+    .sticky-note.shape-bubble { width:212px; height:182px; }
+    .sticky-note.shape-bubble textarea { top:26px; right:28px; bottom:50px; left:28px; text-align:center; }
+    .sticky-note.shape-scallop { width:216px; height:178px; }
+    .sticky-note.shape-scallop textarea { top:28px; right:30px; bottom:28px; left:30px; text-align:center; }
 
     .sticker-badge { padding:6px 14px; border-radius:999px; border:1px solid rgba(0,0,0,.07); font-family:'Caveat',cursive; font-size:21px; box-shadow:0 6px 14px rgba(0,0,0,.05); white-space:nowrap; }
     .emoji-sticker { font-size:40px; line-height:1; filter:drop-shadow(0 3px 6px rgba(0,0,0,.08)); }
@@ -334,7 +354,7 @@
         </div>
         <div class="color-palette" id="colorPalette"></div>
         <div class="dock-row" style="border-top:1px solid var(--line);padding-top:8px;">
-          <button class="dock-btn" onclick="addStickyNote()">Stick-it</button>
+          <button class="dock-btn" onclick="toggleStickyDrawer()">Stick-it</button>
           <button class="dock-btn" onclick="toggleStickerDrawer()">Stickers</button>
           <button class="dock-btn" onclick="document.getElementById('photoUpload').click()">Φωτό</button>
           <button class="dock-btn" onclick="clearCurrentCanvas()">Καθαρισμός</button>
@@ -345,7 +365,20 @@
       </button>
     </div>
 
-    <!-- Sticker Drawer (Seasonal + Cute Arrows + No Washi) -->
+    <!-- Sticky Note Shape Picker Drawer -->
+    <div class="sticker-drawer" id="stickyDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:13px;">Διάλεξε σχήμα &amp; χρώμα Stick-it</strong>
+        <button class="dock-btn" onclick="toggleStickyDrawer()">✕</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line);">
+        <span style="font-size:11px;color:var(--muted);font-weight:600;">Χρώμα:</span>
+        <div id="newStickyColorRow" style="display:flex;gap:6px;align-items:center;"></div>
+      </div>
+      <div class="sticky-shape-grid" id="stickyShapeGrid"></div>
+    </div>
+
+    <!-- Sticker Drawer -->
     <div class="sticker-drawer" id="stickerDrawer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <strong style="font-size:13px;">Stickers (πάτα πάνω για μέγεθος/χρώμα)</strong>
@@ -434,7 +467,7 @@
                 <div id="todayTasksList"></div>
               </div>
               <div class="card">
-                <h3>Daily Check-in (Ενέργεια & Κίνηση)</h3>
+                <h3>Daily Check-in (Ενέργεια &amp; Κίνηση)</h3>
                 <label style="font-size:12px;color:var(--muted);">Επίπεδο Ενέργειας: <b id="energyVal">7</b>/10</label>
                 <input type="range" min="1" max="10" value="7" id="energyRange" oninput="saveDayMeta()" style="width:100%;margin:6px 0 10px;" />
                 <input type="text" id="activityInput" placeholder="Σωματική δραστηριότητα (π.χ. Pilates, περπάτημα)" oninput="saveDayMeta()" />
@@ -446,7 +479,7 @@
         <!-- 3. WELLNESS -->
         <section class="page-section" id="tab-wellness">
           <div class="spread-header">
-            <div><div class="spread-title">Υγεία & Προσωπική Φροντίδα</div><div class="spread-sub">Επίλεξε ενότητες, δες το ιστορικό fasting και τις προηγούμενες ημέρες</div></div>
+            <div><div class="spread-title">Υγεία &amp; Προσωπική Φροντίδα</div><div class="spread-sub">Επίλεξε ενότητες, δες το ιστορικό fasting και τις προηγούμενες ημέρες</div></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <div class="date-nav"><button onclick="shiftSelectedDate(-1)">←</button><span class="date-label" id="wellDateLabel">Σήμερα</span><button onclick="shiftSelectedDate(1)">→</button><button onclick="resetSelectedDate()">Σήμερα</button></div>
               <button class="btn btn-soft" onclick="addCustomWellnessNote()">+ Νέα Σημείωση</button>
@@ -461,7 +494,7 @@
               <div class="big-clock" id="fastClock">00:00:00</div>
               <div id="fastEndInfo" style="font-size:13px;color:var(--muted);margin-bottom:8px;">Πάτα «Έναρξη» μετά το τελευταίο σου γεύμα.</div>
               <div class="progress-bar"><div class="progress-fill" id="fastProgress" style="width:0%"></div></div>
-              <div style="display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap;"><button class="btn btn-accent" onclick="startFasting()">▶ Έναρξη</button><button class="btn btn-soft" onclick="stopAndLogFasting()">⏹ Λήξη & Καταγραφή</button><button class="btn btn-sage" onclick="logManualFast()">+ Παλαιότερη μέρα</button></div>
+              <div style="display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap;"><button class="btn btn-accent" onclick="startFasting()">▶ Έναρξη</button><button class="btn btn-soft" onclick="stopAndLogFasting()">⏹ Λήξη &amp; Καταγραφή</button><button class="btn btn-sage" onclick="logManualFast()">+ Παλαιότερη μέρα</button></div>
               <h3 style="margin-top:8px;">Ιστορικό Fasting</h3><div id="fastHistoryList"></div>
             </div>
             <div class="card" id="mod-period">
@@ -487,7 +520,7 @@
 
         <!-- 4. WEEKLY -->
         <section class="page-section" id="tab-weekly">
-          <div class="spread-header"><div><div class="spread-title">Εβδομάδα — Habit Tracker & Σύνοψη</div><div class="spread-sub">Συνήθειες Δευτέρα–Κυριακή & αυτόματη εβδομαδιαία εικόνα</div></div></div>
+          <div class="spread-header"><div><div class="spread-title">Εβδομάδα — Habit Tracker &amp; Σύνοψη</div><div class="spread-sub">Συνήθειες Δευτέρα–Κυριακή &amp; αυτόματη εβδομαδιαία εικόνα</div></div></div>
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
               <h3 style="margin:0;">🌿 Weekly Habit Tracker</h3>
@@ -501,7 +534,7 @@
         <!-- 5. FINANCES -->
         <section class="page-section" id="tab-finance">
           <div class="spread-header">
-            <div><div class="spread-title">Οικονομικά & Προϋπολογισμός</div><div class="spread-sub">Πάτα κατηγορία, γράψε ποσό & δες σύνολα μήνα και έτους</div></div>
+            <div><div class="spread-title">Οικονομικά &amp; Προϋπολογισμός</div><div class="spread-sub">Πάτα κατηγορία, γράψε ποσό &amp; δες σύνολα μήνα και έτους</div></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <div class="date-nav"><button onclick="shiftFinMonth(-1)">←</button><span class="date-label" id="finMonthLabel">Ιανουάριος 2027</span><button onclick="shiftFinMonth(1)">→</button></div>
               <button class="btn btn-soft" onclick="addSavingsJar()">+ Κουμπαράς</button>
@@ -521,7 +554,7 @@
             </div>
 
             <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🧾 Πάγια & Λογαριασμοί</h3><span class="pill" id="totalBillsPill" style="background:var(--p-butter)">0.00€</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🧾 Πάγια &amp; Λογαριασμοί</h3><span class="pill" id="totalBillsPill" style="background:var(--p-butter)">0.00€</span></div>
               <div class="cat-chips" id="billCatChips"></div>
               <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin-bottom:12px;">
                 <input type="number" id="billAmount" placeholder="Ποσό (€)" min="0" step="0.5" onkeydown="if(event.key==='Enter') addBill()" />
@@ -596,7 +629,7 @@
 
         <!-- 8. DAILY REFLECTION -->
         <section class="page-section" id="tab-reflect">
-          <div class="spread-header"><div><div class="spread-title">Daily Reflection — Πώς ήταν η ημέρα σου;</div><div class="spread-sub">Βραδινός αναστοχασμός & ιστορικό όλων των προηγούμενων ημερών</div></div></div>
+          <div class="spread-header"><div><div class="spread-title">Daily Reflection — Πώς ήταν η ημέρα σου;</div><div class="spread-sub">Βραδινός αναστοχασμός &amp; ιστορικό όλων των προηγούμενων ημερών</div></div></div>
           <div class="grid-2">
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;"><h3 style="margin:0;">✍️ Νέα Καταχώρηση</h3><input type="date" id="refDateInput" style="max-width:155px;padding:6px 10px;" /></div>
@@ -621,7 +654,7 @@
 
         <!-- 10. NEVER FORGET -->
         <section class="page-section" id="tab-never">
-          <div class="spread-header"><div><div class="spread-title">Never Forget — Δεν ξεχνάς τίποτα</div><div class="spread-sub">Γενέθλια, επέτειοι, συνδρομές, λογαριασμοί & προθεσμίες</div></div></div>
+          <div class="spread-header"><div><div class="spread-title">Never Forget — Δεν ξεχνάς τίποτα</div><div class="spread-sub">Γενέθλια, επέτειοι, συνδρομές, λογαριασμοί &amp; προθεσμίες</div></div></div>
           <div class="card">
             <div class="grid-2" style="margin-bottom:8px;"><input type="text" id="nfTitle" placeholder="π.χ. Γενέθλια Μαρίας" /><input type="date" id="nfDate" /></div>
             <div style="display:flex;gap:8px;"><select id="nfType"><option>🎂 Γενέθλια / Επέτειος</option><option>💳 Συνδρομή / Λογαριασμός</option><option>⏰ Προθεσμία</option></select><button class="btn" onclick="addNeverForget()">Προσθήκη</button></div>
@@ -633,7 +666,7 @@
         <section class="page-section" id="tab-vision">
           <div id="visionOverview">
             <div class="spread-header">
-              <div><div class="spread-title">Vision Board — Dream it. Plan it. Live it.</div><div class="spread-sub">Πάτα σε κάθε ενότητα για να προσθέσεις φωτογραφίες, όνειρα & βήματα</div></div>
+              <div><div class="spread-title">Vision Board — Dream it. Plan it. Live it.</div><div class="spread-sub">Πάτα σε κάθε ενότητα για να προσθέσεις φωτογραφίες, όνειρα &amp; βήματα</div></div>
               <button class="btn btn-soft" onclick="addCustomVisionCategory()">+ Νέα Ενότητα</button>
             </div>
             <div class="grid-4" id="visionGrid"></div>
@@ -664,6 +697,7 @@
     let modalCalKey = null, modalIsoDate = null, modalSelectedColor = 'peach';
     let viewYear = new Date().getFullYear(), viewMonth = new Date().getMonth();
     let finYear = viewYear, finMonth = viewMonth;
+    let newStickyColor = '#faf1d2';
 
     function toISO(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
     let selectedDate = toISO(new Date());
@@ -685,8 +719,7 @@
         unlockAudio();
         if(!audioCtx) return;
         const now = audioCtx.currentTime;
-        const notes = [659.25, 880.0]; // Soft E5 -> A5 chime
-        notes.forEach((freq, idx) => {
+        [659.25, 880.0].forEach((freq, idx) => {
           const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
           osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.13);
           gain.gain.setValueAtTime(0.001, now + idx * 0.13);
@@ -884,7 +917,15 @@
     }
     if('Notification' in window && Notification.permission==='granted') document.getElementById('notifBtn').classList.add('notif-on');
 
-    function toggleCreativeDock(){ const d=document.getElementById('creativeDock'),f=document.getElementById('fabMain'),o=d.classList.toggle('open'); f.classList.toggle('open',o); if(!o){ document.getElementById('stickerDrawer').classList.remove('open'); setTool('select'); } }
+    function toggleCreativeDock(){
+      const d=document.getElementById('creativeDock'), f=document.getElementById('fabMain'), o=d.classList.toggle('open');
+      f.classList.toggle('open',o);
+      if(!o){
+        document.getElementById('stickerDrawer').classList.remove('open');
+        document.getElementById('stickyDrawer').classList.remove('open');
+        setTool('select');
+      }
+    }
     function celebrate(x=innerWidth/2,y=innerHeight/2){ const ic=['✨','🌿','🤍','⭐']; for(let i=0;i<5;i++){ const el=document.createElement('div'); el.className='sparkle'; el.textContent=ic[i%4]; el.style.left=(x+Math.random()*70-35)+'px'; el.style.top=(y+Math.random()*36-18)+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),900); } }
 
     function switchTab(tab,btn){
@@ -1077,7 +1118,6 @@
       document.getElementById('customWellnessList').innerHTML=data.wellness.customNotes.map(n=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="margin:0;">📝 ${n.title}</h3><button class="dock-btn" onclick="deleteCustomWellnessNote(${n.id})">✕</button></div><textarea rows="3" oninput="updateCustomWellnessNote(${n.id},this.value)">${n.text}</textarea></div>`).join('');
     }
 
-    /* Reliable Background Notification Checker (works on ALL tabs!) */
     let lastCheckedMin = '';
     setInterval(()=>{
       if(data.wellness.enabled.fasting && data.wellness.fasting.active) updateFastingUI();
@@ -1328,7 +1368,7 @@
     function toggleVisionStep(sid,e){ const v=getActiveVision(); if(!v)return; const s=v.steps.find(x=>String(x.id)===String(sid)); if(s){s.done=!s.done;if(s.done)celebrate(e.clientX,e.clientY);saveData();renderVision();} }
     function deleteVisionStep(sid,e){ e?.stopPropagation(); const v=getActiveVision(); if(v){v.steps=v.steps.filter(s=>String(s.id)!==String(sid));saveData();renderVision();} }
 
-    /* Drawing Canvas & Stickers (Seasonal + Aesthetic Arrows + Stick-it Patterns) */
+    /* Drawing Canvas */
     const canvas=document.getElementById('drawCanvas'), ctx=canvas.getContext('2d'), viewport=document.getElementById('pageViewport');
     const penColors=['#342f2a','#7c6f64','#5c7c65','#b87a82','#c48668','#5c7d99'];
     const markerColors=[{hex:'#fbf0b8',rgba:'rgba(251,240,184,.55)'},{hex:'#f7d8dc',rgba:'rgba(247,216,220,.55)'},{hex:'#d4e8d9',rgba:'rgba(212,232,217,.55)'},{hex:'#f8dccb',rgba:'rgba(248,220,203,.55)'},{hex:'#d4e6f4',rgba:'rgba(212,230,244,.55)'},{hex:'#e4dcf2',rgba:'rgba(228,220,242,.55)'}];
@@ -1349,24 +1389,82 @@
     function loadCanvasForTab(k){ ctx.clearRect(0,0,canvas.width,canvas.height); if(data.drawings[k]){ const im=new Image(); im.onload=()=>ctx.drawImage(im,0,0); im.src=data.drawings[k]; } }
     function clearCurrentCanvas(){ ctx.clearRect(0,0,canvas.width,canvas.height); delete data.drawings[getCurrentPageKey()]; saveData(); }
 
+    /* Stickers + Aesthetic Arrows + 9 Stick-it Shapes */
     const arrowSVGs = [
-      // 0. Soft curved arrow
       `<svg viewBox="0 0 100 44"><path d="M8 32 Q 48 6 88 22"/><path d="M77 12 L90 22 L76 31"/></svg>`,
-      // 1. Loop-de-loop hand-drawn arrow
       `<svg viewBox="0 0 100 44"><path d="M8 30 C 32 36, 46 10, 32 10 C 18 10, 34 32, 88 22"/><path d="M78 13 L90 22 L77 31"/></svg>`,
-      // 2. Dashed curved arrow
       `<svg viewBox="0 0 100 44"><path d="M8 30 Q 48 8 86 24" stroke-dasharray="5 5"/><path d="M76 14 L88 24 L75 32"/></svg>`,
-      // 3. Cute heart arrow
       `<svg viewBox="0 0 100 44"><path d="M10 22 H86"/><path d="M75 13 L88 22 L75 31"/><path d="M22 22 C18 14, 10 16, 12 22 C10 28, 18 30, 22 22 Z"/></svg>`,
-      // 4. Double-headed arrow
       `<svg viewBox="0 0 100 44"><path d="M14 22 H86"/><path d="M25 13 L12 22 L25 31"/><path d="M75 13 L88 22 L75 31"/></svg>`,
-      // 5. Wavy aesthetic arrow
       `<svg viewBox="0 0 100 44"><path d="M8 24 Q 24 10 40 24 T 72 24 L 88 22"/><path d="M77 13 L90 22 L77 31"/></svg>`,
-      // 6. Down-right corner arrow
       `<svg viewBox="0 0 100 44"><path d="M14 8 V24 Q14 32 22 32 H86"/><path d="M75 23 L88 32 L75 40"/></svg>`,
-      // 7. Feathered boho arrow
       `<svg viewBox="0 0 100 44"><path d="M14 22 H88"/><path d="M77 13 L90 22 L77 31"/><path d="M10 14 L18 22 L10 30"/><path d="M18 14 L26 22 L18 30"/></svg>`
     ];
+
+    const stickyShapes = {
+      rect: {
+        label:'Κλασικό', vb:'0 0 200 180',
+        el:'<rect x="8" y="8" width="184" height="164" rx="14"/>'
+      },
+      flower: {
+        label:'Λουλούδι', vb:'0 0 220 220',
+        el:'<path d="M172,110 C209,124 172,189 141,164 C148,203 72,203 79,164 C48,189 11,124 48,110 C11,96 48,31 79,56 C72,17 148,17 141,56 C172,31 209,96 172,110 Z"/>'
+      },
+      leaf: {
+        label:'Φύλλο', vb:'0 0 220 220',
+        el:'<path d="M110,16 C188,46 202,130 148,176 C126,195 94,195 72,176 C18,130 32,46 110,16 Z"/>',
+        extra:'<path d="M110,190 Q108,206 100,214" fill="none" stroke="rgba(51,46,41,.28)" stroke-width="3" stroke-linecap="round"/><path d="M110,186 Q110,110 110,34" fill="none" stroke="rgba(51,46,41,.08)" stroke-width="1.5"/>'
+      },
+      heart: {
+        label:'Καρδιά', vb:'0 0 220 210',
+        el:'<path d="M110,190 C90,174 16,128 16,72 C16,32 50,12 80,22 C96,27 104,40 110,54 C116,40 124,27 140,22 C170,12 204,32 204,72 C204,128 130,174 110,190 Z"/>'
+      },
+      cloud: {
+        label:'Σύννεφο', vb:'0 0 230 175',
+        el:'<path d="M58,150 H176 C204,150 220,130 218,106 C216,84 198,68 176,68 C174,40 150,20 122,22 C104,23 89,32 81,46 C64,38 42,46 34,64 C16,70 8,88 10,108 C12,134 32,150 58,150 Z"/>'
+      },
+      circle: {
+        label:'Κύκλος', vb:'0 0 200 200',
+        el:'<circle cx="100" cy="100" r="90"/>'
+      },
+      arch: {
+        label:'Αψίδα', vb:'0 0 200 220',
+        el:'<path d="M14,206 V100 A86,86 0 0 1 186,100 V206 Q186,212 180,212 H20 Q14,212 14,206 Z"/>'
+      },
+      bubble: {
+        label:'Μήνυμα', vb:'0 0 220 190',
+        el:'<path d="M36,16 H184 Q206,16 206,38 V124 Q206,146 184,146 H86 L46,176 L56,146 H36 Q14,146 14,124 V38 Q14,16 36,16 Z"/>'
+      },
+      scallop: {
+        label:'Κυματιστό', vb:'0 0 220 176',
+        el:'<path d="M20,16 Q38,2 56,16 Q74,2 92,16 Q110,2 128,16 Q146,2 164,16 Q182,2 200,16 Q214,34 200,52 Q214,70 200,88 Q214,106 200,124 Q214,142 200,160 Q182,174 164,160 Q146,174 128,160 Q110,174 92,160 Q74,174 56,160 Q38,174 20,160 Q6,142 20,124 Q6,106 20,88 Q6,70 20,52 Q6,34 20,16 Z"/>'
+      }
+    };
+    const stickyShapeOrder = Object.keys(stickyShapes);
+
+    function buildStickySVG(id, shapeKey, bg, pat){
+      const s = stickyShapes[shapeKey] || stickyShapes.rect;
+      const cid = `sc-${id}`, pid = `pt-${id}`;
+      let patDef = '', patRect = '';
+      if(pat === 'lined'){
+        patDef = `<pattern id="${pid}" width="20" height="22" patternUnits="userSpaceOnUse"><line x1="0" y1="21" x2="20" y2="21" stroke="rgba(51,46,41,.14)" stroke-width="1"/></pattern>`;
+        patRect = `<rect width="240" height="240" fill="url(#${pid})" clip-path="url(#${cid})"/>`;
+      } else if(pat === 'grid'){
+        patDef = `<pattern id="${pid}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16,0 H0 V16" fill="none" stroke="rgba(51,46,41,.09)" stroke-width="1"/></pattern>`;
+        patRect = `<rect width="240" height="240" fill="url(#${pid})" clip-path="url(#${cid})"/>`;
+      } else if(pat === 'dots'){
+        patDef = `<pattern id="${pid}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.3" fill="rgba(51,46,41,.2)"/></pattern>`;
+        patRect = `<rect width="240" height="240" fill="url(#${pid})" clip-path="url(#${cid})"/>`;
+      } else if(pat === 'stripes'){
+        patDef = `<pattern id="${pid}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="16" fill="rgba(255,255,255,.32)"/></pattern>`;
+        patRect = `<rect width="240" height="240" fill="url(#${pid})" clip-path="url(#${cid})"/>`;
+      }
+      const styledFill = s.el.replace(/(\/>)$/, ` fill="${bg}" stroke="rgba(51,46,41,.12)" stroke-width="1.8"/>`);
+      return `<svg class="sticky-svg" viewBox="${s.vb}" preserveAspectRatio="xMidYMid meet">
+        <defs>${patDef}<clipPath id="${cid}">${s.el}</clipPath></defs>
+        ${styledFill}${patRect}${s.extra||''}
+      </svg>`;
+    }
 
     const stickerLibrary={
       seasonal:['🌸','🌷','🌼','🦋','🐣','🌈','☀️','🏖️','🌊','🍉','🍦','🕶️','🌴','🐚','🍂','🍁','🎃','🍄','🌰','🧣','☕','❄️','⛄','🎄','🎅','🎁','🥂','🎆','💘','🌹','🌻','🧺','🍓','🍋','🌙','⭐'],
@@ -1378,7 +1476,27 @@
     const stickyColors=['#faf1d2','#e4efe6','#f6e6e8','#fae8dc','#e4eef5','#ffffff'];
     const arrowColors=['#332e29','#8c7560','#4c735b','#b86d57','#4c708a','#a86472'];
 
-    function toggleStickerDrawer(){ const d=document.getElementById('stickerDrawer'); d.classList.toggle('open'); if(d.classList.contains('open')) renderStickerCategory('seasonal',document.querySelector('.sticker-tab-btn')); }
+    function toggleStickyDrawer(){
+      const d=document.getElementById('stickyDrawer');
+      document.getElementById('stickerDrawer').classList.remove('open');
+      d.classList.toggle('open');
+      if(d.classList.contains('open')) renderStickyPicker();
+    }
+    function pickNewStickyColor(c){ newStickyColor=c; renderStickyPicker(); }
+    function renderStickyPicker(){
+      document.getElementById('newStickyColorRow').innerHTML = stickyColors.map(c=>`<button class="mini-swatch" style="width:20px;height:20px;background:${c};border:${c===newStickyColor?'2px solid var(--ink)':'1px solid rgba(0,0,0,.18)'}" onclick="pickNewStickyColor('${c}')"></button>`).join('');
+      document.getElementById('stickyShapeGrid').innerHTML = stickyShapeOrder.map(k=>{
+        const s=stickyShapes[k], preview=s.el.replace(/(\/>)$/, ` fill="${newStickyColor}" stroke="rgba(51,46,41,.18)" stroke-width="4"/>`);
+        return `<button class="sticky-shape-btn" onclick="addStickyNote('${k}')"><svg viewBox="${s.vb}">${preview}${s.extra||''}</svg><span>${s.label}</span></button>`;
+      }).join('');
+    }
+
+    function toggleStickerDrawer(){
+      const d=document.getElementById('stickerDrawer');
+      document.getElementById('stickyDrawer').classList.remove('open');
+      d.classList.toggle('open');
+      if(d.classList.contains('open')) renderStickerCategory('seasonal',document.querySelector('.sticker-tab-btn'));
+    }
     function renderStickerCategory(cat,btn){
       document.querySelectorAll('.sticker-tab-btn').forEach(b=>b.classList.remove('active')); if(btn)btn.classList.add('active');
       const g=document.getElementById('stickerGrid'); g.className='sticker-grid'+((cat==='quotes'||cat==='arrows')?' wide':'');
@@ -1386,18 +1504,26 @@
       else if(cat==='quotes') g.innerHTML=stickerLibrary.quotes.map((q,i)=>`<button class="sticker-pick quote-pick" style="background:${q.bg}" onclick="placeQuoteSticker(${i})">${q.text}</button>`).join('');
       else if(cat==='arrows') g.innerHTML=arrowSVGs.map((svg,i)=>`<button class="sticker-pick arrow-pick" onclick="placeArrow(${i})">${svg}</button>`).join('');
     }
+
     function getTabDecors(){ const k=getCurrentPageKey(); if(!data.decors[k])data.decors[k]=[]; return data.decors[k]; }
-    function spawnCoords(){ return {x:90+Math.floor(Math.random()*140),y:(viewport.scrollTop||0)+90+Math.floor(Math.random()*100)}; }
-    function placeSticker(type,val){ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type,x:p.x,y:p.y,text:val,scale:1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
-    function placeQuoteSticker(i){ const q=stickerLibrary.quotes[i],p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'sticker',x:p.x,y:p.y,text:q.text,bg:q.bg,scale:1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
-    function placeArrow(i){ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'arrow',svgIndex:i,color:'#8c7560',x:p.x,y:p.y,scale:1.1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
-    function addStickyNote(){ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'sticky',x:p.x,y:p.y,text:'Μικρή σημείωση...',bg:'#faf1d2',style:'plain',pattern:'solid',scale:1,rot:-1}); selectedDecorId=id; saveData(); renderDecors(); }
-    function addPolaroid(e){ const f=e.target.files[0]; if(!f)return; compressImage(f,480,url=>{ const p=spawnCoords(),id=Date.now(); getTabDecors().push({id,type:'polaroid',x:p.x,y:p.y,img:url,caption:'My moment',scale:1,rot:2}); selectedDecorId=id; saveData(); renderDecors(); e.target.value=''; }); }
+    function spawnCoords(){ return {x:80+Math.floor(Math.random()*120),y:(viewport.scrollTop||0)+110+Math.floor(Math.random()*80)}; }
+    function placeSticker(type,val){ const p=spawnCoords(),id=Date.now()+Math.floor(Math.random()*999); getTabDecors().push({id,type,x:p.x,y:p.y,text:val,scale:1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
+    function placeQuoteSticker(i){ const q=stickerLibrary.quotes[i],p=spawnCoords(),id=Date.now()+Math.floor(Math.random()*999); getTabDecors().push({id,type:'sticker',x:p.x,y:p.y,text:q.text,bg:q.bg,scale:1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
+    function placeArrow(i){ const p=spawnCoords(),id=Date.now()+Math.floor(Math.random()*999); getTabDecors().push({id,type:'arrow',svgIndex:i,color:'#8c7560',x:p.x,y:p.y,scale:1.1,rot:0}); selectedDecorId=id; saveData(); renderDecors(); }
+    function addStickyNote(shape='rect'){
+      const p=spawnCoords(), id=Date.now()+Math.floor(Math.random()*999);
+      getTabDecors().push({id,type:'sticky',shape,x:p.x,y:p.y,text:'Μικρή σημείωση...',bg:newStickyColor,style:'plain',pattern:'solid',scale:1,rot:shape==='rect'?-1:0});
+      selectedDecorId=id;
+      document.getElementById('stickyDrawer').classList.remove('open');
+      saveData(); renderDecors();
+    }
+    function addPolaroid(e){ const f=e.target.files[0]; if(!f)return; compressImage(f,480,url=>{ const p=spawnCoords(),id=Date.now()+Math.floor(Math.random()*999); getTabDecors().push({id,type:'polaroid',x:p.x,y:p.y,img:url,caption:'My moment',scale:1,rot:2}); selectedDecorId=id; saveData(); renderDecors(); e.target.value=''; }); }
 
     function scaleDecor(id,d,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.scale=Math.max(.5,Math.min(2.6,(it.scale||1)+d));saveData();renderDecors();} }
     function rotateDecor(id,d,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.rot=(it.rot||0)+d;saveData();renderDecors();} }
     function setStickyBg(id,bg,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.bg=bg;saveData();renderDecors();} }
     function setArrowColor(id,c,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(it){it.color=c;saveData();renderDecors();} }
+    function cycleStickyShape(id,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(!it)return; it.shape=stickyShapeOrder[(stickyShapeOrder.indexOf(it.shape||'rect')+1)%stickyShapeOrder.length]; saveData(); renderDecors(); }
     function cycleStickyStyle(id,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(!it)return; const st=['plain','pin','tape','clip']; it.style=st[(st.indexOf(it.style||'plain')+1)%st.length]; saveData(); renderDecors(); }
     function cycleStickyPattern(id,e){ e.stopPropagation(); const it=getTabDecors().find(x=>x.id===id); if(!it)return; const pats=['solid','lined','grid','dots','stripes']; it.pattern=pats[(pats.indexOf(it.pattern||'solid')+1)%pats.length]; saveData(); renderDecors(); }
 
@@ -1411,14 +1537,18 @@
 
         let extra='';
         if(item.type==='sticky'){
-          extra=`<span style="width:1px;height:14px;background:var(--line);margin:0 2px;"></span>${stickyColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setStickyBg(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}<button class="ctrl-btn" onclick="cycleStickyPattern(${item.id},event)" title="Σχέδιο (Ριγέ / Τετράγωνα / Κουκκίδες)">▦</button><button class="ctrl-btn" onclick="cycleStickyStyle(${item.id},event)" title="Καρφίτσα / Ταινία / Συνδετήρας">📌</button>`;
+          extra=`${stickyColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setStickyBg(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}<button class="ctrl-btn" onclick="cycleStickyShape(${item.id},event)" title="Αλλαγή σχήματος (Λουλούδι, Φύλλο, Καρδιά...)">✿</button><button class="ctrl-btn" onclick="cycleStickyPattern(${item.id},event)" title="Σχέδιο (Ριγέ / Τετράγωνα / Κουκκίδες)">▦</button><button class="ctrl-btn" onclick="cycleStickyStyle(${item.id},event)" title="Καρφίτσα / Ταινία / Συνδετήρας">📌</button>`;
         } else if(item.type==='arrow'){
-          extra=`<span style="width:1px;height:14px;background:var(--line);margin:0 2px;"></span>${arrowColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setArrowColor(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}`;
+          extra=`${arrowColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setArrowColor(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}`;
         }
 
         const ctrls=`<div class="decor-controls"><button class="ctrl-btn" onclick="scaleDecor(${item.id},-.15,event)">−</button><button class="ctrl-btn" onclick="scaleDecor(${item.id},.15,event)">+</button><button class="ctrl-btn" onclick="rotateDecor(${item.id},-15,event)">↺</button><button class="ctrl-btn" onclick="rotateDecor(${item.id},15,event)">↻</button>${extra}<button class="ctrl-btn del" onclick="deleteDecor(${item.id},event)">✕</button></div>`;
 
-        if(item.type==='sticky'){ el.classList.add('sticky-note','style-'+(item.style||'plain'),'pat-'+(item.pattern||'solid')); el.style.backgroundColor=item.bg||'#faf1d2'; el.innerHTML=ctrls+`<textarea oninput="updateDecorText(${item.id},this.value)">${item.text}</textarea>`; }
+        if(item.type==='sticky'){
+          const sh = stickyShapes[item.shape] ? item.shape : 'rect';
+          el.classList.add('sticky-note','shape-'+sh,'style-'+(item.style||'plain'));
+          el.innerHTML=ctrls+buildStickySVG(item.id,sh,item.bg||'#faf1d2',item.pattern||'solid')+`<textarea oninput="updateDecorText(${item.id},this.value)">${item.text}</textarea>`;
+        }
         else if(item.type==='sticker'){ el.classList.add('sticker-badge'); el.style.background=item.bg||'#fae8dc'; el.innerHTML=ctrls+item.text; }
         else if(item.type==='emoji'){ el.classList.add('emoji-sticker'); el.innerHTML=ctrls+item.text; }
         else if(item.type==='arrow'){ el.classList.add('arrow-sticker'); el.innerHTML=ctrls+(arrowSVGs[item.svgIndex||0]||arrowSVGs[0]); el.querySelector('svg').style.stroke=item.color||'#8c7560'; }
