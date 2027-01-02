@@ -137,16 +137,18 @@
     .fin-stat-val { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; margin-top:4px; }
     .fin-stat-sub { font-size:11px; color:var(--muted); margin-top:2px; }
 
-    /* Clickable Category Chips for Income & Expenses */
     .cat-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
-    .cat-chip {
-      border:1px solid var(--line); background:var(--paper-soft); color:var(--ink);
-      padding:6px 11px; border-radius:999px; font-size:12px; font-weight:600;
-      cursor:pointer; transition:.15s;
-    }
+    .cat-chip { border:1px solid var(--line); background:var(--paper-soft); color:var(--ink); padding:6px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; transition:.15s; }
     .cat-chip:hover { border-color:var(--accent); background:var(--accent-soft); }
     .cat-chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
     .cat-chip.add-chip { background:transparent; border-style:dashed; color:var(--muted); }
+
+    .year-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    .year-table th,.year-table td { padding:8px 8px; text-align:right; border-bottom:1px dashed var(--line); }
+    .year-table th:first-child,.year-table td:first-child { text-align:left; font-weight:600; }
+    .year-table tr.month-row { cursor:pointer; transition:.12s; }
+    .year-table tr.month-row:hover { background:var(--paper-soft); }
+    .year-table tr.month-row.active-month { background:var(--accent-soft); font-weight:700; }
 
     .date-nav { display:inline-flex; align-items:center; gap:6px; background:var(--paper); border:1px solid var(--line); padding:4px 8px; border-radius:999px; }
     .date-nav button { border:none; background:var(--paper-soft); color:var(--ink); padding:5px 10px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; }
@@ -482,10 +484,10 @@
           <div class="grid-2" id="weeklyReportContent"></div>
         </section>
 
-        <!-- 5. FINANCES (Clickable Categories for Both Income & Expenses!) -->
+        <!-- 5. FINANCES (With Yearly Summary & Monthly Breakdown!) -->
         <section class="page-section" id="tab-finance">
           <div class="spread-header">
-            <div><div class="spread-title">Οικονομικά & Προϋπολογισμός</div><div class="spread-sub">Πάτα κατηγορία, γράψε ποσό & δες όλα τα σύνολα του μήνα</div></div>
+            <div><div class="spread-title">Οικονομικά & Προϋπολογισμός</div><div class="spread-sub">Πάτα κατηγορία, γράψε ποσό & δες σύνολα μήνα και έτους</div></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <div class="date-nav"><button onclick="shiftFinMonth(-1)">←</button><span class="date-label" id="finMonthLabel">Ιανουάριος 2027</span><button onclick="shiftFinMonth(1)">→</button></div>
               <button class="btn btn-soft" onclick="addSavingsJar()">+ Κουμπαράς</button>
@@ -493,7 +495,7 @@
           </div>
           <div class="fin-summary-grid" id="finSummaryStrip"></div>
           <div class="grid-2">
-            <!-- Income with clickable categories -->
+            <!-- Income -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">💰 Έσοδα Μήνα</h3><span class="pill" id="totalIncomePill" style="background:var(--p-sage)">0.00€</span></div>
               <div class="cat-chips" id="incCatChips"></div>
@@ -512,7 +514,7 @@
               <div id="billsList"></div>
             </div>
 
-            <!-- Daily Expenses with clickable categories -->
+            <!-- Daily Expenses -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">💳 Καθημερινά Έξοδα</h3><span class="pill" id="totalExpensePill" style="background:var(--p-peach)">0.00€</span></div>
               <div class="cat-chips" id="expCatChips"></div>
@@ -529,6 +531,17 @@
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🏺 Κουμπαράδες Στόχων</h3><span class="pill" id="totalJarsPill" style="background:var(--p-sky)">0€</span></div>
               <div id="savingsJarsList"></div>
+            </div>
+          </div>
+
+          <!-- Yearly Summary & Monthly Breakdown -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <h3 style="margin:0;">📅 Σύνοψη Έτους (<span id="finYearTitle">2027</span>)</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="finYearPills"></div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="year-table" id="finYearTable"></table>
             </div>
           </div>
         </section>
@@ -986,9 +999,10 @@
         <div class="card"><h3>✨ Εικόνα Εβδομάδας</h3><div style="font-size:14px;line-height:1.8;"><div>⏱️ Καταγραφές Fasting: <b>${(data.wellness.fastHistory||[]).length}</b></div><div>💧 Σημερινό νερό: <b>${tl.water||0}/8 ποτήρια</b></div><div>📖 Daily Reflections: <b>${data.reflections.length}</b></div></div></div>`;
     }
 
-    /* 5. Finances (Clickable Categories for Both Income & Expenses) */
-    function getFinMonthPrefix(){ return `${finYear}-${String(finMonth+1).padStart(2,'0')}`; }
+    /* 5. Finances (With Yearly Summary & Monthly Breakdown) */
+    function getFinMonthPrefix(y=finYear,m=finMonth){ return `${y}-${String(m+1).padStart(2,'0')}`; }
     function shiftFinMonth(d){ finMonth+=d; if(finMonth<0){finMonth=11;finYear--;} if(finMonth>11){finMonth=0;finYear++;} renderFinance(); refreshPageDecorAndCanvas(); }
+    function jumpFinMonth(m){ finMonth=m; renderFinance(); refreshPageDecorAndCanvas(); viewport.scrollTop=0; }
 
     function selectIncCat(c){ selectedIncCat=c; renderFinance(); const inp=document.getElementById('incAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
     function selectExpCat(c){ selectedExpCat=c; renderFinance(); const inp=document.getElementById('expAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
@@ -1027,7 +1041,6 @@
     function renderFinance(){
       const mp=getFinMonthPrefix(); document.getElementById('finMonthLabel').textContent=`${monthNames[finMonth]} ${finYear}`;
 
-      // Render clickable Income & Expense category chips
       document.getElementById('incCatChips').innerHTML =
         data.finance.incomeCategories.map(c=>`<button class="cat-chip ${c===selectedIncCat?'active':''}" onclick="selectIncCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
         `<button class="cat-chip add-chip" onclick="addIncomeCategory()">+ Νέα</button>`;
@@ -1067,6 +1080,32 @@
         const p=Math.min(100,Math.round((j.saved/j.target)*100));
         return `<div style="padding:12px;background:var(--paper-soft);border-radius:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${j.title}</strong><button class="dock-btn" onclick="deleteJar(${j.id})">✕</button></div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${j.saved}€ / ${j.target}€ (${p}%)</div><div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sage" onclick="addToJar(${j.id},10)">+10€</button><button class="btn btn-sky" onclick="addToJar(${j.id},50)">+50€</button><button class="btn btn-soft" onclick="addCustomToJar(${j.id})">+ Ποσό</button></div></div>`;
       }).join('')||'<p style="font-size:13px;color:var(--muted);">Πάτα «+ Κουμπαράς».</p>';
+
+      /* Yearly Summary & Monthly Breakdown */
+      document.getElementById('finYearTitle').textContent = finYear;
+      let yrInc=0, yrOut=0, rowsHtml='';
+      for(let m=0;m<12;m++){
+        const pfx = getFinMonthPrefix(finYear, m);
+        const mi = data.finance.incomes.filter(i=>(i.date||'').startsWith(pfx)).reduce((s,i)=>s+i.amount,0);
+        const me = data.finance.expenses.filter(e=>(e.date||'').startsWith(pfx)).reduce((s,e)=>s+e.amount,0);
+        const mb = data.finance.bills.filter(b=>b.paidMonths&&b.paidMonths[pfx]).reduce((s,b)=>s+b.amount,0);
+        const mout = me + mb, mbal = mi - mout;
+        yrInc += mi; yrOut += mout;
+        rowsHtml += `<tr class="month-row ${m===finMonth?'active-month':''}" onclick="jumpFinMonth(${m})">
+          <td>${monthNames[m]}</td>
+          <td style="color:#3b6e4c;">${mi>0?'+'+mi.toFixed(2)+'€':'—'}</td>
+          <td>${mout>0?mout.toFixed(2)+'€':'—'}</td>
+          <td style="color:${mbal>=0?'#3b6e4c':'#a8444f'};font-weight:700;">${(mi>0||mout>0)?(mbal>=0?'+':'')+mbal.toFixed(2)+'€':'—'}</td>
+        </tr>`;
+      }
+      const yrBal = yrInc - yrOut;
+      document.getElementById('finYearPills').innerHTML = `
+        <span class="pill" style="background:var(--p-sage)">Έσοδα: ${yrInc.toFixed(2)}€</span>
+        <span class="pill" style="background:var(--p-peach)">Έξοδα: ${yrOut.toFixed(2)}€</span>
+        <span class="pill" style="background:${yrBal>=0?'var(--p-sky)':'var(--p-blush)'}">Υπόλοιπο: ${yrBal>=0?'+':''}${yrBal.toFixed(2)}€</span>`;
+      document.getElementById('finYearTable').innerHTML = `
+        <thead><tr><th>Μήνας (πάτα για άνοιγμα)</th><th>Έσοδα</th><th>Έξοδα + Πληρ. Πάγια</th><th>Υπόλοιπο</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>`;
     }
 
     /* 6. Just Tell Me */
