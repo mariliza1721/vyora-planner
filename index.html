@@ -23,6 +23,8 @@
     body.theme-honey{--bg:#fbf7eb;--paper:#fffefb;--paper-soft:#f5ecd6;--line:#eadcc0;--ink:#382f1e;--muted:#87785c;--accent:#b88b3b;--accent-soft:#f3e4c3;--dot:#e5d4b0;--grad:linear-gradient(135deg,#f9eed2 0%,#faf5e8 100%)}
     body.theme-rose{--bg:#f9f2f3;--paper:#fffdfd;--paper-soft:#f3e4e7;--line:#e7d2d6;--ink:#38262a;--muted:#876c72;--accent:#a86472;--accent-soft:#f0dce0;--dot:#e3c8ce;--grad:linear-gradient(135deg,#f5e2e6 0%,#f8eef0 100%)}
     body.theme-olive{--bg:#f2f2ec;--paper:#fcfcf9;--paper-soft:#e7e7dd;--line:#d6d6c8;--ink:#2b2d24;--muted:#6e7262;--accent:#6c7352;--accent-soft:#e0e3d3;--dot:#cecfc0;--grad:linear-gradient(135deg,#e9ebe0 0%,#f3f2ea 100%)}
+    body.theme-slate{--bg:#eef0f3;--paper:#fbfcfd;--paper-soft:#e2e6eb;--line:#cdd4dc;--ink:#1e2329;--muted:#5e6873;--accent:#475569;--accent-soft:#dbe1e8;--p-sage:#dfe7e4;--p-blush:#e6e4e8;--p-peach:#e8e6e3;--p-sky:#dce4ed;--p-butter:#e8e8e2;--dot:#c7cfd8;--grad:linear-gradient(135deg,#e3e7ec 0%,#eff2f5 100%)}
+    body.theme-navy{--bg:#ecf1f7;--paper:#fafcff;--paper-soft:#dfe7f2;--line:#c6d3e4;--ink:#142136;--muted:#52647c;--accent:#1f3a63;--accent-soft:#d3dff0;--p-sage:#dce7e6;--p-blush:#e4e3ee;--p-peach:#e3e7ef;--p-sky:#d5e2f2;--p-butter:#e5e8f0;--dot:#bfcee2;--grad:linear-gradient(135deg,#dae4f2 0%,#eaf0f8 100%)}
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{width:100%;height:100%;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);transition:background .25s,color .25s}
     .app-shell{width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;position:relative}
@@ -37,7 +39,7 @@
     .icon-btn.notif-on,.icon-btn.listening{background:var(--accent);border-color:var(--accent);color:#fff}
     .icon-btn.listening{animation:pulseMic 1.2s infinite}
     @keyframes pulseMic{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-    .palette-popover{position:fixed;top:58px;right:18px;width:270px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 45px rgba(0,0,0,.14);z-index:140;display:none}
+    .palette-popover{position:fixed;top:58px;right:18px;width:276px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 45px rgba(0,0,0,.14);z-index:140;display:none}
     .palette-popover.open{display:block}
     .palette-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
     .palette-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;border:1px solid var(--line);background:var(--paper-soft);cursor:pointer;font-size:12px;font-weight:600;color:var(--ink);text-align:left}
@@ -389,7 +391,7 @@
           </div>
         </section>
 
-        <!-- 3. WELLNESS (ALL cards now have an X button to remove/hide!) -->
+        <!-- 3. WELLNESS -->
         <section class="page-section" id="tab-wellness">
           <div class="spread-header">
             <div><div class="spread-title" data-i18n="wellTitle">Υγεία &amp; Προσωπική Φροντίδα</div><div class="spread-sub" data-i18n="wellSub">Πάτα ✕ σε όποια ενότητα δεν χρειάζεσαι ή ενεργοποίησέ την ξανά από πάνω</div></div>
@@ -799,7 +801,7 @@
       renderActiveTab();
       renderDecors();
       if(document.getElementById('stickyDrawer').classList.contains('open'))renderStickyPicker();
-      showToast(lang()==='en'?'🇬🇧 English':'🇬🇷 Ελληνικά', lang()==='en'?'Language switched to English.':'Η γλώσσα άλλαξε σε Ελληνικά.');
+      showToast(lang()==='en'?'🇬🇧 English':'🇬🇷 Ελληνικά',lang()==='en'?'Language switched to English.':'Η γλώσσα άλλαξε σε Ελληνικά.');
     }
 
     function applyLanguage(){
@@ -855,7 +857,13 @@
     }
     function refreshPageDecorAndCanvas(){selectedDecorId=null;requestAnimationFrame(()=>{resizeCanvas();loadCanvasForTab(getCurrentPageKey());renderDecors();});}
 
-    const appThemes=[{id:'',name:'Warm Linen',color:'#d8cab8'},{id:'theme-sage',name:'Botanical Sage',color:'#6f967c'},{id:'theme-clay',name:'Terracotta Clay',color:'#c9806b'},{id:'theme-sky',name:'Nordic Sky',color:'#698da8'},{id:'theme-lavender',name:'Soft Lavender',color:'#9c86bd'},{id:'theme-honey',name:'Honey Oat',color:'#d4aa5b'},{id:'theme-rose',name:'Dusty Rose',color:'#c2808e'},{id:'theme-olive',name:'Olive Stone',color:'#858c68'}];
+    const appThemes=[
+      {id:'',name:'Warm Linen',color:'#d8cab8'},{id:'theme-sage',name:'Botanical Sage',color:'#6f967c'},
+      {id:'theme-clay',name:'Terracotta Clay',color:'#c9806b'},{id:'theme-sky',name:'Nordic Sky',color:'#698da8'},
+      {id:'theme-lavender',name:'Soft Lavender',color:'#9c86bd'},{id:'theme-honey',name:'Honey Oat',color:'#d4aa5b'},
+      {id:'theme-rose',name:'Dusty Rose',color:'#c2808e'},{id:'theme-olive',name:'Olive Stone',color:'#858c68'},
+      {id:'theme-slate',name:'Slate Grey',color:'#64748b'},{id:'theme-navy',name:'Deep Navy',color:'#1f3a63'}
+    ];
     function renderThemePalette(){document.getElementById('paletteGrid').innerHTML=appThemes.map(th=>`<button class="palette-item ${(data.theme||'')===th.id?'active':''}" onclick="setTheme('${th.id}')"><span class="palette-swatch" style="background:${th.color}"></span><span>${th.name}</span></button>`).join('');}
     function togglePalettePopover(){const p=document.getElementById('palettePopover');p.classList.toggle('open');if(p.classList.contains('open'))renderThemePalette();}
     function setTheme(tc){document.body.className=tc;data.theme=tc;if(data.customAccent){data.customAccent='';document.documentElement.style.removeProperty('--accent');}saveData();renderThemePalette();}
@@ -962,7 +970,7 @@
     function resetFocusTimer(){focusRunning=false;clearInterval(focusInterval);focusSec=focusStopwatch?0:focusInitial;renderFocusClock();updateFocusLabels();}
     function toggleFocusTimer(){unlockAudio();if(focusRunning){focusRunning=false;clearInterval(focusInterval);updateFocusLabels();}else{focusRunning=true;updateFocusLabels();focusInterval=setInterval(()=>{if(focusStopwatch){focusSec++;renderFocusClock();}else if(focusSec>0){focusSec--;renderFocusClock();}else{focusRunning=false;clearInterval(focusInterval);updateFocusLabels();sendNotification(lang()==='en'?'⏳ Focus Timer Done!':'⏳ Τέλος Focus Timer!',lang()==='en'?'Take a short break.':'Κάνε ένα μικρό διάλειμμα.');celebrate();}},1000);}}
 
-    /* 3. Wellness (All cards removable via X + toggleable via top bar) */
+    /* 3. Wellness */
     function toggleWellnessMod(k){data.wellness.enabled[k]=!data.wellness.enabled[k];saveData();renderWellness();syncWellnessVisibilityInCalendar();}
     function addCustomWellnessNote(){const tl=prompt(lang()==='en'?'New note / tracker title:':'Τίτλος σημείωσης / tracker:');if(!tl||!tl.trim())return;data.wellness.customNotes.unshift({id:Date.now(),title:tl.trim(),text:''});saveData();renderWellness();}
     function updateCustomWellnessNote(id,v){const n=data.wellness.customNotes.find(x=>x.id===id);if(n){n.text=v;saveData();}}
