@@ -92,7 +92,7 @@
     }
 
     .app-shell {
-      width: 100vw; height: 100vh; display: flex; flex-direction: column;
+      width: 100vw; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
       background: var(--bg); overflow: hidden; position: relative;
     }
 
@@ -208,26 +208,27 @@
 
     /* Sticker Drawer */
     .sticker-drawer {
-      position: fixed; bottom: 86px; right: 62px; width: 330px; max-width: calc(100vw - 30px);
+      position: fixed; bottom: 86px; right: 62px; width: 345px; max-width: calc(100vw - 30px);
       background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
       box-shadow: 0 18px 45px rgba(0,0,0,0.14); padding: 12px; z-index: 95; display: none;
     }
     .sticker-drawer.open { display: block; }
-    .sticker-tabs { display: flex; gap: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; flex-wrap: wrap; }
-    .sticker-tab-btn { border: none; background: var(--paper-soft); color: var(--ink); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .sticker-tabs { display: flex; gap: 5px; margin-bottom: 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; flex-wrap: wrap; }
+    .sticker-tab-btn { border: none; background: var(--paper-soft); color: var(--ink); font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px; cursor: pointer; }
     .sticker-tab-btn.active { background: var(--accent); color: #fff; }
-    .sticker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 230px; overflow-y: auto; }
+    .sticker-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; max-height: 240px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .sticker-grid.wide { grid-template-columns: repeat(2, 1fr); }
-    .sticker-pick { border: 1px solid transparent; background: var(--paper-soft); border-radius: 12px; padding: 8px 6px; cursor: pointer; font-size: 22px; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
-    .sticker-pick:hover { transform: scale(1.06); background: var(--accent-soft); }
+    .sticker-pick { border: 1px solid transparent; background: var(--paper-soft); border-radius: 10px; padding: 7px 4px; cursor: pointer; font-size: 22px; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
+    .sticker-pick:hover { transform: scale(1.08); background: var(--accent-soft); }
     .sticker-pick.quote-pick { font-family: 'Caveat', cursive; font-size: 17px; padding: 7px 10px; border-radius: 999px; }
     .sticker-pick.tape-pick { height: 30px; border-radius: 6px; font-size: 11px; font-weight: 600; color: rgba(52, 47, 42, 0.8); }
 
-    /* Workspace + Right Tabs */
-    .workspace { flex: 1; display: flex; overflow: hidden; position: relative; }
+    /* Workspace + Scrollable Right Tabs */
+    .workspace { flex: 1; display: flex; overflow: hidden; position: relative; min-height: 0; }
     .page-viewport {
       flex: 1; position: relative; overflow-y: auto; overflow-x: hidden;
-      padding: 20px 26px 96px;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 26px 110px;
       background-color: var(--bg);
       background-image: radial-gradient(var(--dot) 1.15px, transparent 1.15px);
       background-size: 24px 24px;
@@ -270,15 +271,18 @@
     .polaroid img { width: 100%; height: 128px; object-fit: cover; display: block; border-radius: 2px; }
     .polaroid input { width: 100%; border: none; margin-top: 6px; text-align: center; font-family: 'Caveat', cursive; font-size: 16px; outline: none; }
 
-    /* Right Index Tabs */
+    /* Fixed Scrollable Right Index Tabs */
     .side-tabs {
-      width: 44px; background: var(--paper-soft); border-left: 1px solid var(--line);
-      display: flex; flex-direction: column; padding: 6px 0; gap: 4px; z-index: 25; overflow-y: auto; flex-shrink: 0;
+      width: 46px; height: 100%; background: var(--paper-soft); border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; padding: 8px 0 60px; gap: 5px; z-index: 25;
+      overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      flex-shrink: 0;
     }
     .side-tab {
+      flex-shrink: 0;
       writing-mode: vertical-rl; transform: rotate(180deg); color: var(--ink);
       border: 1px solid rgba(0,0,0,0.05); border-radius: 0 10px 10px 0;
-      padding: 8px 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.35px;
+      padding: 11px 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px;
       cursor: pointer; transition: 0.2s; margin-right: 4px;
     }
     .side-tab:nth-child(5n+1) { background: var(--p-peach); }
@@ -288,9 +292,12 @@
     .side-tab:nth-child(5n+5) { background: var(--p-butter); }
     .side-tab.active { background: var(--paper) !important; color: var(--ink); border-color: var(--accent); border-right: none; margin-right: 0; box-shadow: -3px 0 10px rgba(0,0,0,0.04); }
 
-    /* Page Content */
+    /* Page Content + Full Month Page Turn Animation */
     .page-section { display: none; position: relative; z-index: 10; max-width: 1160px; margin: 0 auto; }
     .page-section.active { display: block; }
+    #tab-month { transition: transform 0.22s ease, opacity 0.22s ease; }
+    #tab-month.slide-left { transform: translateX(-32px); opacity: 0.15; }
+    #tab-month.slide-right { transform: translateX(32px); opacity: 0.15; }
 
     .spread-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
     .spread-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; }
@@ -310,23 +317,30 @@
     .month-pill { border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .month-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    #calendarStage { transition: transform 0.22s ease, opacity 0.22s ease; }
-    #calendarStage.slide-left { transform: translateX(-28px); opacity: 0.2; }
-    #calendarStage.slide-right { transform: translateX(28px); opacity: 0.2; }
-
     .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.03); }
     .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 10px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
-    /* Calendar */
-    .cal-wrapper { display: grid; grid-template-columns: 28px repeat(7, 1fr); border: 1px solid var(--line); background: var(--paper); border-radius: 16px; overflow: hidden; }
+    /* Calendar with Horizontal Scroll on Small Screens & Internal Cell Scroll */
+    .cal-scroll-wrap {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
+    }
+    .cal-wrapper {
+      display: grid; grid-template-columns: 28px repeat(7, minmax(105px, 1fr));
+      min-width: 760px; background: var(--paper);
+    }
     .cal-day-head { background: var(--accent-soft); color: var(--ink); font-size: 11px; font-weight: 700; text-align: center; padding: 9px 4px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
     .cal-week-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; color: var(--muted); background: var(--paper-soft); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); }
-    .cal-cell { min-height: 88px; padding: 6px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; }
+    .cal-cell {
+      height: 112px; padding: 6px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      cursor: pointer; display: flex; flex-direction: column; overflow: hidden;
+    }
     .cal-cell:hover { background: var(--paper-soft); }
-    .cal-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .cal-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; flex-shrink: 0; }
+    .cal-tags-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
     .cal-num { font-size: 11px; font-weight: 700; color: var(--muted); }
     .cal-dots { display: flex; gap: 3px; }
     .cal-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
@@ -335,7 +349,7 @@
     .dot-nf { background: #d99b66; }
 
     .cal-legend { display: flex; gap: 14px; font-size: 11px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; align-items: center; }
-    .cal-tag { font-family: 'Caveat', cursive; font-size: 16px; line-height: 1.15; padding: 2px 6px; border-radius: 6px; margin-bottom: 3px; display: block; }
+    .cal-tag { font-family: 'Caveat', cursive; font-size: 16px; line-height: 1.15; padding: 2px 6px; border-radius: 6px; margin-bottom: 3px; display: block; word-break: break-word; }
     .tag-sage { background: var(--p-sage); }
     .tag-blush { background: var(--p-blush); }
     .tag-peach { background: var(--p-peach); }
@@ -395,11 +409,10 @@
     @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-48px) scale(1.3); } }
 
     @media (max-width: 820px) {
-      .page-viewport { padding: 14px 12px 96px; }
+      .page-viewport { padding: 14px 12px 110px; }
       .grid-2, .grid-4, .cal-bottom, .quick-actions-grid { grid-template-columns: 1fr; }
-      .cal-cell { min-height: 62px; }
       .brand span { display: none; }
-      .fab-wrap { right: 54px; bottom: 16px; }
+      .fab-wrap { right: 56px; bottom: 16px; }
     }
   </style>
 </head>
@@ -510,16 +523,17 @@
       </button>
     </div>
 
-    <!-- Sticker Drawer -->
+    <!-- Rich Sticker Drawer (With Faces & More Emojis!) -->
     <div class="sticker-drawer" id="stickerDrawer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <strong style="font-size:13px;">Επίλεξε Sticker (πάτα πάνω του για μέγεθος)</strong>
         <button class="dock-btn" onclick="toggleStickerDrawer()">✕</button>
       </div>
       <div class="sticker-tabs">
-        <button class="sticker-tab-btn active" onclick="renderStickerCategory('emojis', this)">Emojis</button>
+        <button class="sticker-tab-btn active" onclick="renderStickerCategory('faces', this)">Φατσούλες</button>
+        <button class="sticker-tab-btn" onclick="renderStickerCategory('emojis', this)">Emojis</button>
         <button class="sticker-tab-btn" onclick="renderStickerCategory('quotes', this)">Quotes</button>
-        <button class="sticker-tab-btn" onclick="renderStickerCategory('washi', this)">Washi Tape</button>
+        <button class="sticker-tab-btn" onclick="renderStickerCategory('washi', this)">Washi</button>
         <button class="sticker-tab-btn" onclick="renderStickerCategory('lifestyle', this)">Lifestyle</button>
       </div>
       <div class="sticker-grid" id="stickerGrid"></div>
@@ -530,12 +544,12 @@
         <canvas id="drawCanvas"></canvas>
         <div id="decorLayer"></div>
 
-        <!-- 1. MONTHLY CALENDAR -->
+        <!-- 1. MONTHLY CALENDAR (Full Page Per Month!) -->
         <section class="page-section active" id="tab-month">
           <div class="spread-header">
             <div>
               <div class="spread-title" id="monthTitle">2027 Ιανουάριος</div>
-              <div class="spread-sub">Κάνε swipe ή scroll για αλλαγή μήνα • Πάτα σε οποιαδήποτε μέρα για επιλογές</div>
+              <div class="spread-sub">Κάνε swipe ή πάτα βελάκια για αλλαγή ολόκληρης της σελίδας μήνα • Πάτα σε μέρα για επιλογές</div>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-soft" onclick="changeMonth(-1)">← Προηγ.</button>
@@ -543,7 +557,9 @@
             </div>
           </div>
           <div class="month-strip" id="monthStrip"></div>
-          <div id="calendarStage"><div class="cal-wrapper" id="calendarGrid"></div></div>
+          <div class="cal-scroll-wrap">
+            <div class="cal-wrapper" id="calendarGrid"></div>
+          </div>
           <div class="cal-legend">
             <span><i class="cal-dot dot-fast"></i> Fasting</span>
             <span><i class="cal-dot dot-period"></i> Κύκλος</span>
@@ -597,7 +613,6 @@
                 <div id="scheduleList"></div>
               </div>
 
-              <!-- Flexible Focus Timer -->
               <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                   <h3 style="margin:0;">⏳ Focus Timer</h3>
@@ -753,33 +768,54 @@
           <div class="grid-2" id="weeklyReportContent"></div>
         </section>
 
-        <!-- 5. FINANCES -->
+        <!-- 5. FINANCES (Monthly Expenses + Categories + Custom Categories!) -->
         <section class="page-section" id="tab-finance">
           <div class="spread-header">
             <div>
               <div class="spread-title">Οικονομικά & Κουμπαράς Στόχων</div>
-              <div class="spread-sub">Απλή παρακολούθηση μηνιαίων εξόδων και αποταμίευση για τα όνειρά σου</div>
+              <div class="spread-sub">Μηνιαία έξοδα ανά κατηγορία + κουμπαράδες αποταμίευσης</div>
             </div>
-            <button class="btn btn-soft" onclick="addSavingsJar()">+ Νέος Κουμπαράς</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <div class="date-nav">
+                <button onclick="shiftFinMonth(-1)">←</button>
+                <span class="date-label" id="finMonthLabel">Ιανουάριος 2027</span>
+                <button onclick="shiftFinMonth(1)">→</button>
+              </div>
+              <button class="btn btn-soft" onclick="addSavingsJar()">+ Κουμπαράς</button>
+              <button class="btn btn-soft" onclick="addExpenseCategory()">+ Κατηγορία</button>
+            </div>
           </div>
+
           <div class="grid-2">
-            <div class="card"><h3>🏺 Κουμπαράδες Στόχων</h3><div id="savingsJarsList"></div></div>
+            <!-- Monthly Expenses with Categories -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <h3 style="margin:0;">💳 Μηνιαία Έξοδα</h3>
+                <h3 style="margin:0;">💳 Έξοδα Μήνα</h3>
                 <span class="pill" id="totalExpensePill" style="background:var(--p-peach)">Σύνολο: 0€</span>
               </div>
-              <div style="display:grid;grid-template-columns:1.3fr 0.8fr auto;gap:6px;margin-bottom:10px;">
-                <input type="text" id="expTitle" placeholder="π.χ. Σούπερ μάρκετ, Καφές" />
-                <input type="number" id="expAmount" placeholder="€" min="0" step="0.5" onkeydown="if(event.key==='Enter') addExpense()" />
-                <button class="btn btn-accent" onclick="addExpense()">+</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+                <select id="expCatSelect"></select>
+                <input type="number" id="expAmount" placeholder="Ποσό (€)" min="0" step="0.5" onkeydown="if(event.key==='Enter') addExpense()" />
               </div>
+              <div style="display:flex;gap:6px;margin-bottom:12px;">
+                <input type="text" id="expTitle" placeholder="Σημείωση (προαιρετικό, π.χ. Lidl, καφές)" onkeydown="if(event.key==='Enter') addExpense()" />
+                <button class="btn btn-accent" onclick="addExpense()">+ Προσθήκη</button>
+              </div>
+
+              <!-- Category Totals Breakdown -->
+              <div id="expenseCategoryBreakdown" style="margin-bottom:12px;"></div>
               <div id="expensesList"></div>
+            </div>
+
+            <!-- Savings Jars -->
+            <div class="card">
+              <h3>🏺 Κουμπαράδες Στόχων</h3>
+              <div id="savingsJarsList"></div>
             </div>
           </div>
         </section>
 
-        <!-- 6. JUST TELL ME (With Checkboxes & Delete!) -->
+        <!-- 6. JUST TELL ME -->
         <section class="page-section" id="tab-tell">
           <div class="spread-header">
             <div>
@@ -874,7 +910,7 @@
         </section>
       </main>
 
-      <!-- Right-side Soft Pastel Index Tabs -->
+      <!-- Right-side Scrollable Soft Pastel Index Tabs -->
       <nav class="side-tabs">
         <button class="side-tab active" onclick="switchTab('month', this)">ΜΗΝΑΣ</button>
         <button class="side-tab" onclick="switchTab('day', this)">ΗΜΕΡΑ</button>
@@ -900,12 +936,35 @@
     let modalCalKey = null, modalIsoDate = null, modalSelectedColor = 'peach';
     let viewYear = new Date().getFullYear();
     let viewMonth = new Date().getMonth();
+    let finYear = viewYear;
+    let finMonth = viewMonth;
 
     function toISO(d) {
       const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     }
     let selectedDate = toISO(new Date());
+
+    /* Unique Page Key so Stickers & Drawings stay ONLY on the exact page (month/day/vision) */
+    function getCurrentPageKey() {
+      if (currentTab === 'month') return `month-${viewYear}-${viewMonth}`;
+      if (currentTab === 'day') return `day-${selectedDate}`;
+      if (currentTab === 'wellness') return `wellness-${selectedDate}`;
+      if (currentTab === 'vision') return `vision-${activeVisionId || 'overview'}`;
+      if (currentTab === 'finance') return `finance-${finYear}-${finMonth}`;
+      return currentTab;
+    }
+
+    const defaultExpenseCategories = [
+      '🛒 Σούπερ Μάρκετ',
+      '☕ Καφές & Φαγητό',
+      '🏠 Λογαριασμοί & Σπίτι',
+      '🚗 Μετακίνηση',
+      '💊 Υγεία & Φροντίδα',
+      '🛍️ Ψώνια',
+      '🎉 Διασκέδαση',
+      '📌 Άλλο'
+    ];
 
     const defaultData = {
       theme: '',
@@ -915,11 +974,8 @@
         '2027-0-14': [{ text: 'Ραντεβού 11:00', color: 'sage' }],
         '2027-0-22': [{ text: 'Δείπνο με φίλους', color: 'blush' }]
       },
-      monthRemembers: [
-        { id: 1, text: 'Κλείσε ραντεβού περιποίησης', done: false },
-        { id: 2, text: 'Αγορά δώρου γενεθλίων', done: false }
-      ],
-      monthNotes: '',
+      monthRemembersByMonth: {},
+      monthNotesByMonth: {},
       dailyLogs: {},
       wellness: {
         enabled: { fasting: true, period: true, nutrition: true, water: true },
@@ -938,11 +994,12 @@
         { id: 4, name: '🌙 Ύπνος πριν τις 12', days: [false, true, true, false, false, false, false] }
       ],
       finance: {
+        categories: [...defaultExpenseCategories],
         jars: [
           { id: 1, title: 'Καλοκαιρινό Ταξίδι', saved: 350, target: 1000 },
           { id: 2, title: 'Ανανέωση Σπιτιού', saved: 180, target: 600 }
         ],
-        expenses: [{ id: 1, title: 'Σούπερ Μάρκετ', amount: 48, date: toISO(new Date()) }]
+        expenses: [{ id: 1, title: 'Εβδομαδιαία ψώνια', category: '🛒 Σούπερ Μάρκετ', amount: 48, date: toISO(new Date()) }]
       },
       memories: [{ id: 1, cat: 'Ιδέα', text: 'Να αγοράσω ένα όμορφο αρωματικό κερί για το γραφείο', date: 'Πρόσφατα' }],
       balance: [
@@ -971,12 +1028,23 @@
     };
 
     let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
+    if (!data.monthRemembersByMonth) data.monthRemembersByMonth = {};
+    if (!data.monthNotesByMonth) data.monthNotesByMonth = {};
+    if (!data.finance) data.finance = structuredClone(defaultData.finance);
+    if (!Array.isArray(data.finance.categories)) data.finance.categories = [...defaultExpenseCategories];
     if (!Array.isArray(data.vision)) data.vision = structuredClone(defaultData.vision);
     data.vision.forEach(v => {
       if (!Array.isArray(v.photos)) v.photos = [];
       if (!Array.isArray(v.notes)) v.notes = [];
       if (!Array.isArray(v.steps)) v.steps = [];
     });
+
+    function getMonthKey() { return `${viewYear}-${viewMonth}`; }
+    function getMonthRemembers() {
+      const k = getMonthKey();
+      if (!data.monthRemembersByMonth[k]) data.monthRemembersByMonth[k] = [];
+      return data.monthRemembersByMonth[k];
+    }
 
     function getDayLog(dateStr = selectedDate) {
       if (!data.dailyLogs[dateStr]) {
@@ -1004,7 +1072,16 @@
 
     function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 
-    /* Theme Palette Popover (Fixed Reset!) */
+    function refreshPageDecorAndCanvas() {
+      selectedDecorId = null;
+      setTimeout(() => {
+        resizeCanvas();
+        loadCanvasForTab(getCurrentPageKey());
+        renderDecors();
+      }, 30);
+    }
+
+    /* Theme Palette Popover */
     const appThemes = [
       { id: '', name: 'Warm Linen', color: '#d8cab8' },
       { id: 'theme-sage', name: 'Botanical Sage', color: '#6f967c' },
@@ -1021,8 +1098,7 @@
         <button class="palette-item ${(data.theme || '') === t.id ? 'active' : ''}" onclick="setTheme('${t.id}')">
           <span class="palette-swatch" style="background:${t.color}"></span>
           <span>${t.name}</span>
-        </button>
-      `).join('');
+        </button>`).join('');
     }
     function togglePalettePopover() {
       const pop = document.getElementById('palettePopover');
@@ -1032,26 +1108,16 @@
     function setTheme(themeClass) {
       document.body.className = themeClass;
       data.theme = themeClass;
-      if (data.customAccent) {
-        data.customAccent = '';
-        document.documentElement.style.removeProperty('--accent');
-      }
-      saveData();
-      renderThemePalette();
+      if (data.customAccent) { data.customAccent = ''; document.documentElement.style.removeProperty('--accent'); }
+      saveData(); renderThemePalette();
     }
-    function setCustomAccent(hex) {
-      data.customAccent = hex;
-      document.documentElement.style.setProperty('--accent', hex);
-      saveData();
-    }
+    function setCustomAccent(hex) { data.customAccent = hex; document.documentElement.style.setProperty('--accent', hex); saveData(); }
     function resetThemeAndAccent() {
-      data.theme = '';
-      data.customAccent = '';
+      data.theme = ''; data.customAccent = '';
       document.body.className = '';
       document.documentElement.style.removeProperty('--accent');
       document.getElementById('customAccentPicker').value = '#8c7560';
-      saveData();
-      renderThemePalette();
+      saveData(); renderThemePalette();
       showToast('Παλέτα', 'Επαναφέρθηκε στο αρχικό θέμα (Warm Linen).');
     }
     if (data.theme) document.body.className = data.theme;
@@ -1061,11 +1127,8 @@
     }
 
     document.addEventListener('click', (e) => {
-      const pop = document.getElementById('palettePopover');
-      const btn = document.getElementById('paletteBtn');
-      if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) {
-        pop.classList.remove('open');
-      }
+      const pop = document.getElementById('palettePopover'), btn = document.getElementById('paletteBtn');
+      if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) pop.classList.remove('open');
     });
 
     function formatDateBadge(iso) {
@@ -1075,8 +1138,16 @@
       if (iso === tomIso) return 'Αύριο';
       return new Date(iso + 'T00:00:00').toLocaleDateString('el-GR', { weekday: 'short', day: 'numeric', month: 'short' });
     }
-    function shiftSelectedDate(delta) { const d = new Date(selectedDate + 'T00:00:00'); d.setDate(d.getDate() + delta); selectedDate = toISO(d); renderAll(); }
-    function resetSelectedDate() { selectedDate = toISO(new Date()); renderAll(); }
+    function shiftSelectedDate(delta) {
+      saveCanvasForTab(getCurrentPageKey());
+      const d = new Date(selectedDate + 'T00:00:00'); d.setDate(d.getDate() + delta); selectedDate = toISO(d);
+      renderAll(); refreshPageDecorAndCanvas();
+    }
+    function resetSelectedDate() {
+      saveCanvasForTab(getCurrentPageKey());
+      selectedDate = toISO(new Date());
+      renderAll(); refreshPageDecorAndCanvas();
+    }
 
     function showToast(title, body) {
       const stack = document.getElementById('toastStack');
@@ -1097,7 +1168,7 @@
     }
 
     function toggleCreativeDock() {
-      const dock = document.getElementById('creativeDock'); const fab = document.getElementById('fabMain');
+      const dock = document.getElementById('creativeDock'), fab = document.getElementById('fabMain');
       const isOpen = dock.classList.toggle('open'); fab.classList.toggle('open', isOpen);
       if (!isOpen) { document.getElementById('stickerDrawer').classList.remove('open'); setTool('select'); }
     }
@@ -1111,16 +1182,17 @@
     }
 
     function switchTab(tab, btn) {
-      saveCanvasForTab(currentTab); currentTab = tab; selectedDecorId = null;
+      saveCanvasForTab(getCurrentPageKey());
+      currentTab = tab;
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
       document.querySelectorAll('.side-tab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderAll();
-      setTimeout(() => { resizeCanvas(); loadCanvasForTab(currentTab); renderDecors(); }, 30);
+      refreshPageDecorAndCanvas();
     }
 
-    /* 1. Monthly Calendar + Rich Day Options Modal */
+    /* 1. Monthly Calendar (Full Page Turns + Per-Month Notes/Stickers) */
     const monthNames = ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
     const monthShort = ['ΙΑΝ','ΦΕΒ','ΜΑΡ','ΑΠΡ','ΜΑΪ','ΙΟΥΝ','ΙΟΥΛ','ΑΥΓ','ΣΕΠ','ΟΚΤ','ΝΟΕ','ΔΕΚ'];
     const dayHeads = ['ΔΕΥ','ΤΡΙ','ΤΕΤ','ΠΕΜ','ΠΑΡ','ΣΑΒ','ΚΥΡ'];
@@ -1128,29 +1200,37 @@
     let monthLock = false;
     function changeMonth(delta) {
       if (monthLock) return; monthLock = true;
-      const stage = document.getElementById('calendarStage');
-      stage.classList.add(delta > 0 ? 'slide-left' : 'slide-right');
+      saveCanvasForTab(getCurrentPageKey());
+      const pageEl = document.getElementById('tab-month');
+      pageEl.classList.add(delta > 0 ? 'slide-left' : 'slide-right');
       setTimeout(() => {
         viewMonth += delta;
         if (viewMonth < 0) { viewMonth = 11; viewYear--; }
         if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-        renderCalendar(); stage.classList.remove('slide-left', 'slide-right');
+        renderCalendar();
+        refreshPageDecorAndCanvas();
+        pageEl.classList.remove('slide-left', 'slide-right');
         setTimeout(() => { monthLock = false; }, 180);
-      }, 150);
+      }, 160);
     }
-    function jumpToMonth(m) { viewMonth = m; renderCalendar(); }
+    function jumpToMonth(m) {
+      saveCanvasForTab(getCurrentPageKey());
+      viewMonth = m;
+      renderCalendar();
+      refreshPageDecorAndCanvas();
+    }
 
-    const calStage = document.getElementById('calendarStage');
-    calStage.addEventListener('wheel', (e) => {
-      if (tool !== 'select') return;
-      if (Math.abs(e.deltaX) > 22 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); changeMonth(e.deltaX > 0 ? 1 : -1); }
-    }, { passive: false });
+    // Swipe on month page (except when horizontally scrolling the calendar table itself on small screens)
+    const monthSec = document.getElementById('tab-month');
     let touchStartX = 0, touchStartY = 0;
-    calStage.addEventListener('touchstart', (e) => { if (tool !== 'select') return; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
-    calStage.addEventListener('touchend', (e) => {
-      if (tool !== 'select') return;
-      const dx = e.changedTouches[0].clientX - touchStartX; const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) changeMonth(dx < 0 ? 1 : -1);
+    monthSec.addEventListener('touchstart', (e) => {
+      if (tool !== 'select' || e.target.closest('.cal-scroll-wrap')) return;
+      touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    monthSec.addEventListener('touchend', (e) => {
+      if (tool !== 'select' || e.target.closest('.cal-scroll-wrap')) return;
+      const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) changeMonth(dx < 0 ? 1 : -1);
     }, { passive: true });
 
     function openDayModal(calKey, isoDate, dayNum) {
@@ -1221,18 +1301,21 @@
             if (fastDates.has(iso)) dots += '<i class="cal-dot dot-fast" title="Fasting"></i>';
             if (periodDates.has(iso)) dots += '<i class="cal-dot dot-period" title="Κύκλος"></i>';
             if (nfDates.has(iso)) dots += '<i class="cal-dot dot-nf" title="Σημαντική ημερομηνία"></i>';
-            grid.innerHTML += `<div class="cal-cell" onclick="openDayModal('${key}', '${iso}', ${dayCounter})"><div class="cal-top-row"><span class="cal-num">${dayCounter}</span><span class="cal-dots">${dots}</span></div>${tagsHtml}</div>`;
+            grid.innerHTML += `<div class="cal-cell" onclick="openDayModal('${key}', '${iso}', ${dayCounter})">
+              <div class="cal-top-row"><span class="cal-num">${dayCounter}</span><span class="cal-dots">${dots}</span></div>
+              <div class="cal-tags-scroll">${tagsHtml}</div>
+            </div>`;
             dayCounter++;
           }
         }
       }
-      document.getElementById('monthNotes').value = data.monthNotes || '';
-      document.getElementById('monthRemList').innerHTML = data.monthRemembers.map(r => `<div class="check-row ${r.done ? 'done' : ''}"><input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleMonthRem(${r.id}, event)" /><span class="hand" style="flex:1">${r.text}</span><button class="dock-btn" onclick="deleteMonthRem(${r.id})">✕</button></div>`).join('');
+      document.getElementById('monthNotes').value = data.monthNotesByMonth[getMonthKey()] || '';
+      document.getElementById('monthRemList').innerHTML = getMonthRemembers().map(r => `<div class="check-row ${r.done ? 'done' : ''}"><input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleMonthRem(${r.id}, event)" /><span class="hand" style="flex:1">${r.text}</span><button class="dock-btn" onclick="deleteMonthRem(${r.id})">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Πρόσθεσε τι δεν θέλεις να ξεχάσεις αυτόν τον μήνα.</p>';
     }
-    function addMonthRemember() { const inp = document.getElementById('monthRemInput'); if (!inp.value.trim()) return; data.monthRemembers.push({ id: Date.now(), text: inp.value.trim(), done: false }); inp.value = ''; saveData(); renderCalendar(); }
-    function toggleMonthRem(id, e) { const item = data.monthRemembers.find(r => r.id === id); if (item) { item.done = !item.done; if (item.done) celebrate(e.clientX, e.clientY); saveData(); renderCalendar(); } }
-    function deleteMonthRem(id) { data.monthRemembers = data.monthRemembers.filter(r => r.id !== id); saveData(); renderCalendar(); }
-    function saveMonthNotes() { data.monthNotes = document.getElementById('monthNotes').value; saveData(); }
+    function addMonthRemember() { const inp = document.getElementById('monthRemInput'); if (!inp.value.trim()) return; getMonthRemembers().push({ id: Date.now(), text: inp.value.trim(), done: false }); inp.value = ''; saveData(); renderCalendar(); }
+    function toggleMonthRem(id, e) { const item = getMonthRemembers().find(r => r.id === id); if (item) { item.done = !item.done; if (item.done) celebrate(e.clientX, e.clientY); saveData(); renderCalendar(); } }
+    function deleteMonthRem(id) { data.monthRemembersByMonth[getMonthKey()] = getMonthRemembers().filter(r => r.id !== id); saveData(); renderCalendar(); }
+    function saveMonthNotes() { data.monthNotesByMonth[getMonthKey()] = document.getElementById('monthNotes').value; saveData(); }
 
     /* 2. Your Day + Flexible Focus Timer */
     function renderDay() {
@@ -1242,7 +1325,7 @@
       const firstAppt = log.schedule[0] ? `${log.schedule[0].text} στις ${log.schedule[0].time}` : 'ελεύθερο πρωινό';
       document.getElementById('morningGreeting').textContent = `«Καλημέρα! (${formatDateBadge(selectedDate)}) Έχεις ${firstAppt}, ${pending} εκκρεμότητες και λίγο ελεύθερο χρόνο το απόγευμα.»`;
       document.getElementById('scheduleList').innerHTML = log.schedule.sort((a,b) => a.time.localeCompare(b.time)).map(s => `<div class="check-row"><span class="pill" style="background:var(--p-peach)">${s.time}</span><span class="hand" style="flex:1">${s.text}</span><button class="dock-btn" onclick="deleteSchedule(${s.id})">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Κενό πρόγραμμα για αυτή την ημέρα.</p>';
-      document.getElementById('todayTasksList').innerHTML = log.tasks.map(t => `<div class="check-row ${t.done ? 'done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id}, event)" /><span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when || formatDateBadge(selectedDate)})</small></span><button class="dock-btn" onclick="deleteTask(${t.id})">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν καταχωρημένες εργασίες.</p>';
+      document.getElementById('todayTasksList').innerHTML = log.tasks.map(t => `<div class="check-row ${t.done ? 'done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}', event)" /><span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when || formatDateBadge(selectedDate)})</small></span><button class="dock-btn" onclick="deleteTask('${t.id}')">✕</button></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν καταχωρημένες εργασίες.</p>';
       document.getElementById('gratitudeInput').value = log.gratitude || '';
       document.getElementById('energyRange').value = log.energy || 7;
       document.getElementById('energyVal').textContent = log.energy || 7;
@@ -1258,7 +1341,7 @@
         { id: 5, time: '21:00', text: 'Βραδινό Daily Reflection & χαλάρωση' }
       ]; saveData(); renderDay(); celebrate();
     }
-    function addScheduleItem() { const time = document.getElementById('schedTime').value; const text = document.getElementById('schedText').value.trim(); if (!text) return; getDayLog().schedule.push({ id: Date.now(), time, text }); document.getElementById('schedText').value = ''; saveData(); renderDay(); }
+    function addScheduleItem() { const time = document.getElementById('schedTime').value, text = document.getElementById('schedText').value.trim(); if (!text) return; getDayLog().schedule.push({ id: Date.now(), time, text }); document.getElementById('schedText').value = ''; saveData(); renderDay(); }
     function deleteSchedule(id) { const log = getDayLog(); log.schedule = log.schedule.filter(s => s.id !== id); saveData(); renderDay(); }
     function addTask() { const inp = document.getElementById('taskInput'); if (!inp.value.trim()) return; getDayLog().tasks.push({ id: Date.now(), text: inp.value.trim(), done: false, when: formatDateBadge(selectedDate) }); inp.value = ''; saveData(); renderAll(); }
     function toggleTask(id, e) { const t = getDayLog().tasks.find(x => String(x.id) === String(id)); if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); } }
@@ -1388,24 +1471,86 @@
       document.getElementById('weeklyReportContent').innerHTML = `<div class="card"><h3>Ολοκληρώθηκαν σήμερα</h3><div class="spread-title">${done} εργασίες</div><p class="spread-sub">Έμειναν πίσω: ${left} • Fasting καταγραφές: ${(data.wellness.fastHistory || []).length}</p></div><div class="card"><h3>Μέσος όρος Life Balance</h3><div class="spread-title">${avgBal}%</div><p class="spread-sub">Πρόταση επόμενης εβδομάδας: Δώσε λίγη φροντίδα στον τομέα «${lowest.name}».</p></div>`;
     }
 
-    /* 5. Finances */
+    /* 5. Finances (Monthly Filter + Ready & Custom Categories) */
+    function shiftFinMonth(delta) {
+      saveCanvasForTab(getCurrentPageKey());
+      finMonth += delta;
+      if (finMonth < 0) { finMonth = 11; finYear--; }
+      if (finMonth > 11) { finMonth = 0; finYear++; }
+      renderFinance();
+      refreshPageDecorAndCanvas();
+    }
+    function addExpenseCategory() {
+      const name = prompt('Όνομα νέας κατηγορίας εξόδων (π.χ. 🐶 Κατοικίδιο, ✈️ Ταξίδια, 💅 Ομορφιά):');
+      if (!name || !name.trim()) return;
+      if (!data.finance.categories.includes(name.trim())) {
+        data.finance.categories.push(name.trim());
+        saveData(); renderFinance();
+      }
+    }
     function addSavingsJar() { const title = prompt('Όνομα κουμπαρά / στόχου:'); if (!title || !title.trim()) return; const target = Number(prompt('Ποσό στόχου σε €:', '500')) || 500; data.finance.jars.push({ id: Date.now(), title: title.trim(), saved: 0, target }); saveData(); renderFinance(); }
     function addToJar(id, amount) { const j = data.finance.jars.find(x => x.id === id); if (j) { j.saved = Math.max(0, j.saved + amount); if (j.saved >= j.target) celebrate(); saveData(); renderFinance(); } }
     function addCustomToJar(id) { const val = Number(prompt('Πόσα € θέλεις να προσθέσεις; (βάλε - για αφαίρεση)', '20')); if (!isNaN(val) && val !== 0) addToJar(id, val); }
     function deleteJar(id) { data.finance.jars = data.finance.jars.filter(x => x.id !== id); saveData(); renderFinance(); }
-    function addExpense() { const title = document.getElementById('expTitle').value.trim(), amount = Number(document.getElementById('expAmount').value); if (!title || !amount) return; data.finance.expenses.unshift({ id: Date.now(), title, amount, date: toISO(new Date()) }); document.getElementById('expTitle').value = ''; document.getElementById('expAmount').value = ''; saveData(); renderFinance(); }
+
+    function addExpense() {
+      const cat = document.getElementById('expCatSelect').value;
+      const title = document.getElementById('expTitle').value.trim() || cat;
+      const amount = Number(document.getElementById('expAmount').value);
+      if (!amount || amount <= 0) return;
+      const now = new Date();
+      const day = (finYear === now.getFullYear() && finMonth === now.getMonth()) ? now.getDate() : 1;
+      const dateIso = `${finYear}-${String(finMonth + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      data.finance.expenses.unshift({ id: Date.now(), title, category: cat, amount, date: dateIso });
+      document.getElementById('expTitle').value = ''; document.getElementById('expAmount').value = '';
+      saveData(); renderFinance();
+    }
     function deleteExpense(id) { data.finance.expenses = data.finance.expenses.filter(x => x.id !== id); saveData(); renderFinance(); }
+
     function renderFinance() {
+      document.getElementById('finMonthLabel').textContent = `${monthNames[finMonth]} ${finYear}`;
+      const sel = document.getElementById('expCatSelect');
+      const prevVal = sel.value;
+      sel.innerHTML = data.finance.categories.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (prevVal && data.finance.categories.includes(prevVal)) sel.value = prevVal;
+
+      const monthPrefix = `${finYear}-${String(finMonth + 1).padStart(2,'0')}`;
+      const monthExps = data.finance.expenses.filter(e => (e.date || '').startsWith(monthPrefix));
+      const total = monthExps.reduce((s, e) => s + e.amount, 0);
+      document.getElementById('totalExpensePill').textContent = `Σύνολο μήνα: ${total.toFixed(2)}€`;
+
+      // Category totals
+      const byCat = {};
+      monthExps.forEach(e => {
+        const c = e.category || '📌 Άλλο';
+        byCat[c] = (byCat[c] || 0) + e.amount;
+      });
+      const catEntries = Object.entries(byCat).sort((a,b) => b[1] - a[1]);
+      document.getElementById('expenseCategoryBreakdown').innerHTML = catEntries.length
+        ? `<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:var(--paper-soft);border-radius:12px;">
+            ${catEntries.map(([c, sum]) => `<span class="pill" style="background:var(--paper);border:1px solid var(--line);">${c}: <b>${sum.toFixed(2)}€</b></span>`).join('')}
+          </div>`
+        : '';
+
+      document.getElementById('expensesList').innerHTML = monthExps.map(e => `
+        <div class="check-row" style="justify-content:space-between;">
+          <div>
+            <span class="pill" style="background:var(--p-sage);margin-right:6px;">${e.category || '📌 Άλλο'}</span>
+            <span>${e.title} <small style="color:var(--muted)">(${e.date})</small></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong>${e.amount.toFixed(2)}€</strong>
+            <button class="dock-btn" onclick="deleteExpense(${e.id})">✕</button>
+          </div>
+        </div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν έχουν καταχωρηθεί έξοδα για αυτόν τον μήνα.</p>';
+
       document.getElementById('savingsJarsList').innerHTML = data.finance.jars.map(j => {
         const pct = Math.min(100, Math.round((j.saved / j.target) * 100));
         return `<div style="padding:12px;background:var(--paper-soft);border-radius:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${j.title}</strong><button class="dock-btn" onclick="deleteJar(${j.id})">✕</button></div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${j.saved}€ / ${j.target}€ (${pct}%)</div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sage" onclick="addToJar(${j.id}, 10)">+10€</button><button class="btn btn-sky" onclick="addToJar(${j.id}, 50)">+50€</button><button class="btn btn-soft" onclick="addCustomToJar(${j.id})">+ Ποσό</button></div></div>`;
-      }).join('') || '<p style="font-size:13px;color:var(--muted);">Πάτα «+ Νέος Κουμπαράς» για να ξεκινήσεις.</p>';
-      const total = data.finance.expenses.reduce((s, e) => s + e.amount, 0);
-      document.getElementById('totalExpensePill').textContent = `Σύνολο: ${total.toFixed(2)}€`;
-      document.getElementById('expensesList').innerHTML = data.finance.expenses.map(e => `<div class="check-row" style="justify-content:space-between;"><span>${e.title} <small style="color:var(--muted)">(${e.date})</small></span><div style="display:flex;align-items:center;gap:8px;"><strong>${e.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteExpense(${e.id})">✕</button></div></div>`).join('') || '<p style="font-size:12px;color:var(--muted);">Δεν έχουν καταχωρηθεί έξοδα.</p>';
+      }).join('') || '<p style="font-size:13px;color:var(--muted);">Πάτα «+ Κουμπαράς» για να ξεκινήσεις.</p>';
     }
 
-    /* 6. Just Tell Me (Live Speech + Checkboxes & Delete!) */
+    /* 6. Just Tell Me */
     function renderTellTasks() {
       const log = getDayLog(toISO(new Date()));
       document.getElementById('tellTasksList').innerHTML = log.tasks.map(t => `
@@ -1413,24 +1558,11 @@
           <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTellTask('${t.id}', event)" />
           <span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when || 'Σήμερα'})</small></span>
           <button type="button" class="dock-btn" onclick="deleteTellTask('${t.id}')">✕</button>
-        </div>
-      `).join('') || '<p style="font-size:13px;color:var(--muted);">Δεν υπάρχουν ακόμα εργασίες. Πες ή γράψε κάτι παραπάνω!</p>';
+        </div>`).join('') || '<p style="font-size:13px;color:var(--muted);">Δεν υπάρχουν ακόμα εργασίες. Πες ή γράψε κάτι παραπάνω!</p>';
     }
-    function toggleTellTask(id, e) {
-      const log = getDayLog(toISO(new Date()));
-      const t = log.tasks.find(x => String(x.id) === String(id));
-      if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); }
-    }
-    function deleteTellTask(id) {
-      const log = getDayLog(toISO(new Date()));
-      log.tasks = log.tasks.filter(x => String(x.id) !== String(id));
-      saveData(); renderAll();
-    }
-    function clearDoneTellTasks() {
-      const log = getDayLog(toISO(new Date()));
-      log.tasks = log.tasks.filter(x => !x.done);
-      saveData(); renderAll();
-    }
+    function toggleTellTask(id, e) { const log = getDayLog(toISO(new Date())); const t = log.tasks.find(x => String(x.id) === String(id)); if (t) { t.done = !t.done; if (t.done) celebrate(e.clientX, e.clientY); saveData(); renderAll(); } }
+    function deleteTellTask(id) { const log = getDayLog(toISO(new Date())); log.tasks = log.tasks.filter(x => String(x.id) !== String(id)); saveData(); renderAll(); }
+    function clearDoneTellTasks() { const log = getDayLog(toISO(new Date())); log.tasks = log.tasks.filter(x => !x.done); saveData(); renderAll(); }
 
     function parseNaturalInput() {
       const raw = document.getElementById('tellInput').value.trim(); if (!raw) return;
@@ -1441,75 +1573,43 @@
       parts.forEach(p => log.tasks.unshift({ id: Date.now() + Math.floor(Math.random() * 10000), text: p, done: false, when: foundDay }));
       saveData(); renderAll();
       document.getElementById('tellFeedback').textContent = `✓ Προστέθηκαν ${parts.length} εργασίες για: ${foundDay}!`;
-      document.getElementById('tellInput').value = '';
-      celebrate();
+      document.getElementById('tellInput').value = ''; celebrate();
     }
 
     let activeRecognition = null;
     function setVoiceUI(listening, msg = '') {
-      const topBtn = document.getElementById('micTopBtn');
-      const tellBtn = document.getElementById('voiceTellBtn');
-      const status = document.getElementById('voiceStatus');
+      const topBtn = document.getElementById('micTopBtn'), tellBtn = document.getElementById('voiceTellBtn'), status = document.getElementById('voiceStatus');
       if (topBtn) topBtn.classList.toggle('listening', listening);
       if (tellBtn) tellBtn.textContent = listening ? '⏹ Ακούω... (Πάτα για τέλος)' : '🎙️ Φωνητική Εντολή (Ελληνικά)';
       if (status) status.textContent = msg;
     }
-
     function runVoice(cb) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        showToast('Φωνητική Εντολή', 'Ο browser δεν υποστηρίζει αναγνώριση ομιλίας. Μπορείς να πατήσεις στο πλαίσιο κειμένου και να χρησιμοποιήσεις το μικρόφωνο του πληκτρολογίου.');
-        return;
-      }
-      if (activeRecognition) {
-        activeRecognition.stop();
-        activeRecognition = null;
-        setVoiceUI(false, '');
-        return;
-      }
+      if (!SR) { showToast('Φωνητική Εντολή', 'Ο browser δεν υποστηρίζει αναγνώριση ομιλίας. Μπορείς να πατήσεις στο πλαίσιο κειμένου και να χρησιμοποιήσεις το μικρόφωνο του πληκτρολογίου.'); return; }
+      if (activeRecognition) { activeRecognition.stop(); activeRecognition = null; setVoiceUI(false, ''); return; }
       try {
-        const rec = new SR();
-        activeRecognition = rec;
-        rec.lang = 'el-GR';
-        rec.continuous = false;
-        rec.interimResults = true;
+        const rec = new SR(); activeRecognition = rec; rec.lang = 'el-GR'; rec.continuous = false; rec.interimResults = true;
         let finalTranscript = '';
-
-        rec.onstart = () => {
-          setVoiceUI(true, 'Μίλα τώρα στα Ελληνικά...');
-          showToast('🎙️ Ακούω...', 'Μίλα καθαρά και περίμενε 1–2 δευτερόλεπτα.');
-        };
+        rec.onstart = () => { setVoiceUI(true, 'Μίλα τώρα στα Ελληνικά...'); showToast('🎙️ Ακούω...', 'Μίλα καθαρά και περίμενε 1–2 δευτερόλεπτα.'); };
         rec.onresult = (e) => {
           let interim = '';
           for (let i = e.resultIndex; i < e.results.length; i++) {
             const tr = e.results[i][0].transcript;
-            if (e.results[i].isFinal) finalTranscript += tr;
-            else interim += tr;
+            if (e.results[i].isFinal) finalTranscript += tr; else interim += tr;
           }
           document.getElementById('tellInput').value = (finalTranscript + interim).trim();
-          if (finalTranscript.trim()) {
-            setVoiceUI(false, `Άκουσα: «${finalTranscript.trim()}»`);
-            cb(finalTranscript.trim());
-          }
+          if (finalTranscript.trim()) { setVoiceUI(false, `Άκουσα: «${finalTranscript.trim()}»`); cb(finalTranscript.trim()); }
         };
         rec.onerror = (e) => {
           let reason = 'Δεν μπόρεσα να σε ακούσω.';
           if (e.error === 'not-allowed') reason = 'Δώσε άδεια μικροφώνου από τις ρυθμίσεις του browser.';
           else if (e.error === 'no-speech') reason = 'Δεν ακούστηκε φωνή. Δοκίμασε ξανά.';
-          else if (e.error === 'network') reason = 'Χρειάζεται σύνδεση στο internet για φωνητική εντολή.';
-          setVoiceUI(false, reason);
-          showToast('Μικρόφωνο', reason);
+          else if (e.error === 'network') reason = 'Χρειάζεται σύνδεση στο internet.';
+          setVoiceUI(false, reason); showToast('Μικρόφωνο', reason);
         };
-        rec.onend = () => {
-          activeRecognition = null;
-          setVoiceUI(false, document.getElementById('voiceStatus')?.textContent || '');
-        };
+        rec.onend = () => { activeRecognition = null; setVoiceUI(false, document.getElementById('voiceStatus')?.textContent || ''); };
         rec.start();
-      } catch (err) {
-        activeRecognition = null;
-        setVoiceUI(false, '');
-        showToast('Μικρόφωνο', 'Δεν ήταν δυνατή η εκκίνηση του μικροφώνου.');
-      }
+      } catch (err) { activeRecognition = null; setVoiceUI(false, ''); showToast('Μικρόφωνο', 'Δεν ήταν δυνατή η εκκίνηση του μικροφώνου.'); }
     }
     function startVoiceIntoTell() { runVoice((t) => { document.getElementById('tellInput').value = t; parseNaturalInput(); }); }
     function startVoiceQuick() { switchTab('tell', document.querySelectorAll('.side-tab')[5]); startVoiceIntoTell(); }
@@ -1538,7 +1638,6 @@
       if (v) { if (!Array.isArray(v.photos)) v.photos = []; if (!Array.isArray(v.notes)) v.notes = []; if (!Array.isArray(v.steps)) v.steps = []; }
       return v;
     }
-
     function renderVision() {
       const overview = document.getElementById('visionOverview'), detail = document.getElementById('visionDetail');
       if (!activeVisionId) {
@@ -1591,8 +1690,8 @@
           </div>`;
       }
     }
-    function openVisionSection(id) { activeVisionId = id; renderVision(); viewport.scrollTop = 0; }
-    function closeVisionSection() { activeVisionId = null; renderVision(); }
+    function openVisionSection(id) { saveCanvasForTab(getCurrentPageKey()); activeVisionId = id; renderVision(); viewport.scrollTop = 0; refreshPageDecorAndCanvas(); }
+    function closeVisionSection() { saveCanvasForTab(getCurrentPageKey()); activeVisionId = null; renderVision(); refreshPageDecorAndCanvas(); }
     function addCustomVisionCategory() { const title = prompt('Όνομα νέας ενότητας ονείρων:'); if (!title || !title.trim()) return; const sub = prompt('Μικρή περιγραφή:') || 'Η προσωπική μου ενότητα'; data.vision.push({ id: 'v_' + Date.now(), title: title.trim(), sub, img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80', photos: [], notes: [], steps: [] }); saveData(); renderVision(); }
     function handleVisionPhotoUpload(e) { const file = e.target.files[0]; if (!file || !activeVisionId) return; const v = getActiveVision(); if (!v) return; const reader = new FileReader(); reader.onload = () => { const caption = prompt('Μικρή λεζάντα (προαιρετικό):') || ''; v.photos.unshift({ id: Date.now(), img: reader.result, caption }); saveData(); renderVision(); e.target.value = ''; }; reader.readAsDataURL(file); }
     function deleteVisionPhoto(pid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.photos = v.photos.filter(p => String(p.id) !== String(pid)); saveData(); renderVision(); } }
@@ -1602,7 +1701,7 @@
     function toggleVisionStep(sid, e) { const v = getActiveVision(); if (!v) return; const s = v.steps.find(x => String(x.id) === String(sid)); if (s) { s.done = !s.done; if (s.done) celebrate(e.clientX, e.clientY); saveData(); renderVision(); } }
     function deleteVisionStep(sid, e) { if (e) e.stopPropagation(); const v = getActiveVision(); if (v) { v.steps = v.steps.filter(s => String(s.id) !== String(sid)); saveData(); renderVision(); } }
 
-    /* Drawing Canvas */
+    /* Drawing Canvas (Scoped per exact page key!) */
     const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d'), viewport = document.getElementById('pageViewport');
     const penColors = ['#342f2a', '#7c6f64', '#5c7c65', '#b87a82', '#c48668', '#5c7d99'];
     const markerColors = [
@@ -1630,22 +1729,24 @@
       else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = strokeColor; ctx.lineWidth = 2.4; }
     }
     function moveDraw(e) { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-    function endDraw() { if (!isDrawing) return; isDrawing = false; ctx.closePath(); saveCanvasForTab(currentTab); }
+    function endDraw() { if (!isDrawing) return; isDrawing = false; ctx.closePath(); saveCanvasForTab(getCurrentPageKey()); }
     canvas.addEventListener('mousedown', startDraw); canvas.addEventListener('mousemove', moveDraw); window.addEventListener('mouseup', endDraw);
     canvas.addEventListener('touchstart', startDraw, { passive: false }); canvas.addEventListener('touchmove', moveDraw, { passive: false }); window.addEventListener('touchend', endDraw);
-    function saveCanvasForTab(tab) { if (!canvas.width || !canvas.height) return; data.drawings[tab] = canvas.toDataURL(); saveData(); }
-    function loadCanvasForTab(tab) { ctx.clearRect(0, 0, canvas.width, canvas.height); if (data.drawings[tab]) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = data.drawings[tab]; } }
-    function clearCurrentCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); delete data.drawings[currentTab]; saveData(); }
+    function saveCanvasForTab(key) { if (!canvas.width || !canvas.height) return; data.drawings[key] = canvas.toDataURL(); saveData(); }
+    function loadCanvasForTab(key) { ctx.clearRect(0, 0, canvas.width, canvas.height); if (data.drawings[key]) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = data.drawings[key]; } }
+    function clearCurrentCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); delete data.drawings[getCurrentPageKey()]; saveData(); }
 
-    /* Stickers + Resizable / Rotatable / Styled Stick-it Notes */
+    /* Stickers (With Faces + Expanded Emojis, Scoped Per Exact Page!) */
     const stickerLibrary = {
-      emojis: ['✨','🤍','🌿','🌸','☀️','🌙','⭐','☁️','🦋','🌷','🍵','☕','🥐','🥑','🥗','💧','📌','💡','🎯','✅','🔥','💫','🌊','✈️','🕊️','🍀','🌻','🍋','🎀','🧸'],
-      lifestyle: ['🧘‍♀️','🏃‍♀️','💪','📚','💻','🎨','🎧','🛍️','🏡','🚗','🏖️','🎬','🎵','🧴','🥂','📅','⏰','📝','💼','💰','🎓','🎉','⏱️','🥗','💧'],
+      faces: ['😊','🥰','😍','😌','🥹','🥳','😎','🤩','🤗','😇','😴','🥱','🤔','😅','😂','🤣','😉','🤭','🫠','😮‍💨','😤','🥺','😭','🤯','🥶','🥵','🤒','🫶','🙌','👏','👍','✌️','🤞','🙏','💃','🕺'],
+      emojis: ['✨','🤍','🤎','💚','🩵','💛','🩷','❤️','🌿','🌸','🌼','🌻','🌷','🍀','☀️','🌙','⭐','☁️','🌈','🦋','🐝','🕊️','🌊','🔥','💫','🫧','🎀','🧸','🎈','🎉','🎁','💌','📌','💡','🎯','✅','💎','👑','✈️','🏖️','⛰️','🏡'],
+      lifestyle: ['☕','🍵','🧋','🥐','🥞','🥑','🥗','🍓','🍒','🍋','🍰','🥂','💧','🧘‍♀️','🏃‍♀️','💪','🚲','📚','💻','🎨','🎧','🛍️','🚗','🎬','🎵','🧴','💅','🛁','📅','⏰','📝','💼','💰','🎓','⏱️','🕯️'],
       quotes: [
         { text: '✨ You got this', bg: '#fae8dc' }, { text: '🌿 Slow & steady', bg: '#e4efe6' },
         { text: '🤍 Self-care day', bg: '#f6e6e8' }, { text: '☀️ Good energy', bg: '#faf1d2' },
         { text: '☕ Coffee first', bg: '#f2ede4' }, { text: '🎯 Focus mode', bg: '#e4eef5' },
-        { text: '💧 Stay hydrated', bg: '#e4eef5' }, { text: '✅ Done & proud', bg: '#e4efe6' }
+        { text: '💧 Stay hydrated', bg: '#e4eef5' }, { text: '✅ Done & proud', bg: '#e4efe6' },
+        { text: '🌸 Grateful', bg: '#f6e6e8' }, { text: '📌 Don’t forget!', bg: '#faf1d2' }
       ],
       washi: [
         { label: 'Sage Tape', bg: 'repeating-linear-gradient(45deg, #c9decb, #c9decb 8px, #e4f0e6 8px, #e4f0e6 16px)' },
@@ -1658,15 +1759,19 @@
     };
     const stickyColors = ['#faf1d2', '#e4efe6', '#f6e6e8', '#fae8dc', '#e4eef5', '#ffffff'];
 
-    function toggleStickerDrawer() { const d = document.getElementById('stickerDrawer'); d.classList.toggle('open'); if (d.classList.contains('open')) renderStickerCategory('emojis', document.querySelector('.sticker-tab-btn')); }
+    function toggleStickerDrawer() { const d = document.getElementById('stickerDrawer'); d.classList.toggle('open'); if (d.classList.contains('open')) renderStickerCategory('faces', document.querySelector('.sticker-tab-btn')); }
     function renderStickerCategory(cat, btn) {
       document.querySelectorAll('.sticker-tab-btn').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active');
       const grid = document.getElementById('stickerGrid'); grid.className = 'sticker-grid' + ((cat === 'quotes' || cat === 'washi') ? ' wide' : '');
-      if (cat === 'emojis' || cat === 'lifestyle') grid.innerHTML = stickerLibrary[cat].map(em => `<button class="sticker-pick" onclick="placeSticker('emoji', '${em}')">${em}</button>`).join('');
+      if (cat === 'faces' || cat === 'emojis' || cat === 'lifestyle') grid.innerHTML = stickerLibrary[cat].map(em => `<button class="sticker-pick" onclick="placeSticker('emoji', '${em}')">${em}</button>`).join('');
       else if (cat === 'quotes') grid.innerHTML = stickerLibrary.quotes.map((q, i) => `<button class="sticker-pick quote-pick" style="background:${q.bg}" onclick="placeQuoteSticker(${i})">${q.text}</button>`).join('');
       else if (cat === 'washi') grid.innerHTML = stickerLibrary.washi.map((w, i) => `<button class="sticker-pick tape-pick" style="background:${w.bg}" onclick="placeWashi(${i})">${w.label}</button>`).join('');
     }
-    function getTabDecors() { if (!data.decors[currentTab]) data.decors[currentTab] = []; return data.decors[currentTab]; }
+    function getTabDecors() {
+      const key = getCurrentPageKey();
+      if (!data.decors[key]) data.decors[key] = [];
+      return data.decors[key];
+    }
     function spawnCoords() { return { x: 90 + Math.floor(Math.random() * 140), y: (viewport.scrollTop || 0) + 90 + Math.floor(Math.random() * 100) }; }
 
     function placeSticker(type, val) { const p = spawnCoords(), id = Date.now(); getTabDecors().push({ id, type, x: p.x, y: p.y, text: val, scale: 1, rot: 0 }); selectedDecorId = id; saveData(); renderDecors(); }
@@ -1731,16 +1836,16 @@
     }
     function updateDecorText(id, val) { const it = getTabDecors().find(x => x.id === id); if (it) { it.text = val; saveData(); } }
     function updateDecorCaption(id, val) { const it = getTabDecors().find(x => x.id === id); if (it) { it.caption = val; saveData(); } }
-    function deleteDecor(id, e) { if (e) e.stopPropagation(); data.decors[currentTab] = getTabDecors().filter(x => x.id !== id); if (selectedDecorId === id) selectedDecorId = null; saveData(); renderDecors(); }
+    function deleteDecor(id, e) { if (e) e.stopPropagation(); data.decors[getCurrentPageKey()] = getTabDecors().filter(x => x.id !== id); if (selectedDecorId === id) selectedDecorId = null; saveData(); renderDecors(); }
 
     /* Backup */
     function exportData() { const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vyora-backup.json'; a.click(); }
-    function importData(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { data = JSON.parse(reader.result); saveData(); if (data.theme !== undefined) document.body.className = data.theme; renderAll(); loadCanvasForTab(currentTab); renderDecors(); }; reader.readAsText(file); }
+    function importData(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { data = JSON.parse(reader.result); saveData(); if (data.theme !== undefined) document.body.className = data.theme; renderAll(); refreshPageDecorAndCanvas(); }; reader.readAsText(file); }
 
     function renderAll() { renderCalendar(); renderDay(); renderWellness(); renderWeekly(); renderFinance(); renderTellTasks(); renderMemories(); renderBalance(); renderReflections(); renderReschedule(); renderNeverForget(); renderVision(); }
-    window.addEventListener('resize', () => { resizeCanvas(); loadCanvasForTab(currentTab); });
+    window.addEventListener('resize', () => { resizeCanvas(); loadCanvasForTab(getCurrentPageKey()); });
     renderPalette(); renderFocusClock(); renderAll();
-    setTimeout(() => { resizeCanvas(); loadCanvasForTab(currentTab); renderDecors(); }, 60);
+    refreshPageDecorAndCanvas();
   </script>
 </body>
 </html>
