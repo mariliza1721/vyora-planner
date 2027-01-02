@@ -30,11 +30,11 @@
 
     .top-bar { height:52px; padding:0 18px; background:rgba(255,255,255,.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; z-index:40; flex-shrink:0; }
     .brand { display:flex; align-items:baseline; gap:9px; }
-    .brand h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:23px; font-weight:700; letter-spacing:-0.4px; text-transform:lowercase; }
+    .brand h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:23px; font-weight:700; letter-spacing:-.4px; text-transform:lowercase; }
     .brand span { font-size:11px; color:var(--muted); font-style:italic; }
     .top-actions { display:flex; align-items:center; gap:8px; position:relative; }
 
-    .icon-btn { width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:.18s; }
+    .icon-btn { width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:.18s; flex-shrink:0; }
     .icon-btn svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
     .icon-btn:hover { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
     .icon-btn.notif-on,.icon-btn.listening { background:var(--accent); border-color:var(--accent); color:#fff; }
@@ -59,7 +59,9 @@
     .modal-card { width:100%; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,.18); max-height:88vh; overflow-y:auto; }
     .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--line); }
     .modal-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; }
-    .tag-color-row { display:flex; gap:8px; margin:8px 0 12px; align-items:center; }
+    .modal-input-row { display:flex; gap:6px; margin-top:6px; align-items:center; }
+    .modal-voice-status { font-size:11px; color:var(--muted); margin-top:4px; min-height:14px; }
+    .tag-color-row { display:flex; gap:8px; margin:6px 0 12px; align-items:center; }
     .tag-swatch { width:24px; height:24px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
     .tag-swatch.active { border-color:var(--ink); transform:scale(1.12); }
     .quick-actions-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
@@ -78,7 +80,6 @@
     .color-dot { width:20px; height:20px; border-radius:50%; border:2px solid rgba(0,0,0,.08); cursor:pointer; }
     .color-dot.active { border-color:var(--ink); transform:scale(1.18); }
 
-    /* Sticker & Sticky-Shape Drawers */
     .sticker-drawer { position:fixed; bottom:86px; right:62px; width:355px; max-width:calc(100vw - 30px); background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 45px rgba(0,0,0,.14); padding:12px; z-index:95; display:none; }
     .sticker-drawer.open { display:block; }
     .sticker-tabs { display:flex; gap:5px; margin-bottom:10px; border-bottom:1px solid var(--line); padding-bottom:8px; flex-wrap:wrap; }
@@ -110,14 +111,12 @@
     .ctrl-btn.del { background:#332e29; color:#fff; border-color:#332e29; }
     .mini-swatch { width:15px; height:15px; border-radius:50%; border:1px solid rgba(0,0,0,.18); cursor:pointer; }
 
-    /* Shaped SVG Stick-it Notes */
     .sticky-note { position:absolute; filter:drop-shadow(0 8px 14px rgba(0,0,0,.10)); }
     .sticky-note .sticky-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; display:block; overflow:visible; }
     .sticky-note.style-pin::before { content:'📌'; position:absolute; top:-8px; left:50%; transform:translateX(-50%); font-size:18px; z-index:4; pointer-events:none; }
     .sticky-note.style-tape::before { content:''; position:absolute; top:-6px; left:50%; transform:translateX(-50%) rotate(-2deg); width:64px; height:16px; background:rgba(255,255,255,.72); border:1px solid rgba(0,0,0,.07); z-index:4; pointer-events:none; }
     .sticky-note.style-clip::before { content:'📎'; position:absolute; top:-9px; right:26px; font-size:19px; transform:rotate(12deg); z-index:4; pointer-events:none; }
     .sticky-note textarea { position:absolute; z-index:2; width:auto; height:auto; border:none; background:transparent; resize:none; font-family:'Caveat',cursive; font-size:19px; color:#3d3528; outline:none; line-height:1.18; padding:0; }
-
     .sticky-note.shape-rect { width:192px; height:168px; }
     .sticky-note.shape-rect textarea { top:18px; right:18px; bottom:18px; left:18px; text-align:left; }
     .sticky-note.shape-flower { width:218px; height:218px; }
@@ -177,7 +176,7 @@
     .cat-chip.add-chip { background:transparent; border-style:dashed; color:var(--muted); }
 
     .year-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
-    .year-table th,.year-table td { padding:8px 8px; text-align:right; border-bottom:1px dashed var(--line); }
+    .year-table th,.year-table td { padding:8px; text-align:right; border-bottom:1px dashed var(--line); }
     .year-table th:first-child,.year-table td:first-child { text-align:left; font-weight:600; }
     .year-table tr.month-row { cursor:pointer; transition:.12s; }
     .year-table tr.month-row:hover { background:var(--paper-soft); }
@@ -287,7 +286,7 @@
       </div>
     </div>
 
-    <!-- Date Options Modal -->
+    <!-- Date Options Modal (with simple SVG mic button matching the top bar) -->
     <div class="modal-backdrop" id="dayModal" onclick="if(event.target===this) closeDayModal()">
       <div class="modal-card">
         <div class="modal-head">
@@ -295,10 +294,14 @@
           <button class="dock-btn" onclick="closeDayModal()">✕</button>
         </div>
         <label style="font-size:12px;font-weight:700;color:var(--muted);">Προσθήκη σημείωσης / ραντεβού στον μήνα</label>
-        <div style="display:flex;gap:6px;margin-top:6px;">
-          <input type="text" id="dayModalEventInput" placeholder="π.χ. Ραντεβού 18:00, Γενέθλια..." onkeydown="if(event.key==='Enter') saveDayModalEvent()" />
-          <button class="btn btn-accent" onclick="saveDayModalEvent()">+</button>
+        <div class="modal-input-row">
+          <input type="text" id="dayModalEventInput" placeholder="π.χ. Ραντεβού 18:00, Γενέθλια..." onkeydown="if(event.key==='Enter') saveDayModalEvent()" style="flex:1;" />
+          <button type="button" class="icon-btn" id="dayModalMicBtn" onclick="startVoiceInDayModal()" title="Φωνητική εντολή">
+            <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <button type="button" class="btn btn-accent" onclick="saveDayModalEvent()" style="flex-shrink:0;">+</button>
         </div>
+        <div class="modal-voice-status" id="dayModalVoiceStatus"></div>
         <div class="tag-color-row">
           <span style="font-size:11px;color:var(--muted);">Χρώμα:</span>
           <button class="tag-swatch active" style="background:var(--p-peach)" onclick="selectModalColor('peach',this)"></button>
@@ -552,7 +555,6 @@
               </div>
               <div id="incomesList"></div>
             </div>
-
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🧾 Πάγια &amp; Λογαριασμοί</h3><span class="pill" id="totalBillsPill" style="background:var(--p-butter)">0.00€</span></div>
               <div class="cat-chips" id="billCatChips"></div>
@@ -563,7 +565,6 @@
               </div>
               <div id="billsList"></div>
             </div>
-
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">💳 Καθημερινά Έξοδα</h3><span class="pill" id="totalExpensePill" style="background:var(--p-peach)">0.00€</span></div>
               <div class="cat-chips" id="expCatChips"></div>
@@ -575,21 +576,17 @@
               <div id="expenseCategoryBreakdown" style="margin-bottom:12px;"></div>
               <div id="expensesList"></div>
             </div>
-
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🏺 Κουμπαράδες Στόχων</h3><span class="pill" id="totalJarsPill" style="background:var(--p-sky)">0€</span></div>
               <div id="savingsJarsList"></div>
             </div>
           </div>
-
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <h3 style="margin:0;">📅 Σύνοψη Έτους (<span id="finYearTitle">2027</span>)</h3>
               <div style="display:flex;gap:6px;flex-wrap:wrap;" id="finYearPills"></div>
             </div>
-            <div style="overflow-x:auto;">
-              <table class="year-table" id="finYearTable"></table>
-            </div>
+            <div style="overflow-x:auto;"><table class="year-table" id="finYearTable"></table></div>
           </div>
         </section>
 
@@ -702,7 +699,6 @@
     function toISO(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
     let selectedDate = toISO(new Date());
 
-    /* Gentle Notification Sound (Web Audio API) */
     let audioCtx = null;
     function unlockAudio(){
       try {
@@ -716,8 +712,7 @@
 
     function playNotifSound(){
       try {
-        unlockAudio();
-        if(!audioCtx) return;
+        unlockAudio(); if(!audioCtx) return;
         const now = audioCtx.currentTime;
         [659.25, 880.0].forEach((freq, idx) => {
           const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
@@ -781,9 +776,7 @@
         {id:4,name:'🌙 Ύπνος πριν τις 12',days:[false,true,true,false,false,false,false]}
       ],
       finance:{
-        categories:[...defaultExpCats],
-        incomeCategories:[...defaultIncCats],
-        billCategories:[...defaultBillCats],
+        categories:[...defaultExpCats], incomeCategories:[...defaultIncCats], billCategories:[...defaultBillCats],
         incomes:[{id:1,title:'Μισθός',category:'💼 Μισθός',amount:1200,date:toISO(new Date())}],
         bills:[{id:1,title:'📞 ΟΤΕ / Κινητό',amount:35,paidMonths:{}},{id:2,title:'⚡ ΔΕΗ / Ρεύμα',amount:85,paidMonths:{}}],
         jars:[{id:1,title:'Καλοκαιρινό Ταξίδι',saved:350,target:1000},{id:2,title:'Ανανέωση Σπιτιού',saved:180,target:600}],
@@ -920,11 +913,7 @@
     function toggleCreativeDock(){
       const d=document.getElementById('creativeDock'), f=document.getElementById('fabMain'), o=d.classList.toggle('open');
       f.classList.toggle('open',o);
-      if(!o){
-        document.getElementById('stickerDrawer').classList.remove('open');
-        document.getElementById('stickyDrawer').classList.remove('open');
-        setTool('select');
-      }
+      if(!o){ document.getElementById('stickerDrawer').classList.remove('open'); document.getElementById('stickyDrawer').classList.remove('open'); setTool('select'); }
     }
     function celebrate(x=innerWidth/2,y=innerHeight/2){ const ic=['✨','🌿','🤍','⭐']; for(let i=0;i<5;i++){ const el=document.createElement('div'); el.className='sparkle'; el.textContent=ic[i%4]; el.style.left=(x+Math.random()*70-35)+'px'; el.style.top=(y+Math.random()*36-18)+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),900); } }
 
@@ -955,11 +944,24 @@
     monthSec.addEventListener('touchstart',e=>{ if(tool!=='select'||e.target.closest('.cal-scroll-wrap'))return; tsX=e.touches[0].clientX; tsY=e.touches[0].clientY; },{passive:true});
     monthSec.addEventListener('touchend',e=>{ if(tool!=='select'||e.target.closest('.cal-scroll-wrap'))return; const dx=e.changedTouches[0].clientX-tsX,dy=e.changedTouches[0].clientY-tsY; if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)) changeMonth(dx<0?1:-1); },{passive:true});
 
-    function openDayModal(k,iso,d){ modalCalKey=k; modalIsoDate=iso; document.getElementById('dayModalTitle').textContent=`${d} ${monthNames[viewMonth]} ${viewYear}`; document.getElementById('dayModalEventInput').value=''; renderDayModalExisting(); document.getElementById('dayModal').classList.add('open'); }
-    function closeDayModal(){ document.getElementById('dayModal').classList.remove('open'); }
+    function openDayModal(k,iso,d){
+      modalCalKey=k; modalIsoDate=iso;
+      document.getElementById('dayModalTitle').textContent=`${d} ${monthNames[viewMonth]} ${viewYear}`;
+      document.getElementById('dayModalEventInput').value='';
+      document.getElementById('dayModalVoiceStatus').textContent='';
+      renderDayModalExisting();
+      document.getElementById('dayModal').classList.add('open');
+    }
+    function closeDayModal(){ stopActiveVoice(); document.getElementById('dayModal').classList.remove('open'); }
     function selectModalColor(c,b){ modalSelectedColor=c; document.querySelectorAll('.tag-swatch').forEach(s=>s.classList.remove('active')); b.classList.add('active'); }
     function renderDayModalExisting(){ const evs=data.calEvents[modalCalKey]||[]; document.getElementById('dayModalExisting').innerHTML=evs.length?evs.map((ev,i)=>`<div class="check-row" style="justify-content:space-between;"><span class="cal-tag tag-${ev.color}" style="margin:0;">${ev.text}</span><button class="dock-btn" onclick="deleteModalCalEvent(${i})">✕</button></div>`).join(''):'<p style="font-size:12px;color:var(--muted);">Δεν υπάρχουν σημειώσεις.</p>'; }
-    function saveDayModalEvent(){ const i=document.getElementById('dayModalEventInput'); if(!i.value.trim())return; if(!data.calEvents[modalCalKey])data.calEvents[modalCalKey]=[]; data.calEvents[modalCalKey].push({text:i.value.trim(),color:modalSelectedColor}); i.value=''; saveData(); renderDayModalExisting(); renderCalendar(); }
+    function saveDayModalEvent(){
+      stopActiveVoice();
+      const i=document.getElementById('dayModalEventInput'); if(!i.value.trim())return;
+      if(!data.calEvents[modalCalKey])data.calEvents[modalCalKey]=[];
+      data.calEvents[modalCalKey].push({text:i.value.trim(),color:modalSelectedColor});
+      i.value=''; saveData(); renderDayModalExisting(); renderCalendar();
+    }
     function deleteModalCalEvent(i){ data.calEvents[modalCalKey]?.splice(i,1); saveData(); renderDayModalExisting(); renderCalendar(); }
     function modalOpenInDayTab(){ selectedDate=modalIsoDate; closeDayModal(); switchTab('day'); }
     function modalLogPeriod(){ if(!data.wellness.periods.includes(modalIsoDate)){ data.wellness.periods.unshift(modalIsoDate); data.wellness.periods.sort().reverse(); saveData(); renderCalendar(); showToast('🌸 Κύκλος',`Καταχωρήθηκε για ${modalIsoDate}.`); } closeDayModal(); }
@@ -1257,7 +1259,7 @@
       document.getElementById('finYearTable').innerHTML = `<thead><tr><th>Μήνας (πάτα για άνοιγμα)</th><th>Έσοδα</th><th>Έξοδα + Πληρ. Πάγια</th><th>Υπόλοιπο</th></tr></thead><tbody>${rowsHtml}</tbody>`;
     }
 
-    /* 6. Just Tell Me */
+    /* 6. Just Tell Me + Shared Voice Recognition (used in both Tell tab and Day Modal) */
     function renderTellTasks(){
       const l=getDayLog(toISO(new Date()));
       document.getElementById('tellTasksList').innerHTML=l.tasks.map(t=>`<div class="check-row ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTellTask('${t.id}',event)" /><span style="flex:1">${t.text} <small style="color:var(--muted)">(${t.when||'Σήμερα'})</small></span><button type="button" class="dock-btn" onclick="deleteTellTask('${t.id}')">✕</button></div>`).join('')||'<p style="font-size:13px;color:var(--muted);">Καμία εργασία ακόμα.</p>';
@@ -1274,22 +1276,113 @@
       parts.forEach(p=>l.tasks.unshift({id:Date.now()+Math.floor(Math.random()*10000),text:p,done:false,when:fd}));
       saveData(); renderTellTasks(); document.getElementById('tellFeedback').textContent=`✓ Προστέθηκαν ${parts.length} εργασίες (${fd})!`; document.getElementById('tellInput').value=''; celebrate();
     }
-    let activeRec=null;
-    function setVoiceUI(ls,m=''){ const tb=document.getElementById('micTopBtn'),vb=document.getElementById('voiceTellBtn'),st=document.getElementById('voiceStatus'); if(tb)tb.classList.toggle('listening',ls); if(vb)vb.textContent=ls?'⏹ Ακούω...':'🎙️ Φωνητική Εντολή (Ελληνικά)'; if(st)st.textContent=m; }
-    function runVoice(cb){
-      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-      if(!SR){ showToast('Μικρόφωνο','Χρησιμοποίησε το μικρόφωνο του πληκτρολογίου σου μέσα στο πλαίσιο κειμένου.'); return; }
-      if(activeRec){ activeRec.stop(); activeRec=null; setVoiceUI(false,''); return; }
-      try{
-        const r=new SR(); activeRec=r; r.lang='el-GR'; r.interimResults=true; let ft='';
-        r.onstart=()=>{ setVoiceUI(true,'Μίλα τώρα...'); showToast('🎙️ Ακούω...','Μίλα καθαρά.'); };
-        r.onresult=e=>{ let im=''; for(let i=e.resultIndex;i<e.results.length;i++){ const tr=e.results[i][0].transcript; if(e.results[i].isFinal)ft+=tr; else im+=tr; } document.getElementById('tellInput').value=(ft+im).trim(); if(ft.trim()){ setVoiceUI(false,`Άκουσα: «${ft.trim()}»`); cb(ft.trim()); } };
-        r.onerror=e=>{ setVoiceUI(false,'Σφάλμα μικροφώνου.'); showToast('Μικρόφωνο',e.error==='not-allowed'?'Δώσε άδεια μικροφώνου.':'Δεν ακούστηκε φωνή.'); };
-        r.onend=()=>{ activeRec=null; setVoiceUI(false,document.getElementById('voiceStatus')?.textContent||''); };
-        r.start();
-      }catch(e){ activeRec=null; setVoiceUI(false,''); }
+
+    let activeRec=null, activeVoiceTarget=null;
+    function setVoiceUI(ls, m='', target='tell'){
+      const tb=document.getElementById('micTopBtn');
+      const vb=document.getElementById('voiceTellBtn');
+      const st=document.getElementById('voiceStatus');
+      const mb=document.getElementById('dayModalMicBtn');
+      const mst=document.getElementById('dayModalVoiceStatus');
+      if(target==='modal'){
+        if(mb) mb.classList.toggle('listening', ls);
+        if(mst) mst.textContent = m;
+        if(tb) tb.classList.remove('listening');
+        if(vb) vb.textContent = '🎙️ Φωνητική Εντολή (Ελληνικά)';
+      } else {
+        if(tb) tb.classList.toggle('listening', ls);
+        if(vb) vb.textContent = ls ? '⏹ Ακούω...' : '🎙️ Φωνητική Εντολή (Ελληνικά)';
+        if(st) st.textContent = m;
+        if(mb) mb.classList.remove('listening');
+        if(mst) mst.textContent = '';
+      }
     }
-    function startVoiceIntoTell(){ runVoice(t=>{ document.getElementById('tellInput').value=t; parseNaturalInput(); }); }
+    function stopActiveVoice(){
+      if(activeRec){
+        const rec = activeRec;
+        activeRec = null;
+        try { rec.onresult=null; rec.onerror=null; rec.onend=null; rec.stop(); } catch(e){}
+      }
+      if(activeVoiceTarget){
+        const t = activeVoiceTarget;
+        activeVoiceTarget = null;
+        setVoiceUI(false, '', t);
+      }
+    }
+    function runVoice(opts){
+      const target = opts.target || 'tell';
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR){
+        const msg = 'Χρησιμοποίησε το μικρόφωνο του πληκτρολογίου σου μέσα στο πεδίο κειμένου.';
+        setVoiceUI(false, msg, target);
+        showToast('Μικρόφωνο', msg);
+        return;
+      }
+      if(activeRec){
+        const same = activeVoiceTarget === target;
+        stopActiveVoice();
+        if(same) return;
+      }
+      try {
+        const r = new SR();
+        activeRec = r; activeVoiceTarget = target;
+        r.lang = 'el-GR'; r.continuous = false; r.interimResults = true;
+        r.onstart = () => {
+          setVoiceUI(true, 'Μίλα τώρα...', target);
+          if(target !== 'modal') showToast('🎙️ Ακούω...', 'Μίλα καθαρά.');
+        };
+        r.onresult = (e) => {
+          let finalText = '', interim = '';
+          for(let i=0; i<e.results.length; i++){
+            const tr = e.results[i][0].transcript;
+            if(e.results[i].isFinal) finalText += tr + ' ';
+            else interim += tr;
+          }
+          const combined = (finalText + interim).trim();
+          if(opts.onInterim) opts.onInterim(combined);
+          if(finalText.trim() && e.results[e.results.length-1].isFinal){
+            setVoiceUI(false, target==='modal' ? '' : `Άκουσα: «${finalText.trim()}»`, target);
+            if(opts.onFinal) opts.onFinal(finalText.trim());
+          }
+        };
+        r.onerror = (e) => {
+          const msg = e.error==='not-allowed' ? 'Δώσε άδεια μικροφώνου.'
+            : e.error==='no-speech' ? 'Δεν ακούστηκε φωνή.'
+            : e.error==='network' ? 'Χρειάζεται internet για φωνητική εντολή.'
+            : 'Σφάλμα μικροφώνου.';
+          setVoiceUI(false, msg, target);
+          showToast('Μικρόφωνο', msg);
+        };
+        r.onend = () => {
+          const t = activeVoiceTarget || target;
+          activeRec = null; activeVoiceTarget = null;
+          const el = t==='modal' ? document.getElementById('dayModalVoiceStatus') : document.getElementById('voiceStatus');
+          const cur = el?.textContent || '';
+          setVoiceUI(false, cur==='Μίλα τώρα...' ? '' : cur, t);
+        };
+        r.start();
+      } catch(e){
+        activeRec = null; activeVoiceTarget = null;
+        setVoiceUI(false, '', target);
+        showToast('Μικρόφωνο', 'Δεν ήταν δυνατή η εκκίνηση του μικροφώνου.');
+      }
+    }
+    function startVoiceIntoTell(){
+      runVoice({
+        target:'tell',
+        onInterim:(txt)=>{ document.getElementById('tellInput').value=txt; },
+        onFinal:(txt)=>{ document.getElementById('tellInput').value=txt; parseNaturalInput(); }
+      });
+    }
+    function startVoiceInDayModal(){
+      const inp = document.getElementById('dayModalEventInput');
+      const base = inp.value.trim();
+      runVoice({
+        target:'modal',
+        onInterim:(txt)=>{ inp.value=(base ? base+' ' : '')+txt; },
+        onFinal:(txt)=>{ inp.value=(base ? base+' ' : '')+txt; inp.focus(); }
+      });
+    }
     function startVoiceQuick(){ switchTab('tell'); startVoiceIntoTell(); }
 
     /* 7-10. Memory, Reflection, Smart Rescheduler, Never Forget */
@@ -1320,8 +1413,7 @@
       saveData(); renderReschedule(); showToast('📅 Μεταφέρθηκε',`«${t.text}» → ${formatDateBadge(toDate)}`);
     }
     function deleteRescheduleTask(fromIso,tid){
-      const fl=getDayLog(fromIso);
-      fl.tasks=fl.tasks.filter(x=>String(x.id)!==String(tid));
+      const fl=getDayLog(fromIso); fl.tasks=fl.tasks.filter(x=>String(x.id)!==String(tid));
       saveData(); renderReschedule(); showToast('🗑️ Διαγράφηκε','Η εκκρεμότητα αφαιρέθηκε.');
     }
     function renderReschedule(){
@@ -1402,43 +1494,15 @@
     ];
 
     const stickyShapes = {
-      rect: {
-        label:'Κλασικό', vb:'0 0 200 180',
-        el:'<rect x="8" y="8" width="184" height="164" rx="14"/>'
-      },
-      flower: {
-        label:'Λουλούδι', vb:'0 0 220 220',
-        el:'<path d="M172,110 C209,124 172,189 141,164 C148,203 72,203 79,164 C48,189 11,124 48,110 C11,96 48,31 79,56 C72,17 148,17 141,56 C172,31 209,96 172,110 Z"/>'
-      },
-      leaf: {
-        label:'Φύλλο', vb:'0 0 220 220',
-        el:'<path d="M110,16 C188,46 202,130 148,176 C126,195 94,195 72,176 C18,130 32,46 110,16 Z"/>',
-        extra:'<path d="M110,190 Q108,206 100,214" fill="none" stroke="rgba(51,46,41,.28)" stroke-width="3" stroke-linecap="round"/><path d="M110,186 Q110,110 110,34" fill="none" stroke="rgba(51,46,41,.08)" stroke-width="1.5"/>'
-      },
-      heart: {
-        label:'Καρδιά', vb:'0 0 220 210',
-        el:'<path d="M110,190 C90,174 16,128 16,72 C16,32 50,12 80,22 C96,27 104,40 110,54 C116,40 124,27 140,22 C170,12 204,32 204,72 C204,128 130,174 110,190 Z"/>'
-      },
-      cloud: {
-        label:'Σύννεφο', vb:'0 0 230 175',
-        el:'<path d="M58,150 H176 C204,150 220,130 218,106 C216,84 198,68 176,68 C174,40 150,20 122,22 C104,23 89,32 81,46 C64,38 42,46 34,64 C16,70 8,88 10,108 C12,134 32,150 58,150 Z"/>'
-      },
-      circle: {
-        label:'Κύκλος', vb:'0 0 200 200',
-        el:'<circle cx="100" cy="100" r="90"/>'
-      },
-      arch: {
-        label:'Αψίδα', vb:'0 0 200 220',
-        el:'<path d="M14,206 V100 A86,86 0 0 1 186,100 V206 Q186,212 180,212 H20 Q14,212 14,206 Z"/>'
-      },
-      bubble: {
-        label:'Μήνυμα', vb:'0 0 220 190',
-        el:'<path d="M36,16 H184 Q206,16 206,38 V124 Q206,146 184,146 H86 L46,176 L56,146 H36 Q14,146 14,124 V38 Q14,16 36,16 Z"/>'
-      },
-      scallop: {
-        label:'Κυματιστό', vb:'0 0 220 176',
-        el:'<path d="M20,16 Q38,2 56,16 Q74,2 92,16 Q110,2 128,16 Q146,2 164,16 Q182,2 200,16 Q214,34 200,52 Q214,70 200,88 Q214,106 200,124 Q214,142 200,160 Q182,174 164,160 Q146,174 128,160 Q110,174 92,160 Q74,174 56,160 Q38,174 20,160 Q6,142 20,124 Q6,106 20,88 Q6,70 20,52 Q6,34 20,16 Z"/>'
-      }
+      rect:{label:'Κλασικό',vb:'0 0 200 180',el:'<rect x="8" y="8" width="184" height="164" rx="14"/>'},
+      flower:{label:'Λουλούδι',vb:'0 0 220 220',el:'<path d="M172,110 C209,124 172,189 141,164 C148,203 72,203 79,164 C48,189 11,124 48,110 C11,96 48,31 79,56 C72,17 148,17 141,56 C172,31 209,96 172,110 Z"/>'},
+      leaf:{label:'Φύλλο',vb:'0 0 220 220',el:'<path d="M110,16 C188,46 202,130 148,176 C126,195 94,195 72,176 C18,130 32,46 110,16 Z"/>',extra:'<path d="M110,190 Q108,206 100,214" fill="none" stroke="rgba(51,46,41,.28)" stroke-width="3" stroke-linecap="round"/><path d="M110,186 Q110,110 110,34" fill="none" stroke="rgba(51,46,41,.08)" stroke-width="1.5"/>'},
+      heart:{label:'Καρδιά',vb:'0 0 220 210',el:'<path d="M110,190 C90,174 16,128 16,72 C16,32 50,12 80,22 C96,27 104,40 110,54 C116,40 124,27 140,22 C170,12 204,32 204,72 C204,128 130,174 110,190 Z"/>'},
+      cloud:{label:'Σύννεφο',vb:'0 0 230 175',el:'<path d="M58,150 H176 C204,150 220,130 218,106 C216,84 198,68 176,68 C174,40 150,20 122,22 C104,23 89,32 81,46 C64,38 42,46 34,64 C16,70 8,88 10,108 C12,134 32,150 58,150 Z"/>'},
+      circle:{label:'Κύκλος',vb:'0 0 200 200',el:'<circle cx="100" cy="100" r="90"/>'},
+      arch:{label:'Αψίδα',vb:'0 0 200 220',el:'<path d="M14,206 V100 A86,86 0 0 1 186,100 V206 Q186,212 180,212 H20 Q14,212 14,206 Z"/>'},
+      bubble:{label:'Μήνυμα',vb:'0 0 220 190',el:'<path d="M36,16 H184 Q206,16 206,38 V124 Q206,146 184,146 H86 L46,176 L56,146 H36 Q14,146 14,124 V38 Q14,16 36,16 Z"/>'},
+      scallop:{label:'Κυματιστό',vb:'0 0 220 176',el:'<path d="M20,16 Q38,2 56,16 Q74,2 92,16 Q110,2 128,16 Q146,2 164,16 Q182,2 200,16 Q214,34 200,52 Q214,70 200,88 Q214,106 200,124 Q214,142 200,160 Q182,174 164,160 Q146,174 128,160 Q110,174 92,160 Q74,174 56,160 Q38,174 20,160 Q6,142 20,124 Q6,106 20,88 Q6,70 20,52 Q6,34 20,16 Z"/>'}
     };
     const stickyShapeOrder = Object.keys(stickyShapes);
 
@@ -1460,10 +1524,7 @@
         patRect = `<rect width="240" height="240" fill="url(#${pid})" clip-path="url(#${cid})"/>`;
       }
       const styledFill = s.el.replace(/(\/>)$/, ` fill="${bg}" stroke="rgba(51,46,41,.12)" stroke-width="1.8"/>`);
-      return `<svg class="sticky-svg" viewBox="${s.vb}" preserveAspectRatio="xMidYMid meet">
-        <defs>${patDef}<clipPath id="${cid}">${s.el}</clipPath></defs>
-        ${styledFill}${patRect}${s.extra||''}
-      </svg>`;
+      return `<svg class="sticky-svg" viewBox="${s.vb}" preserveAspectRatio="xMidYMid meet"><defs>${patDef}<clipPath id="${cid}">${s.el}</clipPath></defs>${styledFill}${patRect}${s.extra||''}</svg>`;
     }
 
     const stickerLibrary={
@@ -1513,9 +1574,7 @@
     function addStickyNote(shape='rect'){
       const p=spawnCoords(), id=Date.now()+Math.floor(Math.random()*999);
       getTabDecors().push({id,type:'sticky',shape,x:p.x,y:p.y,text:'Μικρή σημείωση...',bg:newStickyColor,style:'plain',pattern:'solid',scale:1,rot:shape==='rect'?-1:0});
-      selectedDecorId=id;
-      document.getElementById('stickyDrawer').classList.remove('open');
-      saveData(); renderDecors();
+      selectedDecorId=id; document.getElementById('stickyDrawer').classList.remove('open'); saveData(); renderDecors();
     }
     function addPolaroid(e){ const f=e.target.files[0]; if(!f)return; compressImage(f,480,url=>{ const p=spawnCoords(),id=Date.now()+Math.floor(Math.random()*999); getTabDecors().push({id,type:'polaroid',x:p.x,y:p.y,img:url,caption:'My moment',scale:1,rot:2}); selectedDecorId=id; saveData(); renderDecors(); e.target.value=''; }); }
 
@@ -1537,7 +1596,7 @@
 
         let extra='';
         if(item.type==='sticky'){
-          extra=`${stickyColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setStickyBg(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}<button class="ctrl-btn" onclick="cycleStickyShape(${item.id},event)" title="Αλλαγή σχήματος (Λουλούδι, Φύλλο, Καρδιά...)">✿</button><button class="ctrl-btn" onclick="cycleStickyPattern(${item.id},event)" title="Σχέδιο (Ριγέ / Τετράγωνα / Κουκκίδες)">▦</button><button class="ctrl-btn" onclick="cycleStickyStyle(${item.id},event)" title="Καρφίτσα / Ταινία / Συνδετήρας">📌</button>`;
+          extra=`${stickyColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setStickyBg(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}<button class="ctrl-btn" onclick="cycleStickyShape(${item.id},event)" title="Αλλαγή σχήματος">✿</button><button class="ctrl-btn" onclick="cycleStickyPattern(${item.id},event)" title="Σχέδιο">▦</button><button class="ctrl-btn" onclick="cycleStickyStyle(${item.id},event)" title="Καρφίτσα / Ταινία / Συνδετήρας">📌</button>`;
         } else if(item.type==='arrow'){
           extra=`${arrowColors.map(c=>`<button class="mini-swatch" style="background:${c}" onclick="setArrowColor(${item.id},'${c}',event)" title="Χρώμα"></button>`).join('')}`;
         }
