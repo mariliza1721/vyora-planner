@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Vyora" />
+  <meta name="apple-mobile-web-app-title" content="vyora." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f8f5ef" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23f5eee4'/%3E%3Ccircle cx='64' cy='64' r='44' fill='%238c7560' opacity='0.14'/%3E%3Ctext x='64' y='84' text-anchor='middle' font-family='Georgia,serif' font-size='64' fill='%23332e29'%3EV%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23f5eee4'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='92' fill='%23332e29'%3EV%3C/text%3E%3C/svg%3E" />
-  <title>Vyora — Dream it. Plan it. Live it.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23f5eee4'/%3E%3Ccircle cx='64' cy='64' r='44' fill='%238c7560' opacity='0.14'/%3E%3Ctext x='64' y='84' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='64' fill='%23332e29'%3Ev.%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23f5eee4'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='88' fill='%23332e29'%3Ev.%3C/text%3E%3C/svg%3E" />
+  <title>vyora. — Dream it. Plan it. Live it.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root { --bg:#f8f5ef; --paper:#fff; --paper-soft:#f2ede4; --line:#e6dfd3; --ink:#332e29; --muted:#82786e; --accent:#8c7560; --accent-soft:#ede5da; --p-sage:#e4efe6; --p-blush:#f6e6e8; --p-peach:#fae8dc; --p-sky:#e4eef5; --p-butter:#faf1d2; --dot:#e2dacd; --grad:linear-gradient(135deg,#f5eee4 0%,#f3e8e6 50%,#eaf2ec 100%); }
     body.theme-sage { --bg:#eef4ef; --paper:#fbfdfb; --paper-soft:#e3ede5; --line:#d0dfd3; --ink:#223027; --muted:#617568; --accent:#4c735b; --accent-soft:#d9e8dd; --dot:#c9dacc; --grad:linear-gradient(135deg,#e1efe4 0%,#edf4ee 100%); }
@@ -30,7 +30,7 @@
 
     .top-bar { height:52px; padding:0 18px; background:rgba(255,255,255,.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; z-index:40; flex-shrink:0; }
     .brand { display:flex; align-items:baseline; gap:9px; }
-    .brand h1 { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; letter-spacing:.4px; }
+    .brand h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:23px; font-weight:700; letter-spacing:-0.4px; text-transform:lowercase; }
     .brand span { font-size:11px; color:var(--muted); font-style:italic; }
     .top-actions { display:flex; align-items:center; gap:8px; position:relative; }
 
@@ -136,6 +136,17 @@
     .fin-stat-label { font-size:11px; text-transform:uppercase; letter-spacing:.7px; color:var(--muted); font-weight:700; }
     .fin-stat-val { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; margin-top:4px; }
     .fin-stat-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+
+    /* Clickable Category Chips for Income & Expenses */
+    .cat-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .cat-chip {
+      border:1px solid var(--line); background:var(--paper-soft); color:var(--ink);
+      padding:6px 11px; border-radius:999px; font-size:12px; font-weight:600;
+      cursor:pointer; transition:.15s;
+    }
+    .cat-chip:hover { border-color:var(--accent); background:var(--accent-soft); }
+    .cat-chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .cat-chip.add-chip { background:transparent; border-style:dashed; color:var(--muted); }
 
     .date-nav { display:inline-flex; align-items:center; gap:6px; background:var(--paper); border:1px solid var(--line); padding:4px 8px; border-radius:999px; }
     .date-nav button { border:none; background:var(--paper-soft); color:var(--ink); padding:5px 10px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; }
@@ -274,7 +285,7 @@
 
     <!-- Header -->
     <header class="top-bar">
-      <div class="brand"><h1>Vyora</h1><span>Dream it. Plan it. Live it.</span></div>
+      <div class="brand"><h1>vyora.</h1><span>Dream it. Plan it. Live it.</span></div>
       <div class="top-actions">
         <button class="icon-btn" id="paletteBtn" onclick="togglePalettePopover()" title="Παλέτα Χρωμάτων">
           <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
@@ -471,35 +482,50 @@
           <div class="grid-2" id="weeklyReportContent"></div>
         </section>
 
-        <!-- 5. FINANCES -->
+        <!-- 5. FINANCES (Clickable Categories for Both Income & Expenses!) -->
         <section class="page-section" id="tab-finance">
           <div class="spread-header">
-            <div><div class="spread-title">Οικονομικά & Προϋπολογισμός</div><div class="spread-sub">Έσοδα, πάγια, καθημερινά έξοδα & κουμπαράδες στόχων σε μία εικόνα</div></div>
+            <div><div class="spread-title">Οικονομικά & Προϋπολογισμός</div><div class="spread-sub">Πάτα κατηγορία, γράψε ποσό & δες όλα τα σύνολα του μήνα</div></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <div class="date-nav"><button onclick="shiftFinMonth(-1)">←</button><span class="date-label" id="finMonthLabel">Ιανουάριος 2027</span><button onclick="shiftFinMonth(1)">→</button></div>
               <button class="btn btn-soft" onclick="addSavingsJar()">+ Κουμπαράς</button>
-              <button class="btn btn-soft" onclick="addExpenseCategory()">+ Κατηγορία</button>
             </div>
           </div>
           <div class="fin-summary-grid" id="finSummaryStrip"></div>
           <div class="grid-2">
+            <!-- Income with clickable categories -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">💰 Έσοδα Μήνα</h3><span class="pill" id="totalIncomePill" style="background:var(--p-sage)">0.00€</span></div>
-              <div style="display:grid;grid-template-columns:1.3fr .8fr auto;gap:6px;margin-bottom:10px;"><input type="text" id="incTitle" placeholder="π.χ. Μισθός, Extra, Δώρο" onkeydown="if(event.key==='Enter') addIncome()" /><input type="number" id="incAmount" placeholder="€" min="0" step="1" onkeydown="if(event.key==='Enter') addIncome()" /><button class="btn btn-sage" onclick="addIncome()">+</button></div>
+              <div class="cat-chips" id="incCatChips"></div>
+              <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin-bottom:12px;">
+                <input type="number" id="incAmount" placeholder="Ποσό (€)" min="0" step="1" onkeydown="if(event.key==='Enter') addIncome()" />
+                <input type="text" id="incTitle" placeholder="Σημείωση (προαιρετικό)" onkeydown="if(event.key==='Enter') addIncome()" />
+                <button class="btn btn-sage" onclick="addIncome()">+</button>
+              </div>
               <div id="incomesList"></div>
             </div>
+
+            <!-- Fixed Bills -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🧾 Πάγια & Λογαριασμοί</h3><span class="pill" id="totalBillsPill" style="background:var(--p-butter)">0.00€</span></div>
               <div style="display:grid;grid-template-columns:1.3fr .8fr auto;gap:6px;margin-bottom:10px;"><input type="text" id="billTitle" placeholder="π.χ. Ενοίκιο, Ρεύμα, Ίντερνετ" onkeydown="if(event.key==='Enter') addBill()" /><input type="number" id="billAmount" placeholder="€" min="0" step="0.5" onkeydown="if(event.key==='Enter') addBill()" /><button class="btn btn-accent" onclick="addBill()">+</button></div>
               <div id="billsList"></div>
             </div>
+
+            <!-- Daily Expenses with clickable categories -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">💳 Καθημερινά Έξοδα</h3><span class="pill" id="totalExpensePill" style="background:var(--p-peach)">0.00€</span></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;"><select id="expCatSelect"></select><input type="number" id="expAmount" placeholder="Ποσό (€)" min="0" step="0.5" onkeydown="if(event.key==='Enter') addExpense()" /></div>
-              <div style="display:flex;gap:6px;margin-bottom:12px;"><input type="text" id="expTitle" placeholder="Σημείωση (προαιρετικό, π.χ. Lidl, καφές)" onkeydown="if(event.key==='Enter') addExpense()" /><button class="btn btn-accent" onclick="addExpense()">+ Προσθήκη</button></div>
+              <div class="cat-chips" id="expCatChips"></div>
+              <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin-bottom:12px;">
+                <input type="number" id="expAmount" placeholder="Ποσό (€)" min="0" step="0.5" onkeydown="if(event.key==='Enter') addExpense()" />
+                <input type="text" id="expTitle" placeholder="Σημείωση (προαιρετικό)" onkeydown="if(event.key==='Enter') addExpense()" />
+                <button class="btn btn-accent" onclick="addExpense()">+</button>
+              </div>
               <div id="expenseCategoryBreakdown" style="margin-bottom:12px;"></div>
               <div id="expensesList"></div>
             </div>
+
+            <!-- Savings Jars -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🏺 Κουμπαράδες Στόχων</h3><span class="pill" id="totalJarsPill" style="background:var(--p-sky)">0€</span></div>
               <div id="savingsJarsList"></div>
@@ -643,7 +669,9 @@
       return currentTab;
     }
 
-    const defaultCats = ['🛒 Σούπερ Μάρκετ','☕ Καφές & Φαγητό','🏠 Λογαριασμοί & Σπίτι','🚗 Μετακίνηση','💊 Υγεία & Φροντίδα','🛍️ Ψώνια','🎉 Διασκέδαση','📌 Άλλο'];
+    const defaultExpCats = ['🛒 Σούπερ Μάρκετ','☕ Καφές & Φαγητό','🏠 Σπίτι','🚗 Μετακίνηση','💊 Υγεία','🛍️ Ψώνια','🎉 Διασκέδαση','📌 Άλλο'];
+    const defaultIncCats = ['💼 Μισθός','✨ Extra / Freelance','🎁 Δώρο','🏠 Ενοίκιο / Παθητικό','📌 Άλλο'];
+
     const defaultData = {
       theme:'', customAccent:'',
       calEvents:{ '2027-0-5':[{text:'Shopping day',color:'peach'}], '2027-0-14':[{text:'Ραντεβού 11:00',color:'sage'}] },
@@ -662,8 +690,9 @@
         {id:4,name:'🌙 Ύπνος πριν τις 12',days:[false,true,true,false,false,false,false]}
       ],
       finance:{
-        categories:[...defaultCats],
-        incomes:[{id:1,title:'Μισθός',amount:1200,date:toISO(new Date())}],
+        categories:[...defaultExpCats],
+        incomeCategories:[...defaultIncCats],
+        incomes:[{id:1,title:'Μισθός',category:'💼 Μισθός',amount:1200,date:toISO(new Date())}],
         bills:[{id:1,title:'Ίντερνετ / Κινητό',amount:35,paidMonths:{}},{id:2,title:'Ρεύμα / Λογαριασμοί',amount:85,paidMonths:{}}],
         jars:[{id:1,title:'Καλοκαιρινό Ταξίδι',saved:350,target:1000},{id:2,title:'Ανανέωση Σπιτιού',saved:180,target:600}],
         expenses:[{id:1,title:'Εβδομαδιαία ψώνια',category:'🛒 Σούπερ Μάρκετ',amount:48,date:toISO(new Date())}]
@@ -684,13 +713,17 @@
     if(!data.monthRemembersByMonth) data.monthRemembersByMonth={};
     if(!data.monthNotesByMonth) data.monthNotesByMonth={};
     if(!data.finance) data.finance=structuredClone(defaultData.finance);
-    if(!Array.isArray(data.finance.categories)) data.finance.categories=[...defaultCats];
+    if(!Array.isArray(data.finance.categories)) data.finance.categories=[...defaultExpCats];
+    if(!Array.isArray(data.finance.incomeCategories)) data.finance.incomeCategories=[...defaultIncCats];
     if(!Array.isArray(data.finance.incomes)) data.finance.incomes=[];
     if(!Array.isArray(data.finance.bills)) data.finance.bills=[];
     if(!Array.isArray(data.finance.jars)) data.finance.jars=[];
     if(!Array.isArray(data.finance.expenses)) data.finance.expenses=[];
     if(!Array.isArray(data.vision)) data.vision=structuredClone(defaultData.vision);
     data.vision.forEach(v=>{ if(!Array.isArray(v.photos))v.photos=[]; if(!Array.isArray(v.notes))v.notes=[]; if(!Array.isArray(v.steps))v.steps=[]; });
+
+    let selectedExpCat = data.finance.categories[0] || defaultExpCats[0];
+    let selectedIncCat = data.finance.incomeCategories[0] || defaultIncCats[0];
 
     function getMonthKey(){ return `${viewYear}-${viewMonth}`; }
     function getMonthRemembers(){ const k=getMonthKey(); if(!data.monthRemembersByMonth[k]) data.monthRemembersByMonth[k]=[]; return data.monthRemembersByMonth[k]; }
@@ -699,7 +732,7 @@
         const isToday = dateStr===toISO(new Date());
         data.dailyLogs[dateStr] = {
           schedule: isToday ? [{id:1,time:'09:00',text:'Πρωινή ρουτίνα & καφές'},{id:2,time:'11:00',text:'Ραντεβού'}] : [],
-          tasks: isToday ? [{id:1,text:'Οργάνωση εβδομάδας στο Vyora',done:false,when:'Σήμερα'}] : [],
+          tasks: isToday ? [{id:1,text:'Οργάνωση εβδομάδας στο vyora.',done:false,when:'Σήμερα'}] : [],
           gratitude:'', energy:7, activity:'', water:0,
           nutritionGoals:[{id:1,text:'Πρωτεΐνη σε κάθε γεύμα',done:false},{id:2,text:'Χωρίς ζάχαρη',done:false}]
         };
@@ -761,7 +794,7 @@
 
     function showToast(title,body){ const s=document.getElementById('toastStack'),el=document.createElement('div'); el.className='toast'; el.innerHTML=`<strong>${title}</strong><div style="color:var(--muted);margin-top:2px;">${body}</div>`; s.appendChild(el); setTimeout(()=>el.remove(),5000); }
     function sendNotification(t,b){ showToast(t,b); if('Notification' in window && Notification.permission==='granted') new Notification(t,{body:b}); }
-    function enableNotifications(){ if(!('Notification' in window)){ showToast('Ειδοποιήσεις','Ενεργές εντός εφαρμογής.'); return; } Notification.requestPermission().then(p=>{ if(p==='granted'){ document.getElementById('notifBtn').classList.add('notif-on'); sendNotification('Vyora','Ενεργοποιήθηκαν οι ειδοποιήσεις.'); } else showToast('Ειδοποιήσεις','Ενεργές εντός εφαρμογής.'); }); }
+    function enableNotifications(){ if(!('Notification' in window)){ showToast('Ειδοποιήσεις','Ενεργές εντός εφαρμογής.'); return; } Notification.requestPermission().then(p=>{ if(p==='granted'){ document.getElementById('notifBtn').classList.add('notif-on'); sendNotification('vyora.','Ενεργοποιήθηκαν οι ειδοποιήσεις.'); } else showToast('Ειδοποιήσεις','Ενεργές εντός εφαρμογής.'); }); }
 
     function toggleCreativeDock(){ const d=document.getElementById('creativeDock'),f=document.getElementById('fabMain'),o=d.classList.toggle('open'); f.classList.toggle('open',o); if(!o){ document.getElementById('stickerDrawer').classList.remove('open'); setTool('select'); } }
     function celebrate(x=innerWidth/2,y=innerHeight/2){ const ic=['✨','🌿','🤍','⭐']; for(let i=0;i<5;i++){ const el=document.createElement('div'); el.className='sparkle'; el.textContent=ic[i%4]; el.style.left=(x+Math.random()*70-35)+'px'; el.style.top=(y+Math.random()*36-18)+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),900); } }
@@ -953,27 +986,55 @@
         <div class="card"><h3>✨ Εικόνα Εβδομάδας</h3><div style="font-size:14px;line-height:1.8;"><div>⏱️ Καταγραφές Fasting: <b>${(data.wellness.fastHistory||[]).length}</b></div><div>💧 Σημερινό νερό: <b>${tl.water||0}/8 ποτήρια</b></div><div>📖 Daily Reflections: <b>${data.reflections.length}</b></div></div></div>`;
     }
 
-    /* 5. Finances */
+    /* 5. Finances (Clickable Categories for Both Income & Expenses) */
     function getFinMonthPrefix(){ return `${finYear}-${String(finMonth+1).padStart(2,'0')}`; }
     function shiftFinMonth(d){ finMonth+=d; if(finMonth<0){finMonth=11;finYear--;} if(finMonth>11){finMonth=0;finYear++;} renderFinance(); refreshPageDecorAndCanvas(); }
-    function addExpenseCategory(){ const n=prompt('Νέα κατηγορία εξόδων (π.χ. 🐶 Κατοικίδιο, 💅 Ομορφιά):'); if(!n||!n.trim())return; if(!data.finance.categories.includes(n.trim())){data.finance.categories.push(n.trim());saveData();renderFinance();} }
-    function addIncome(){ const t=document.getElementById('incTitle').value.trim()||'Έσοδο', a=Number(document.getElementById('incAmount').value); if(!a||a<=0)return; const n=new Date(), day=(finYear===n.getFullYear()&&finMonth===n.getMonth())?n.getDate():1; data.finance.incomes.unshift({id:Date.now(),title:t,amount:a,date:`${getFinMonthPrefix()}-${String(day).padStart(2,'0')}`}); document.getElementById('incTitle').value=''; document.getElementById('incAmount').value=''; saveData(); renderFinance(); }
+
+    function selectIncCat(c){ selectedIncCat=c; renderFinance(); const inp=document.getElementById('incAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
+    function selectExpCat(c){ selectedExpCat=c; renderFinance(); const inp=document.getElementById('expAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
+    function addIncomeCategory(){ const n=prompt('Νέα κατηγορία εσόδων (π.χ. 📈 Επενδύσεις, 💰 Bonus):'); if(!n||!n.trim())return; if(!data.finance.incomeCategories.includes(n.trim())){ data.finance.incomeCategories.push(n.trim()); selectedIncCat=n.trim(); saveData(); renderFinance(); } }
+    function addExpenseCategory(){ const n=prompt('Νέα κατηγορία εξόδων (π.χ. 🐶 Κατοικίδιο, 💅 Ομορφιά):'); if(!n||!n.trim())return; if(!data.finance.categories.includes(n.trim())){ data.finance.categories.push(n.trim()); selectedExpCat=n.trim(); saveData(); renderFinance(); } }
+
+    function addIncome(){
+      const a=Number(document.getElementById('incAmount').value); if(!a||a<=0)return;
+      const t=document.getElementById('incTitle').value.trim()||selectedIncCat;
+      const n=new Date(), day=(finYear===n.getFullYear()&&finMonth===n.getMonth())?n.getDate():1;
+      data.finance.incomes.unshift({id:Date.now(),title:t,category:selectedIncCat,amount:a,date:`${getFinMonthPrefix()}-${String(day).padStart(2,'0')}`});
+      document.getElementById('incTitle').value=''; document.getElementById('incAmount').value='';
+      saveData(); renderFinance();
+    }
     function deleteIncome(id){ data.finance.incomes=data.finance.incomes.filter(x=>x.id!==id); saveData(); renderFinance(); }
+
     function addBill(){ const t=document.getElementById('billTitle').value.trim(), a=Number(document.getElementById('billAmount').value); if(!t||!a||a<=0)return; data.finance.bills.push({id:Date.now(),title:t,amount:a,paidMonths:{}}); document.getElementById('billTitle').value=''; document.getElementById('billAmount').value=''; saveData(); renderFinance(); }
     function toggleBillPaid(id,e){ const b=data.finance.bills.find(x=>x.id===id); if(!b)return; if(!b.paidMonths)b.paidMonths={}; const k=getFinMonthPrefix(); b.paidMonths[k]=!b.paidMonths[k]; if(b.paidMonths[k])celebrate(e.clientX,e.clientY); saveData(); renderFinance(); }
     function deleteBill(id){ data.finance.bills=data.finance.bills.filter(x=>x.id!==id); saveData(); renderFinance(); }
+
     function addSavingsJar(){ const t=prompt('Όνομα κουμπαρά:'); if(!t||!t.trim())return; const tg=Number(prompt('Στόχος σε €:','500'))||500; data.finance.jars.push({id:Date.now(),title:t.trim(),saved:0,target:tg}); saveData(); renderFinance(); }
     function addToJar(id,a){ const j=data.finance.jars.find(x=>x.id===id); if(j){j.saved=Math.max(0,j.saved+a);if(j.saved>=j.target)celebrate();saveData();renderFinance();} }
     function addCustomToJar(id){ const v=Number(prompt('Ποσό σε € (βάλε - για αφαίρεση):','20')); if(!isNaN(v)&&v!==0) addToJar(id,v); }
     function deleteJar(id){ data.finance.jars=data.finance.jars.filter(x=>x.id!==id); saveData(); renderFinance(); }
-    function addExpense(){ const c=document.getElementById('expCatSelect').value, t=document.getElementById('expTitle').value.trim()||c, a=Number(document.getElementById('expAmount').value); if(!a||a<=0)return; const n=new Date(), day=(finYear===n.getFullYear()&&finMonth===n.getMonth())?n.getDate():1; data.finance.expenses.unshift({id:Date.now(),title:t,category:c,amount:a,date:`${getFinMonthPrefix()}-${String(day).padStart(2,'0')}`}); document.getElementById('expTitle').value=''; document.getElementById('expAmount').value=''; saveData(); renderFinance(); }
+
+    function addExpense(){
+      const a=Number(document.getElementById('expAmount').value); if(!a||a<=0)return;
+      const t=document.getElementById('expTitle').value.trim()||selectedExpCat;
+      const n=new Date(), day=(finYear===n.getFullYear()&&finMonth===n.getMonth())?n.getDate():1;
+      data.finance.expenses.unshift({id:Date.now(),title:t,category:selectedExpCat,amount:a,date:`${getFinMonthPrefix()}-${String(day).padStart(2,'0')}`});
+      document.getElementById('expTitle').value=''; document.getElementById('expAmount').value='';
+      saveData(); renderFinance();
+    }
     function deleteExpense(id){ data.finance.expenses=data.finance.expenses.filter(x=>x.id!==id); saveData(); renderFinance(); }
 
     function renderFinance(){
       const mp=getFinMonthPrefix(); document.getElementById('finMonthLabel').textContent=`${monthNames[finMonth]} ${finYear}`;
-      const sel=document.getElementById('expCatSelect'), pv=sel.value;
-      sel.innerHTML=data.finance.categories.map(c=>`<option value="${c}">${c}</option>`).join('');
-      if(pv&&data.finance.categories.includes(pv)) sel.value=pv;
+
+      // Render clickable Income & Expense category chips
+      document.getElementById('incCatChips').innerHTML =
+        data.finance.incomeCategories.map(c=>`<button class="cat-chip ${c===selectedIncCat?'active':''}" onclick="selectIncCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
+        `<button class="cat-chip add-chip" onclick="addIncomeCategory()">+ Νέα</button>`;
+
+      document.getElementById('expCatChips').innerHTML =
+        data.finance.categories.map(c=>`<button class="cat-chip ${c===selectedExpCat?'active':''}" onclick="selectExpCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
+        `<button class="cat-chip add-chip" onclick="addExpenseCategory()">+ Νέα</button>`;
 
       const mInc=data.finance.incomes.filter(i=>(i.date||'').startsWith(mp)), totInc=mInc.reduce((s,i)=>s+i.amount,0);
       const totBills=data.finance.bills.reduce((s,b)=>s+b.amount,0), paidBills=data.finance.bills.filter(b=>b.paidMonths&&b.paidMonths[mp]).reduce((s,b)=>s+b.amount,0);
@@ -987,7 +1048,7 @@
         <div class="fin-stat" style="background:var(--p-sky);"><div class="fin-stat-label">Αποταμίευση</div><div class="fin-stat-val">${totJars.toFixed(0)}€</div><div class="fin-stat-sub">Σε ${data.finance.jars.length} κουμπαράδες</div></div>`;
 
       document.getElementById('totalIncomePill').textContent=`${totInc.toFixed(2)}€`;
-      document.getElementById('incomesList').innerHTML=mInc.map(i=>`<div class="check-row" style="justify-content:space-between;"><span>${i.title} <small style="color:var(--muted)">(${i.date})</small></span><div style="display:flex;align-items:center;gap:8px;"><strong style="color:#3b6e4c">+${i.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteIncome(${i.id})">✕</button></div></div>`).join('')||'<p style="font-size:12px;color:var(--muted);">Κανένα έσοδο αυτόν τον μήνα.</p>';
+      document.getElementById('incomesList').innerHTML=mInc.map(i=>`<div class="check-row" style="justify-content:space-between;"><div><span class="pill" style="background:var(--p-sage);margin-right:6px;">${i.category||'💼 Έσοδο'}</span><span>${i.title} <small style="color:var(--muted)">(${i.date})</small></span></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:#3b6e4c">+${i.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteIncome(${i.id})">✕</button></div></div>`).join('')||'<p style="font-size:12px;color:var(--muted);">Πάτα μια κατηγορία πάνω και γράψε ποσό.</p>';
 
       document.getElementById('totalBillsPill').textContent=`Πληρ. ${paidBills.toFixed(0)}€ / ${totBills.toFixed(0)}€`;
       document.getElementById('billsList').innerHTML=data.finance.bills.map(b=>{
@@ -999,7 +1060,7 @@
       const byC={}; mExp.forEach(e=>{const c=e.category||'📌 Άλλο'; byC[c]=(byC[c]||0)+e.amount;});
       const ce=Object.entries(byC).sort((a,b)=>b[1]-a[1]);
       document.getElementById('expenseCategoryBreakdown').innerHTML=ce.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:var(--paper-soft);border-radius:12px;">${ce.map(([c,s])=>`<span class="pill" style="background:var(--paper);border:1px solid var(--line);">${c}: <b>${s.toFixed(2)}€</b></span>`).join('')}</div>`:'';
-      document.getElementById('expensesList').innerHTML=mExp.map(e=>`<div class="check-row" style="justify-content:space-between;"><div><span class="pill" style="background:var(--p-sage);margin-right:6px;">${e.category||'📌 Άλλο'}</span><span>${e.title} <small style="color:var(--muted)">(${e.date})</small></span></div><div style="display:flex;align-items:center;gap:8px;"><strong>${e.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteExpense(${e.id})">✕</button></div></div>`).join('')||'<p style="font-size:12px;color:var(--muted);">Κανένα καθημερινό έξοδο.</p>';
+      document.getElementById('expensesList').innerHTML=mExp.map(e=>`<div class="check-row" style="justify-content:space-between;"><div><span class="pill" style="background:var(--p-peach);margin-right:6px;">${e.category||'📌 Άλλο'}</span><span>${e.title} <small style="color:var(--muted)">(${e.date})</small></span></div><div style="display:flex;align-items:center;gap:8px;"><strong>${e.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteExpense(${e.id})">✕</button></div></div>`).join('')||'<p style="font-size:12px;color:var(--muted);">Πάτα μια κατηγορία πάνω και γράψε ποσό.</p>';
 
       document.getElementById('totalJarsPill').textContent=`Σύνολο: ${totJars.toFixed(0)}€`;
       document.getElementById('savingsJarsList').innerHTML=data.finance.jars.map(j=>{
@@ -1100,19 +1161,9 @@
     function closeVisionSection(){ activeVisionId=null; renderVision(); refreshPageDecorAndCanvas(); }
     function addCustomVisionCategory(){ const t=prompt('Όνομα νέας ενότητας:'); if(!t||!t.trim())return; data.vision.push({id:'v_'+Date.now(),title:t.trim(),sub:prompt('Περιγραφή:')||'Η ενότητά μου',img:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',photos:[],notes:[],steps:[]}); saveData(); renderVision(); }
 
-    /* Auto-compress uploaded photos so app stays fast */
     function compressImage(file, maxW, cb){
       const r=new FileReader();
-      r.onload=()=>{
-        const img=new Image();
-        img.onload=()=>{
-          const sc=Math.min(1, maxW/img.width);
-          const c=document.createElement('canvas'); c.width=img.width*sc; c.height=img.height*sc;
-          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-          cb(c.toDataURL('image/jpeg', 0.72));
-        };
-        img.src=r.result;
-      };
+      r.onload=()=>{ const img=new Image(); img.onload=()=>{ const sc=Math.min(1, maxW/img.width), c=document.createElement('canvas'); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg', 0.72)); }; img.src=r.result; };
       r.readAsDataURL(file);
     }
 
@@ -1124,7 +1175,7 @@
     function toggleVisionStep(sid,e){ const v=getActiveVision(); if(!v)return; const s=v.steps.find(x=>String(x.id)===String(sid)); if(s){s.done=!s.done;if(s.done)celebrate(e.clientX,e.clientY);saveData();renderVision();} }
     function deleteVisionStep(sid,e){ e?.stopPropagation(); const v=getActiveVision(); if(v){v.steps=v.steps.filter(s=>String(s.id)!==String(sid));saveData();renderVision();} }
 
-    /* Drawing Canvas (Optimized: ONLY saves when actually drawing!) */
+    /* Drawing Canvas & Stickers */
     const canvas=document.getElementById('drawCanvas'), ctx=canvas.getContext('2d'), viewport=document.getElementById('pageViewport');
     const penColors=['#342f2a','#7c6f64','#5c7c65','#b87a82','#c48668','#5c7d99'];
     const markerColors=[{hex:'#fbf0b8',rgba:'rgba(251,240,184,.55)'},{hex:'#f7d8dc',rgba:'rgba(247,216,220,.55)'},{hex:'#d4e8d9',rgba:'rgba(212,232,217,.55)'},{hex:'#f8dccb',rgba:'rgba(248,220,203,.55)'},{hex:'#d4e6f4',rgba:'rgba(212,230,244,.55)'},{hex:'#e4dcf2',rgba:'rgba(228,220,242,.55)'}];
