@@ -484,7 +484,7 @@
           <div class="grid-2" id="weeklyReportContent"></div>
         </section>
 
-        <!-- 5. FINANCES (With Yearly Summary & Monthly Breakdown!) -->
+        <!-- 5. FINANCES (Clickable Categories for Income, Bills & Expenses + Yearly Summary) -->
         <section class="page-section" id="tab-finance">
           <div class="spread-header">
             <div><div class="spread-title">Οικονομικά & Προϋπολογισμός</div><div class="spread-sub">Πάτα κατηγορία, γράψε ποσό & δες σύνολα μήνα και έτους</div></div>
@@ -507,10 +507,15 @@
               <div id="incomesList"></div>
             </div>
 
-            <!-- Fixed Bills -->
+            <!-- Fixed Bills with clickable chips (ΔΕΗ, ΟΤΕ, ΕΥΔΑΠ, κλπ) -->
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">🧾 Πάγια & Λογαριασμοί</h3><span class="pill" id="totalBillsPill" style="background:var(--p-butter)">0.00€</span></div>
-              <div style="display:grid;grid-template-columns:1.3fr .8fr auto;gap:6px;margin-bottom:10px;"><input type="text" id="billTitle" placeholder="π.χ. Ενοίκιο, Ρεύμα, Ίντερνετ" onkeydown="if(event.key==='Enter') addBill()" /><input type="number" id="billAmount" placeholder="€" min="0" step="0.5" onkeydown="if(event.key==='Enter') addBill()" /><button class="btn btn-accent" onclick="addBill()">+</button></div>
+              <div class="cat-chips" id="billCatChips"></div>
+              <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin-bottom:12px;">
+                <input type="number" id="billAmount" placeholder="Ποσό (€)" min="0" step="0.5" onkeydown="if(event.key==='Enter') addBill()" />
+                <input type="text" id="billTitle" placeholder="Σημείωση (προαιρετικό)" onkeydown="if(event.key==='Enter') addBill()" />
+                <button class="btn btn-accent" onclick="addBill()">+</button>
+              </div>
               <div id="billsList"></div>
             </div>
 
@@ -601,7 +606,7 @@
 
         <!-- 9. SMART RESCHEDULER -->
         <section class="page-section" id="tab-reschedule">
-          <div class="spread-header"><div><div class="spread-title">Smart Rescheduler — Μεταφορά Εκκρεμοτήτων</div><div class="spread-sub">Μαζεύει όσα έμειναν πίσω από χθες/σήμερα και τα μεταφέρει πραγματικά στη νέα ημερομηνία</div></div></div>
+          <div class="spread-header"><div><div class="spread-title">Smart Rescheduler — Μεταφορά Εκκρεμοτήτων</div><div class="spread-sub">Μαζεύει όσα έμειναν πίσω από χθες/σήμερα • Μετάφερέ τα ή διάγραψέ τα</div></div></div>
           <div class="card" id="rescheduleList"></div>
         </section>
 
@@ -684,6 +689,7 @@
 
     const defaultExpCats = ['🛒 Σούπερ Μάρκετ','☕ Καφές & Φαγητό','🏠 Σπίτι','🚗 Μετακίνηση','💊 Υγεία','🛍️ Ψώνια','🎉 Διασκέδαση','📌 Άλλο'];
     const defaultIncCats = ['💼 Μισθός','✨ Extra / Freelance','🎁 Δώρο','🏠 Ενοίκιο / Παθητικό','📌 Άλλο'];
+    const defaultBillCats = ['⚡ ΔΕΗ / Ρεύμα','📞 ΟΤΕ / Κινητό','💧 ΕΥΔΑΠ / Νερό','🏠 Ενοίκιο','🏢 Κοινόχρηστα','🌐 Ίντερνετ','📺 Συνδρομές','🔥 Αέριο'];
 
     const defaultData = {
       theme:'', customAccent:'',
@@ -705,8 +711,9 @@
       finance:{
         categories:[...defaultExpCats],
         incomeCategories:[...defaultIncCats],
+        billCategories:[...defaultBillCats],
         incomes:[{id:1,title:'Μισθός',category:'💼 Μισθός',amount:1200,date:toISO(new Date())}],
-        bills:[{id:1,title:'Ίντερνετ / Κινητό',amount:35,paidMonths:{}},{id:2,title:'Ρεύμα / Λογαριασμοί',amount:85,paidMonths:{}}],
+        bills:[{id:1,title:'📞 ΟΤΕ / Κινητό',amount:35,paidMonths:{}},{id:2,title:'⚡ ΔΕΗ / Ρεύμα',amount:85,paidMonths:{}}],
         jars:[{id:1,title:'Καλοκαιρινό Ταξίδι',saved:350,target:1000},{id:2,title:'Ανανέωση Σπιτιού',saved:180,target:600}],
         expenses:[{id:1,title:'Εβδομαδιαία ψώνια',category:'🛒 Σούπερ Μάρκετ',amount:48,date:toISO(new Date())}]
       },
@@ -728,6 +735,7 @@
     if(!data.finance) data.finance=structuredClone(defaultData.finance);
     if(!Array.isArray(data.finance.categories)) data.finance.categories=[...defaultExpCats];
     if(!Array.isArray(data.finance.incomeCategories)) data.finance.incomeCategories=[...defaultIncCats];
+    if(!Array.isArray(data.finance.billCategories)) data.finance.billCategories=[...defaultBillCats];
     if(!Array.isArray(data.finance.incomes)) data.finance.incomes=[];
     if(!Array.isArray(data.finance.bills)) data.finance.bills=[];
     if(!Array.isArray(data.finance.jars)) data.finance.jars=[];
@@ -737,6 +745,7 @@
 
     let selectedExpCat = data.finance.categories[0] || defaultExpCats[0];
     let selectedIncCat = data.finance.incomeCategories[0] || defaultIncCats[0];
+    let selectedBillCat = data.finance.billCategories[0] || defaultBillCats[0];
 
     function getMonthKey(){ return `${viewYear}-${viewMonth}`; }
     function getMonthRemembers(){ const k=getMonthKey(); if(!data.monthRemembersByMonth[k]) data.monthRemembersByMonth[k]=[]; return data.monthRemembersByMonth[k]; }
@@ -999,14 +1008,17 @@
         <div class="card"><h3>✨ Εικόνα Εβδομάδας</h3><div style="font-size:14px;line-height:1.8;"><div>⏱️ Καταγραφές Fasting: <b>${(data.wellness.fastHistory||[]).length}</b></div><div>💧 Σημερινό νερό: <b>${tl.water||0}/8 ποτήρια</b></div><div>📖 Daily Reflections: <b>${data.reflections.length}</b></div></div></div>`;
     }
 
-    /* 5. Finances (With Yearly Summary & Monthly Breakdown) */
+    /* 5. Finances (With Bill Chips: ΔΕΗ, ΟΤΕ, ΕΥΔΑΠ + Yearly Summary) */
     function getFinMonthPrefix(y=finYear,m=finMonth){ return `${y}-${String(m+1).padStart(2,'0')}`; }
     function shiftFinMonth(d){ finMonth+=d; if(finMonth<0){finMonth=11;finYear--;} if(finMonth>11){finMonth=0;finYear++;} renderFinance(); refreshPageDecorAndCanvas(); }
     function jumpFinMonth(m){ finMonth=m; renderFinance(); refreshPageDecorAndCanvas(); viewport.scrollTop=0; }
 
     function selectIncCat(c){ selectedIncCat=c; renderFinance(); const inp=document.getElementById('incAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
+    function selectBillCat(c){ selectedBillCat=c; renderFinance(); const inp=document.getElementById('billAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
     function selectExpCat(c){ selectedExpCat=c; renderFinance(); const inp=document.getElementById('expAmount'); inp.placeholder=`€ για ${c}`; inp.focus(); }
+
     function addIncomeCategory(){ const n=prompt('Νέα κατηγορία εσόδων (π.χ. 📈 Επενδύσεις, 💰 Bonus):'); if(!n||!n.trim())return; if(!data.finance.incomeCategories.includes(n.trim())){ data.finance.incomeCategories.push(n.trim()); selectedIncCat=n.trim(); saveData(); renderFinance(); } }
+    function addBillCategory(){ const n=prompt('Νέος λογαριασμός / πάγιο (π.χ. 🏋️ Γυμναστήριο, 🛡️ Ασφάλεια):'); if(!n||!n.trim())return; if(!data.finance.billCategories.includes(n.trim())){ data.finance.billCategories.push(n.trim()); selectedBillCat=n.trim(); saveData(); renderFinance(); } }
     function addExpenseCategory(){ const n=prompt('Νέα κατηγορία εξόδων (π.χ. 🐶 Κατοικίδιο, 💅 Ομορφιά):'); if(!n||!n.trim())return; if(!data.finance.categories.includes(n.trim())){ data.finance.categories.push(n.trim()); selectedExpCat=n.trim(); saveData(); renderFinance(); } }
 
     function addIncome(){
@@ -1019,7 +1031,14 @@
     }
     function deleteIncome(id){ data.finance.incomes=data.finance.incomes.filter(x=>x.id!==id); saveData(); renderFinance(); }
 
-    function addBill(){ const t=document.getElementById('billTitle').value.trim(), a=Number(document.getElementById('billAmount').value); if(!t||!a||a<=0)return; data.finance.bills.push({id:Date.now(),title:t,amount:a,paidMonths:{}}); document.getElementById('billTitle').value=''; document.getElementById('billAmount').value=''; saveData(); renderFinance(); }
+    function addBill(){
+      const a=Number(document.getElementById('billAmount').value); if(!a||a<=0)return;
+      const note=document.getElementById('billTitle').value.trim();
+      const title=note ? `${selectedBillCat} (${note})` : selectedBillCat;
+      data.finance.bills.push({id:Date.now(),title,amount:a,paidMonths:{}});
+      document.getElementById('billTitle').value=''; document.getElementById('billAmount').value='';
+      saveData(); renderFinance();
+    }
     function toggleBillPaid(id,e){ const b=data.finance.bills.find(x=>x.id===id); if(!b)return; if(!b.paidMonths)b.paidMonths={}; const k=getFinMonthPrefix(); b.paidMonths[k]=!b.paidMonths[k]; if(b.paidMonths[k])celebrate(e.clientX,e.clientY); saveData(); renderFinance(); }
     function deleteBill(id){ data.finance.bills=data.finance.bills.filter(x=>x.id!==id); saveData(); renderFinance(); }
 
@@ -1045,6 +1064,10 @@
         data.finance.incomeCategories.map(c=>`<button class="cat-chip ${c===selectedIncCat?'active':''}" onclick="selectIncCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
         `<button class="cat-chip add-chip" onclick="addIncomeCategory()">+ Νέα</button>`;
 
+      document.getElementById('billCatChips').innerHTML =
+        data.finance.billCategories.map(c=>`<button class="cat-chip ${c===selectedBillCat?'active':''}" onclick="selectBillCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
+        `<button class="cat-chip add-chip" onclick="addBillCategory()">+ Νέο</button>`;
+
       document.getElementById('expCatChips').innerHTML =
         data.finance.categories.map(c=>`<button class="cat-chip ${c===selectedExpCat?'active':''}" onclick="selectExpCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
         `<button class="cat-chip add-chip" onclick="addExpenseCategory()">+ Νέα</button>`;
@@ -1067,7 +1090,7 @@
       document.getElementById('billsList').innerHTML=data.finance.bills.map(b=>{
         const pd=!!(b.paidMonths&&b.paidMonths[mp]);
         return `<div class="check-row ${pd?'done':''}" style="justify-content:space-between;"><div style="display:flex;align-items:center;gap:8px;"><input type="checkbox" ${pd?'checked':''} onchange="toggleBillPaid(${b.id},event)" /><span>${b.title}</span></div><div style="display:flex;align-items:center;gap:8px;"><strong>${b.amount.toFixed(2)}€</strong><button class="dock-btn" onclick="deleteBill(${b.id})">✕</button></div></div>`;
-      }).join('')||'<p style="font-size:12px;color:var(--muted);">Πρόσθεσε πάγια (ενοίκιο, ρεύμα, συνδρομές).</p>';
+      }).join('')||'<p style="font-size:12px;color:var(--muted);">Πάτα ΔΕΗ, ΟΤΕ, ΕΥΔΑΠ κ.λπ. πάνω και γράψε ποσό.</p>';
 
       document.getElementById('totalExpensePill').textContent=`${totExp.toFixed(2)}€`;
       const byC={}; mExp.forEach(e=>{const c=e.category||'📌 Άλλο'; byC[c]=(byC[c]||0)+e.amount;});
@@ -1081,7 +1104,7 @@
         return `<div style="padding:12px;background:var(--paper-soft);border-radius:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${j.title}</strong><button class="dock-btn" onclick="deleteJar(${j.id})">✕</button></div><div style="font-size:13px;color:var(--muted);margin-top:4px;">${j.saved}€ / ${j.target}€ (${p}%)</div><div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sage" onclick="addToJar(${j.id},10)">+10€</button><button class="btn btn-sky" onclick="addToJar(${j.id},50)">+50€</button><button class="btn btn-soft" onclick="addCustomToJar(${j.id})">+ Ποσό</button></div></div>`;
       }).join('')||'<p style="font-size:13px;color:var(--muted);">Πάτα «+ Κουμπαράς».</p>';
 
-      /* Yearly Summary & Monthly Breakdown */
+      /* Yearly Summary */
       document.getElementById('finYearTitle').textContent = finYear;
       let yrInc=0, yrOut=0, rowsHtml='';
       for(let m=0;m<12;m++){
@@ -1143,7 +1166,7 @@
     function startVoiceIntoTell(){ runVoice(t=>{ document.getElementById('tellInput').value=t; parseNaturalInput(); }); }
     function startVoiceQuick(){ switchTab('tell'); startVoiceIntoTell(); }
 
-    /* 7-10. Memory, Reflection, Smart Rescheduler, Never Forget */
+    /* 7-10. Memory, Reflection, Smart Rescheduler (With Delete!), Never Forget */
     function addMemory(){ const c=document.getElementById('memCat').value,t=document.getElementById('memText').value.trim(); if(!t)return; data.memories.unshift({id:Date.now(),cat:c,text:t,date:new Date().toLocaleDateString('el-GR')}); document.getElementById('memText').value=''; saveData(); renderMemories(); }
     function renderMemories(){ const q=(document.getElementById('memorySearch')?.value||'').toLowerCase(); const f=data.memories.filter(m=>!q||m.text.toLowerCase().includes(q)||m.cat.toLowerCase().includes(q)); document.getElementById('memoryList').innerHTML=f.map(m=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="pill" style="background:var(--p-butter)">${m.cat}</span><small style="color:var(--muted);margin-left:6px;">${m.date}</small><p style="margin-top:6px;">${m.text}</p></div><button class="dock-btn" onclick="deleteMemory(${m.id})">✕</button></div>`).join('')||'<p style="color:var(--muted);font-size:13px;">Δεν βρέθηκαν μνήμες.</p>'; }
     function deleteMemory(id){ data.memories=data.memories.filter(m=>m.id!==id); saveData(); renderMemories(); }
@@ -1170,10 +1193,15 @@
       const [t]=fl.tasks.splice(i,1); t.when=formatDateBadge(toDate); getDayLog(toDate).tasks.unshift(t);
       saveData(); renderReschedule(); showToast('📅 Μεταφέρθηκε',`«${t.text}» → ${formatDateBadge(toDate)}`);
     }
+    function deleteRescheduleTask(fromIso,tid){
+      const fl=getDayLog(fromIso);
+      fl.tasks=fl.tasks.filter(x=>String(x.id)!==String(tid));
+      saveData(); renderReschedule(); showToast('🗑️ Διαγράφηκε','Η εκκρεμότητα αφαιρέθηκε.');
+    }
     function renderReschedule(){
       const td=toISO(new Date()), tm=toISO(new Date(Date.now()+86400000)), wk=getNextWeekendISO(), items=[];
       Object.keys(data.dailyLogs).sort().forEach(d=>{ if(d<=td)(data.dailyLogs[d].tasks||[]).forEach(t=>{ if(!t.done)items.push({fromDate:d,task:t}); }); });
-      document.getElementById('rescheduleList').innerHTML=items.length?items.map(({fromDate,task})=>`<div class="check-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 4px;"><div><span class="pill" style="background:${fromDate<td?'var(--p-blush)':'var(--p-peach)'};margin-right:6px;">${formatDateBadge(fromDate)}</span><strong>${task.text}</strong></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><button class="btn btn-sage" onclick="moveTaskToDate('${fromDate}','${task.id}','${tm}')">Αύριο</button><button class="btn btn-sky" onclick="moveTaskToDate('${fromDate}','${task.id}','${wk}')">ΣΚ</button><input type="date" style="width:138px;padding:6px 8px;" onchange="if(this.value)moveTaskToDate('${fromDate}','${task.id}',this.value)" /></div></div>`).join(''):'<p style="color:var(--muted);">Όλες οι εκκρεμότητες είναι ολοκληρωμένες! ✨</p>';
+      document.getElementById('rescheduleList').innerHTML=items.length?items.map(({fromDate,task})=>`<div class="check-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 4px;"><div><span class="pill" style="background:${fromDate<td?'var(--p-blush)':'var(--p-peach)'};margin-right:6px;">${formatDateBadge(fromDate)}</span><strong>${task.text}</strong></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><button class="btn btn-sage" onclick="moveTaskToDate('${fromDate}','${task.id}','${tm}')">Αύριο</button><button class="btn btn-sky" onclick="moveTaskToDate('${fromDate}','${task.id}','${wk}')">ΣΚ</button><input type="date" style="width:138px;padding:6px 8px;" onchange="if(this.value)moveTaskToDate('${fromDate}','${task.id}',this.value)" /><button class="dock-btn" onclick="deleteRescheduleTask('${fromDate}','${task.id}')" title="Διαγραφή">✕</button></div></div>`).join(''):'<p style="color:var(--muted);">Όλες οι εκκρεμότητες είναι ολοκληρωμένες! ✨</p>';
     }
 
     function addNeverForget(){ const t=document.getElementById('nfTitle').value.trim(),d=document.getElementById('nfDate').value,tp=document.getElementById('nfType').value; if(!t||!d)return; data.neverForget.push({id:Date.now(),title:t,date:d,type:tp}); document.getElementById('nfTitle').value=''; saveData(); renderNeverForget(); }
